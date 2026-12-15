@@ -549,6 +549,7 @@ function App(){
   const [maPractice,setMaPractice]=useState(null); // Praxis des Mitarbeiters (nur für Name/Logo)
   const [invite,setInvite]=useState(INVITE_TOKEN);
   const [setupUser,setSetupUser]=useState(null);   // bestätigtes FK-Konto, das noch keine Praxis hat
+  const [pendingErr,setPendingErr]=useState(""); // Freigabe-Status konnte nicht geladen werden
   const [recovery,setRecovery]=useState(false); // Passwort-Zurücksetzen über E-Mail-Link
 
   useEffect(()=>{
@@ -563,7 +564,10 @@ function App(){
     if(!session){ setView("home"); setBoot(false); return; }
     const uid = session.user.id;
     const {data:pr} = await db.from("practices").select("*").eq("owner",uid).maybeSingle();
-    if(pr){ setPractice(pr); setView("fk"); setBoot(false); return; }
+    if(pr){
+      // Nur zur Anzeige – gesperrt wird in der Datenbank (update_05_freischaltung.sql).
+      const {data:fr,error:fe} = await db.from("freischaltungen").select("freigegeben").eq("practice_id",pr.id).maybeSingle();
+      setPractice(pr); setPendingErr(fe?deErr(fe):""); setView(fr&&fr.freigegeben?"fk":"pending"); setBoot(false); return; }
     const {data:emp} = await db.from("employees").select("*").eq("auth_uid",uid).maybeSingle();
     if(emp){
       const {data:mp}=await db.from("practices").select("name,logo,privacy_notice,privacy_updated_at").eq("id",emp.practice_id).maybeSingle();
@@ -596,13 +600,14 @@ function App(){
           : <span className="name"><Mark/>{APP_NAME}</span>}
         <span className="sub">{headPractice && headPractice.name ? headPractice.name : APP_SUB}</span>
       </div>
-      <div>{(view==="fk"||view==="ma"||view==="setup") &&
+      <div>{(view==="fk"||view==="ma"||view==="setup"||view==="pending") &&
         <button className="btn ghost btn sm" onClick={logout}>Abmelden</button>}</div>
     </div>
     <div className="wrap">
       {view==="home" && <Home onFK={()=>setView("fkAuth")} onMA={()=>setView("maLogin")}/>}
       {view==="fkAuth" && <FKAuth onBack={()=>setView("home")} onDone={()=>detect()}/>}
-      {view==="setup" && setupUser && <PracticeSetup user={setupUser} onReady={p=>{setPractice(p);setSetupUser(null);setView("fk");}}/>}
+      {view==="setup" && setupUser && <PracticeSetup user={setupUser} onReady={()=>{setSetupUser(null);detect();}}/>}
+      {view==="pending" && practice && <PracticePending practice={practice} err={pendingErr} onCheck={detect}/>}
       {view==="maLogin" && <MALogin onBack={()=>setView("home")} onReady={()=>detect()}/>}
       {view==="ma" && employee && (employee.must_change_pw
         ? <FirstLoginSetup employee={employee} onDone={()=>detect()}/>
@@ -695,7 +700,7 @@ function FKAuth({onBack,onDone}){
   if(sent) return <div className="center">
     <div className="card">
       <h2 style={{marginTop:0}}>Bitte bestätigen Sie Ihre E-Mail</h2>
-      <p>Wir haben eine E-Mail an <b>{sent}</b> geschickt. Klicken Sie auf den Link darin – danach legen Sie Ihre Praxis an und können 14 Tage kostenlos testen.</p>
+      <p>Wir haben eine E-Mail an <b>{sent}</b> geschickt. Klicken Sie auf den Link darin – danach legen Sie Ihre Praxis an. Sobald wir sie freigeschaltet haben, können Sie 14 Tage kostenlos testen.</p>
       <p className="muted">Keine E-Mail erhalten? Schauen Sie bitte auch im Spam-Ordner nach.</p>
       {err && <div className="err">{err}</div>}
       {msg && <div className="ok">{msg}</div>}
@@ -714,7 +719,7 @@ function FKAuth({onBack,onDone}){
         <button className={"btn sm "+(tab==="login"?"":"sec")} onClick={()=>go("login")}>Anmelden</button>
         <button className={"btn sm "+(tab==="register"?"":"sec")} onClick={()=>go("register")}>Neue Praxis registrieren</button>
       </div>
-      {tab==="register" && <p className="muted">Legen Sie ein Konto für Ihre Praxis an. Sie testen 14 Tage kostenlos und unverbindlich.</p>}
+      {tab==="register" && <p className="muted">Legen Sie ein Konto für Ihre Praxis an. Nach der Freischaltung durch uns testen Sie 14 Tage kostenlos und unverbindlich.</p>}
       {tab==="forgot" && <p className="muted">Geben Sie Ihre E-Mail-Adresse ein. Sie erhalten einen Link, über den Sie ein neues Passwort festlegen.</p>}
       {err && <div className="err">{err}</div>}
       {msg && <div className="ok">{msg}</div>}
@@ -763,6 +768,21 @@ function PracticeSetup({user,onReady}){
         <input id="ps-name" value={name} onChange={e=>setName(e.target.value)}/>
         <div style={{marginTop:14}}><button className="btn" type="submit" disabled={busy}>Praxis anlegen</button></div>
       </form>
+    </div>
+  </div>;
+}
+
+/* ---------- Warten auf Freigabe (neue oder gesperrte Praxis) ---------- */
+function PracticePending({practice,err,onCheck}){
+  const [busy,setBusy]=useState(false),[checked,setChecked]=useState(false);
+  async function check(){ setBusy(true); setChecked(false); try{ await onCheck(); }finally{ setBusy(false); setChecked(true); } }
+  return <div className="center">
+    <div className="card">
+      <h2 style={{marginTop:0}}>Ihre Praxis ist noch nicht freigeschaltet</h2>
+      <p><b>{practice.name}</b> ist registriert. Wir prüfen jede Praxis persönlich, bevor sie {APP_NAME} nutzen kann. Sobald das erledigt ist, können Sie hier loslegen.</p>
+      {err ? <div className="err">Der Stand konnte nicht geprüft werden: {err}</div>
+        : checked && !busy && <div className="ok" role="status">Noch nicht freigeschaltet. Bitte versuchen Sie es später noch einmal.</div>}
+      <button className="btn" disabled={busy} onClick={check}>{busy?"Wird geprüft…":"Erneut prüfen"}</button>
     </div>
   </div>;
 }
