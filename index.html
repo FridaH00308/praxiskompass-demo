@@ -81,10 +81,9 @@
   /* Startseite (geteilt: dunkle Info-Fläche links, Anmeldung rechts) */
   .home{min-height:100vh;display:flex;flex-wrap:wrap}
   .home-info{flex:1 1 420px;background:var(--dark);color:#F9FAFB;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+  .home-info>div:last-child{margin:auto 0}
   .home-info h1{color:#fff;font-size:36px;line-height:1.15;margin:0;max-width:480px}
   .home-info p{color:#D1D5DB;font-size:16px;line-height:1.6;margin:14px 0 0;max-width:460px}
-  .home-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-size:13px;color:#D1D5DB}
-  .home-facts div{border-top:1px solid #374151;padding-top:12px} .home-facts b{display:block;color:#fff;font-size:14px}
   .home-login{flex:1 1 420px;display:flex;align-items:center;justify-content:center;padding:48px 40px}
   .home-login>div{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
   .home-login .btn{height:46px;font-size:15px}
@@ -124,9 +123,31 @@
   .tile .l{font-size:12px;color:var(--mut)} .tile .n{font:500 26px var(--mono)}
   .tile.hot{border-color:#F59E0B} .tile.hot .l{color:var(--amber);font-weight:600}
   .tbl-box{background:#fff;border:1px solid var(--line);border-radius:6px;overflow-x:auto}
-  .tbl-box table{min-width:760px} .tbl-box th,.tbl-box td{padding:11px 16px}
+  .tbl-box table:not(.stack){min-width:760px} .tbl-box th,.tbl-box td{padding:11px 16px}
   .tbl-box tr:last-child td{border-bottom:none}
   .tbl-box .pill{white-space:nowrap}
+  /* Tabellen, die auf schmalen Bildschirmen zu Karten werden (nichts wird abgeschnitten) */
+  @media(max-width:940px){
+    table.stack,table.stack tbody{display:block} .stack thead{display:none}
+    .stack tr{display:block;padding:12px 16px;border-bottom:1px solid var(--line)} .stack tr:last-child{border-bottom:none}
+    .stack td,.tbl-box .stack td{display:flex;justify-content:space-between;align-items:center;gap:14px;border:0;padding:4px 0;text-align:right}
+    .stack td[data-l]::before{content:attr(data-l);color:var(--mut);font:400 13px "IBM Plex Sans",system-ui,sans-serif;text-align:left;flex:0 0 auto}
+    .stack td.full{display:block;text-align:left} .stack td.act{padding-top:8px;justify-content:flex-start;flex-wrap:wrap}
+    .stack td:empty{display:none}
+    .stack select{min-width:0!important;max-width:62%}
+  }
+  /* Stand einer Runde: wer ist fertig? */
+  .gate{list-style:none;padding:0;margin:12px 0 0;border:1px solid var(--line);border-radius:6px}
+  .gate li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}
+  .gate li:last-child{border-bottom:none} .gate .ic{width:20px;text-align:center;font-weight:700;color:var(--mut)} .gate .ic.y{color:var(--ok)}
+  .gate .sp{flex:1 1 220px;min-width:0}
+  .cards{display:grid;gap:10px;margin-top:10px}
+  .crow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+  .crow>div{min-width:0;flex:1 1 180px}
+  .st-na{background:#fff;border:1px solid #D1D5DB;border-radius:6px;min-height:44px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+  .st-na[aria-pressed=true]{background:#6B7280;border-color:#6B7280;color:#fff} .st-na:disabled{opacity:.6;cursor:default}
+  .cmp td,.cmp th{text-align:center;white-space:nowrap} .cmp td:first-child,.cmp th:first-child{text-align:left;white-space:normal;min-width:190px}
+  .views{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
   .pill.none{background:#fff;color:var(--mut);border:1px dashed #D1D5DB}
   .num{font:500 13px var(--mono)}
   .pick-list{border:1px solid var(--line);border-radius:6px;background:#fff;margin-top:6px}
@@ -135,6 +156,20 @@
   .pick-row label.chk{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;font-weight:500;color:var(--ink);flex:1 1 220px;cursor:pointer;min-height:36px}
   .pick-row input[type=checkbox]{width:18px;height:18px;flex:0 0 auto}
   .pick-row select{flex:0 1 240px;width:auto;padding:6px 8px;font-size:14px}
+  .grip{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:36px;margin:-6px 0 -6px -8px;padding:0;border:0;border-radius:6px;background:none;color:#6B7280;cursor:grab;touch-action:none}
+  .grip:hover,.grip:focus-visible{background:#EEF2F7;color:var(--ink)}
+  .grip:active{cursor:grabbing}
+  .srow{position:relative}
+  .srow.dragging{opacity:.45}
+  .srow.drop-before::before,.srow.drop-after::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--brand);z-index:2;pointer-events:none}
+  .srow.drop-before::before{top:-2px}
+  .srow.drop-after::after{bottom:-2px}
+  .pv-btn{flex:0 0 auto;padding:10px 12px !important;min-height:40px;font-size:14px !important}
+  .pv{font-size:14px}
+  .pv h4{margin:14px 0 6px;font-size:14px}
+  .pv ul{margin:2px 0 0;padding-left:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 26px}
+  .pv-sec{margin:0 0 8px}
+  .pv-sec b{font-weight:600}
   .linkish{background:none;border:0;padding:0;color:var(--brand-d);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-align:left}
   .logo-prev{max-height:60px;max-width:240px;object-fit:contain;border:1px solid var(--line);border-radius:6px;padding:4px;background:#fff}
   button.sbtn:disabled{opacity:.6;cursor:default}
@@ -150,8 +185,8 @@
   .wz-list li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}
   .wz-list li:last-child{border-bottom:none}
   /* Kompakte Bewertungszeilen (Führungskraft) */
-  .rrow{display:grid;grid-template-columns:minmax(0,1fr) 136px 172px 32px;grid-template-areas:"nm g b x";gap:4px 14px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line)}
-  .rrow.withma{grid-template-columns:minmax(0,1fr) 136px 172px 46px 32px;grid-template-areas:"nm g b m x"}
+  .rrow{display:grid;grid-template-columns:minmax(0,1fr) 136px 214px 32px;grid-template-areas:"nm g b x";gap:4px 14px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line)}
+  .rrow.withma{grid-template-columns:minmax(0,1fr) 136px 214px 46px 32px;grid-template-areas:"nm g b m x"}
   .rrow:last-of-type{border-bottom:none}
   .rrow.hl{background:var(--brand-ll);border-radius:6px}
   .rrow.need{border-left:3px solid var(--brand);padding-left:8px}
@@ -160,6 +195,8 @@
   .rrow .redit{grid-column:1/-1}
   .rrow .scale{gap:4px;flex-wrap:nowrap}
   .rrow .sbtn{min-width:30px;min-height:32px;padding:4px 0;font-size:13px}
+  .sbtn.na{font-family:inherit;font-size:12px;color:var(--mut)} .sbtn.na.on{background:#6B7280;border-color:#6B7280;color:#fff}
+  .rrow .sbtn.na{min-width:38px}
   .rhead{border-bottom:1px solid var(--line);padding-top:0;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
   .nm-t{background:none;border:0;padding:2px 0;font:inherit;font-weight:500;color:var(--ink);text-align:left;cursor:pointer;display:inline}
   .nm-t:hover{color:var(--brand-d)}
@@ -204,7 +241,7 @@
   @media(max-width:760px){.ev-grid{grid-template-columns:1fr}}
   .ev-legend{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-bottom:10px}
   .sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-  .sw.fk,.ev-track i.fk{background:#2563EB} .sw.ma,.ev-track i.ma{background:#94A3B8}
+  .sw.fk,.ev-track i.fk{background:#2563EB} .sw.ma,.ev-track i.ma{background:#94A3B8} .sw.tm,.ev-track i.tm{background:#0D9488}
   .ev-bars{display:flex;flex-direction:column;gap:10px}
   .ev-bar{display:grid;grid-template-columns:minmax(120px,220px) 1fr 52px;gap:10px;align-items:center;font-size:13px}
   .ev-bt{display:flex;flex-direction:column;gap:3px}
@@ -257,6 +294,8 @@
 <script src="config.js"></script>
 <script src="catalog.js"></script>
 <script src="catalog-bausteine.js"></script>
+<!-- Baut Word- und Excel-Dateien im Browser -->
+<script src="export-dateien.js"></script>
 <!-- Bibliotheken: feste Versionen, lokal im Ordner vendor/ (kein Nachladen aus dem Internet).
      React 18.3.1 · supabase-js 2.118.0 · @babel/standalone 7.29.11 – siehe vendor/VERSIONEN.md -->
 <script src="vendor/react.production.min.js"></script>
@@ -283,7 +322,7 @@ const db = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
 });
 const MODULES = window.CATALOG_MODULES||[], EXTRA_SECTION = window.CATALOG_EXTRA_SECTION||"Weitere Aufgaben", G_SCALE = window.G_SCALE, B_SCALE = window.B_SCALE;
 const FN_BASE = (CFG.SUPABASE_URL || "") + "/functions/v1";
-const BRAND = "#1E3A8A", BRAND_L = "#EFF6FF"; // Word-Dokument: dunkles Blau, gut druckbar
+const FN_EU = "?forceFunctionRegion=eu-central-1"; // Server-Funktionen immer in Frankfurt ausführen
 const Mark = ({size=24}) => <svg className="mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2563EB"/><path d="M16 6l4 10-4 10-4-10z" fill="#fff"/></svg>;
 // Produktname (Arbeitstitel) – nur hier ändern, falls der Name nach der Markenprüfung wechselt.
 const APP_NAME = "Praxiskompass";
@@ -328,7 +367,7 @@ const CODE_KEY="pk_praxiscode";
 const loadCode=()=>{try{return localStorage.getItem(CODE_KEY)||"";}catch(e){return "";}};
 const saveCode=c=>{try{localStorage.setItem(CODE_KEY,c);}catch(e){}};
 async function callLogin(payload){
-  const r=await fetch(FN_BASE+"/employee-login",{method:"POST",
+  const r=await fetch(FN_BASE+"/employee-login"+FN_EU,{method:"POST",
     headers:{Authorization:"Bearer "+CFG.SUPABASE_ANON_KEY,"Content-Type":"application/json"},
     body:JSON.stringify(payload)});
   const j=await r.json(); if(!r.ok)throw new Error(j.error||"Anmeldung fehlgeschlagen."); return j;
@@ -385,7 +424,6 @@ async function createPractice(userId,name){
   }
   return {error:"Die Praxis konnte nicht angelegt werden: "+deErr(lastErr)};
 }
-const itemKey = (si, ii) => si + "_" + ii;
 // Kleine Geräte-Einstellungen (nur Komfort; ohne Speicher läuft alles mit Standardwerten).
 const lsGet=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 const lsSet=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
@@ -394,11 +432,19 @@ const randCode = (n=6)=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";con
 const fmt1 = x => x==null?"–":(Math.round(x*10)/10).toString().replace(".",",");
 const pct = x => x==null?"–":Math.round(x*100)+" %";
 
+// E-Mail der Mitarbeiter: nur sie selbst tragen sie ein. Darüber (und nur darüber) setzen sie ihr Passwort zurück.
+function emailProblem(a,b){
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.trim())) return "Bitte geben Sie eine gültige E-Mail-Adresse ein.";
+  if(a.trim().toLowerCase()!==b.trim().toLowerCase()) return "Die beiden E-Mail-Adressen stimmen nicht überein.";
+  return "";
+}
+const EmailWhy=()=><p className="muted">Nur an diese Adresse schicken wir einen Link, wenn Sie Ihr Passwort vergessen. So kann niemand sonst Ihr Passwort neu setzen, auch nicht Ihre Führungskraft. Sie sieht die Adresse, kann sie aber nicht ändern. Nehmen Sie eine Adresse, die nur Sie lesen können.</p>;
+const sendReset=email=>db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
 // Selbstverwaltung des Mitarbeiters (Passwort/E-Mail) über die Edge-Function.
 async function callSelf(action,payload){
   const {data:{session}}=await db.auth.getSession();
   if(!session) throw new Error("Nicht angemeldet.");
-  const r=await fetch(FN_BASE+"/employee-self",{method:"POST",
+  const r=await fetch(FN_BASE+"/employee-self"+FN_EU,{method:"POST",
     headers:{Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},
     body:JSON.stringify({action,...payload})});
   const j=await r.json(); if(!r.ok)throw new Error(j.error||"Fehler"); return j;
@@ -452,6 +498,50 @@ async function presentModules(practiceId){
   const set=new Set(); (data||[]).forEach(r=>{const m=/^([a-z]+)\.\d+$/.exec(r.item_key||""); if(m) set.add(m[1]);}); return set;
 }
 
+/* ---------- Team-Feedback und Zuschnitt der Runde ---------- */
+const TEAM = window.TEAM_SECTION||{id:"team",name:"Zusammenarbeit im Team",items:[]};
+// Ab wie vielen Rückmeldungen die Datenbank das Ergebnis zeigt: neue Runden ab 1 (update_09).
+// Runden, zu denen vorher schon jemand geantwortet hat, behalten die zugesagten 3.
+const peerMin = c => (c&&c.peer_min)||3;
+const SMALL_TEAM = 5; // bis zu so vielen Aktiven gilt der Hinweis „manchmal erkennbar“
+const PEER_LEGAL = "Verantwortlich für den Einsatz ist die Praxis als Arbeitgeber. Sie prüft, ob das Team-Feedback zulässig ist, und informiert ihre Mitarbeiter. Der Anbieter von "+APP_NAME+" stellt nur die Technik bereit und leistet keine Rechtsberatung.";
+const PEER_SMALL = "Ihr Team ist klein. Auch aus dem Durchschnitt lässt sich deshalb manchmal erkennen, wer wie geantwortet hat. Bei nur zwei Aktiven ist es eindeutig.";
+// Umfang des Team-Feedbacks: "" = aus, "kurz" = 8 Team-Fragen, "voll" = alle Kriterien der Runde
+const peerPatch = peer => ({peer_enabled:!!peer,...(peer==="voll"?{peer_scope:"voll"}:{})});
+const isFull = c => !!c && c.peer_scope==="voll";
+const PEER_SCOPES=[["kurz","Kurz: 8 Fragen zur Zusammenarbeit","Etwa eine Minute pro Person."],
+  ["voll","Ausführlich: alle Kriterien der Runde","Die Kolleginnen und Kollegen bewerten dieselben Kriterien wie Sie, je nach Stelle etwa 50 bis 80 pro Person."]];
+function ScopePick({value,onChange,name}){
+  return <div role="radiogroup" aria-label="Umfang des Team-Feedbacks" style={{display:"grid",gap:8,margin:"8px 0 0 28px"}}>
+    {PEER_SCOPES.map(([k,t,d])=><label key={k} style={{display:"flex",gap:10,alignItems:"flex-start",fontSize:14,margin:0,cursor:"pointer"}}>
+      <input type="radio" name={name} checked={value===k} onChange={()=>onChange(k)} style={{width:18,height:18,flex:"0 0 auto"}}/>
+      <span>{t}<span className="muted" style={{display:"block",fontWeight:400}}>{d}</span></span></label>)}
+  </div>;
+}
+const isTeam = k => /^team\.\d+$/.test(k||"");
+const hasTeam = catalog => (catalog||[]).some(s=>(s.items||[]).some(it=>isTeam(it.item_key)));
+const teamSection = () => ({id:TEAM.id,name:TEAM.name,items:TEAM.items.map(([k,d],i)=>({item_key:moduleKey(TEAM,i),criterion:k,description:d,sort_order:i}))});
+const withTeam = catalog => hasTeam(catalog)||!TEAM.items.length ? catalog : [...(catalog||[]),teamSection()];
+// Kriterien einer neuen Runde: nur, was im Stellenprofil wichtig ist (Gewichtung 1–3).
+// Ohne Profil: der ganze Katalog. Von Anfang an leere Bereiche (z. B. „Weitere Aufgaben“) bleiben.
+function catalogForRound(catalog,preset,peer){
+  const w=(preset&&preset.weights)||{};
+  let out=(catalog||[]).map(s=>({...s,items:s.items.filter(it=>w[it.item_key]>0),was:s.items.length}))
+    .filter(s=>s.items.length||!s.was).map(({was,...s})=>s);
+  if(!out.some(s=>s.items.length)) out=catalog||[];
+  return peer ? withTeam(out) : out;
+}
+// Gewichtungen aus dem Profil, nur für Kriterien dieser Runde.
+function presetRows(cycle,preset){
+  const w=(preset&&preset.weights)||{}, rows=[];
+  (cycle.catalog||[]).forEach(s=>s.items.forEach(it=>{ if(w[it.item_key]!=null) rows.push({cycle_id:cycle.id,item_key:it.item_key,g:w[it.item_key]}); }));
+  return rows;
+}
+// Ist ein Kriterium erledigt? Eine Gewichtung allein zählt nicht als Bewertung.
+const fkDone = f => !!f && (f.g===0 || f.b!=null || !!f.na);
+const maDone = m => !!m && (m.b!=null || !!m.na);
+const NA_TEXT = "Kann ich nicht beurteilen";
+
 // Gewichtung eines mitgelieferten Stellenprofils für die Kriterien, die die Praxis hat.
 const PROFILES = window.ROLE_PROFILES||[];
 function profileWeights(profile, catalog){
@@ -473,8 +563,25 @@ function SectionQuick({onSet}){
 }
 
 /* Auswahl der Bausteine (beim Einrichten und zum Nachrüsten) */
+// Vorschau (nur ansehen): was ein Stellenprofil wie wichtig nimmt. Zeigt genau das, was in die Runde käme.
+function ProfilePreview({catalog,weights}){
+  const all=catalog.reduce((n,x)=>n+x.items.length,0);
+  const groups=[3,2,1].map(v=>({v,label:(G_SCALE.find(o=>o.v===v)||{}).label,
+    secs:catalog.map(x=>({name:x.name,items:x.items.filter(it=>weights[it.item_key]===v)})).filter(x=>x.items.length)}))
+    .map(g=>({...g,n:g.secs.reduce((n,x)=>n+x.items.length,0)})).filter(g=>g.n);
+  const used=groups.reduce((n,g)=>n+g.n,0), rest=all-used;
+  if(!used) return <p className="muted" style={{margin:0}}>In diesem Profil ist noch nichts gewichtet. In der Runde stehen dann alle Kriterien Ihres Katalogs.</p>;
+  return <div className="pv">
+    <p className="muted" style={{margin:0}}>{used} Kriterien zählen für diese Stelle.{rest>0?" "+rest+" weitere aus Ihrem Katalog "+(rest===1?"betrifft":"betreffen")+" sie nicht und "+(rest===1?"erscheint":"erscheinen")+" nicht in der Runde.":""}</p>
+    {groups.map(g=><div key={g.v}>
+      <h4>{g.v} = {g.label} <span className="muted">({g.n})</span></h4>
+      {g.secs.map((x,i)=><div className="pv-sec" key={i}><b>{x.name}</b>
+        <ul>{x.items.map(it=><li key={it.item_key}>{it.criterion}</li>)}</ul></div>)}
+    </div>)}
+  </div>;
+}
 function ModulePicker({initial,disabledIds,onSubmit,submitLabel,busy}){
-  const [sel,setSel]=useState(()=>new Set(initial));
+  const [sel,setSel]=useState(()=>new Set(initial)),[look,setLook]=useState(null); // look = aufgeklappter Baustein
   const toggle=id=>setSel(s=>{const n=new Set(s); n.has(id)?n.delete(id):n.add(id); return n;});
   const groups=[["grund","Grundbausteine – für fast jede Praxis"],["optional","Je nach Behandlungsspektrum"]];
   const count=MODULES.filter(m=>sel.has(m.id)&&!(disabledIds&&disabledIds.has(m.id))).reduce((n,m)=>n+m.items.length,0);
@@ -484,10 +591,19 @@ function ModulePicker({initial,disabledIds,onSubmit,submitLabel,busy}){
         <h3 style={{margin:"0 0 6px"}}>{title}</h3>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(260px,1fr))",gap:8}}>
           {mods.map(m=>{ const off=disabledIds&&disabledIds.has(m.id);
-            return <label key={m.id} htmlFor={"mod-"+m.id} style={{display:"flex",gap:10,alignItems:"flex-start",margin:0,padding:"10px 12px",border:"1px solid "+(sel.has(m.id)&&!off?"var(--brand)":"var(--line)"),borderRadius:6,background:off?"#F9FAFB":"#fff",color:"var(--ink)",cursor:off?"default":"pointer"}}>
-              <input id={"mod-"+m.id} type="checkbox" checked={off||sel.has(m.id)} disabled={off} onChange={()=>toggle(m.id)} style={{width:"auto",marginTop:3}}/>
-              <span><b style={{fontWeight:600}}>{m.name}</b><span className="muted" style={{display:"block"}}>{off?"bereits im Katalog":m.items.length+" Kriterien"}</span></span>
-            </label>; })}
+            const seen=look===m.id;
+            return <div key={m.id} style={{border:"1px solid "+(sel.has(m.id)&&!off?"var(--brand)":"var(--line)"),borderRadius:6,background:off?"#F9FAFB":"#fff",gridColumn:seen?"1 / -1":undefined}}>
+              <div style={{display:"flex",alignItems:"flex-start"}}>
+                <label htmlFor={"mod-"+m.id} style={{display:"flex",gap:10,alignItems:"flex-start",flex:"1 1 auto",margin:0,padding:"10px 12px",color:"var(--ink)",cursor:off?"default":"pointer"}}>
+                  <input id={"mod-"+m.id} type="checkbox" checked={off||sel.has(m.id)} disabled={off} onChange={()=>toggle(m.id)} style={{width:"auto",marginTop:3}}/>
+                  <span><b style={{fontWeight:600}}>{m.name}</b><span className="muted" style={{display:"block"}}>{off?"bereits im Katalog":m.items.length+" Kriterien"}</span></span>
+                </label>
+                <button type="button" className="linkish pv-btn" aria-expanded={seen} aria-label={m.name+(seen?" schließen":" ansehen")} onClick={()=>setLook(seen?null:m.id)}>{seen?"Schließen":"Ansehen"}</button>
+              </div>
+              {seen && <div className="pv" style={{padding:"0 12px 12px"}}>
+                {off && <p className="muted" style={{margin:"0 0 6px"}}>So wird der Baustein mitgeliefert. Ihre eigenen Änderungen sehen Sie unter „Kriterienkatalog“.</p>}
+                <ul>{m.items.map(([k,d],n)=><li key={n}>{k}{d && <span className="muted" style={{display:"block"}}>{d}</span>}</li>)}</ul></div>}
+            </div>; })}
         </div>
       </div>; })}
     <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap",marginTop:16}}>
@@ -508,36 +624,39 @@ function CatalogSetup({practice,onDone}){
   </div>;
 }
 
+// Nur bewertete Kriterien zählen: Wer etwas offen lässt oder nicht beurteilen kann,
+// verschlechtert das Ergebnis dadurch nicht. Team-Fragen zählen nie in die Prozentwerte.
 function computeAll(sectionsDef, fk, ma){
-  // sectionsDef: Ausgabe von buildSections(); fk: {key:{g,b}}, ma:{key:{b}}
+  // sectionsDef: Ausgabe von buildSections(); fk: {key:{g,b,na}}, ma:{key:{b,na}}
   const sections = sectionsDef.map((sec)=>{
-    let max=0, nFk=0, nMa=0, agSum=0, agCnt=0, done=0;
+    let max=0, maxFk=0, maxMa=0, nFk=0, nMa=0, agSum=0, agCnt=0;
     sec.items.forEach((it)=>{
-      const k=it.key;
-      const g=(fk[k]&&fk[k].g)||0;
-      const bFk=(fk[k]&&fk[k].b)||0;
-      const bMa=(ma[k]&&ma[k].b)||0;
-      max+=g*5; nFk+=g*bFk; nMa+=g*bMa;
+      const k=it.key, g=isTeam(k)?0:((fk[k]&&fk[k].g)||0); if(!g) return;
+      const bFk=(fk[k]&&fk[k].b)||0, bMa=(ma[k]&&ma[k].b)||0;
+      max+=g*5;
+      if(bFk){ maxFk+=g*5; nFk+=g*bFk; }
+      if(bMa){ maxMa+=g*5; nMa+=g*bMa; }
       if(bFk&&bMa){ agSum+=1-Math.abs(bMa-bFk)/5; agCnt++; }
-      if(g||bFk||bMa) done++;
     });
-    return {name:sec.name, si:sec.si, max, nFk, nMa, done, total:sec.items.length,
-            agree: agCnt? agSum/agCnt : null};
+    return {name:sec.name, si:sec.si, max, maxFk, maxMa, nFk, nMa, agree: agCnt? agSum/agCnt : null};
   });
-  const tot = sections.reduce((a,s)=>({max:a.max+s.max,nFk:a.nFk+s.nFk,nMa:a.nMa+s.nMa}),{max:0,nFk:0,nMa:0});
+  const tot={max:0,maxFk:0,maxMa:0,nFk:0,nMa:0};
+  sections.forEach(x=>Object.keys(tot).forEach(k=>{tot[k]+=x[k];}));
   const agAll = sections.filter(s=>s.agree!=null);
   tot.agree = agAll.length? agAll.reduce((a,s)=>a+s.agree,0)/agAll.length : null;
   return {sections, tot};
 }
 
 /* ---------- Score-Picker ---------- */
-function Picker({scale, value, onChange, disabled, g}){
+function Picker({scale, value, onChange, disabled, g, na, onNa, naLabel}){
   return <div className="scale" role="group">{scale.map(s=>
     <button type="button" key={s.v}
       className={"sbtn "+(g&&s.v===0?"g0 ":"")+(value===s.v?"on":"")}
       title={s.label} aria-label={s.short+" – "+s.label} aria-pressed={value===s.v}
       disabled={disabled}
-      onClick={()=>onChange(value===s.v?null:s.v)}>{s.short}</button>)}</div>;
+      onClick={()=>onChange(value===s.v?null:s.v)}>{s.short}</button>)}
+    {onNa && <button type="button" className={"sbtn na"+(na?" on":"")} title={NA_TEXT} aria-label={NA_TEXT} aria-pressed={!!na}
+      disabled={disabled} onClick={()=>onNa(!na)}>{naLabel||"k. A."}</button>}</div>;
 }
 
 /* ================= APP ================= */
@@ -570,7 +689,7 @@ function App(){
       setPractice(pr); setPendingErr(fe?deErr(fe):""); setView(fr&&fr.freigegeben?"fk":"pending"); setBoot(false); return; }
     const {data:emp} = await db.from("employees").select("*").eq("auth_uid",uid).maybeSingle();
     if(emp){
-      const {data:mp}=await db.from("practices").select("name,logo,privacy_notice,privacy_updated_at").eq("id",emp.practice_id).maybeSingle();
+      const {data:mp}=await db.from("practices").select("name,logo,privacy_notice,privacy_updated_at,peer_enabled").eq("id",emp.practice_id).maybeSingle();
       setMaPractice(mp||null); setEmployee(emp); setView("ma"); setBoot(false); return; }
     // Führungskraft hat ihre E-Mail bestätigt, aber noch keine Praxis -> jetzt anlegen.
     const meta=session.user.user_metadata||{};
@@ -611,6 +730,7 @@ function App(){
       {view==="maLogin" && <MALogin onBack={()=>setView("home")} onReady={()=>detect()}/>}
       {view==="ma" && employee && (employee.must_change_pw
         ? <FirstLoginSetup employee={employee} onDone={()=>detect()}/>
+        : !employee.email ? <EmailSetup employee={employee} onDone={()=>detect()}/>
         : <MAApp employee={employee} practice={maPractice} reloadEmployee={()=>detect()}/>)}
     </div>
   </div>;
@@ -624,11 +744,6 @@ function Home({onFK,onMA}){
       <div>
         <h1>Kompetenzen im Praxisteam. Dokumentiert und vergleichbar.</h1>
         <p>Gewichteter Kriterienkatalog, getrennte Selbst- und Fremdeinschätzung, Auswertung je Bereich.</p>
-      </div>
-      <div className="home-facts">
-        <div><b>Server</b>Frankfurt am Main</div>
-        <div><b>Zugriff</b>Rollen getrennt</div>
-        <div><b>Dokumentation</b>Word-Export</div>
       </div>
     </section>
     <main className="home-login">
@@ -844,6 +959,8 @@ function FKApp({practice,setPractice,onLogout}){
   const [sel,setSel]=useState(null);    // geöffneter Mitarbeiter
   const [cycle,setCycle]=useState(null); // geöffnete Einzelrunde
   const [cycleEmp,setCycleEmp]=useState(null);
+  const [cycleTab,setCycleTab]=useState("edit"); // womit die Einzelrunde startet
+  const [peers,setPeers]=useState({}); // cycle_id -> {abgegeben,moeglich}
   const [err,setErr]=useState(""),[info,setInfo]=useState("");
   const [invite,setInvite]=useState(null); // {token,expires_at,name} der zuletzt erzeugten Einladung
   const [ready,setReady]=useState(false); // Katalog vorbefüllt?
@@ -879,23 +996,31 @@ function FKApp({practice,setPractice,onLogout}){
   const round=rounds.find(r=>r.key===roundKey)||rounds[0]||null;
   const roundIds=round?round.cycles.map(c=>c.id).sort().join(","):"";
 
-  // Fortschritt der Mitarbeiter (beantwortete Kriterien) für die angezeigte Runde
-  useEffect(()=>{(async()=>{
-    if(!round){ setProgress({}); return; }
-    const ids=round.cycles.map(c=>c.id);
-    const [{data:mr},{data:cu}]=await Promise.all([
-      db.from("ma_ratings").select("cycle_id,b").in("cycle_id",ids),
-      db.from("custom_items").select("cycle_id").in("cycle_id",ids)]);
+  // Eigener Fortschritt der Führungskraft je Einzelrunde. Vom Mitarbeiter zeigt die
+  // Übersicht bewusst nur „läuft“ oder „fertig“.
+  const peerOn=!!practice.peer_enabled, activeCount=employees.filter(e=>e.active).length;
+  useEffect(()=>{let off=false;(async()=>{
+    if(!round){ setProgress({}); setPeers({}); return; }
     const p={};
-    round.cycles.forEach(c=>{ let t=0; (c.catalog||[]).forEach(s=>t+=(s.items||[]).length); p[c.id]={done:0,total:t}; });
-    (cu||[]).forEach(r=>{ if(p[r.cycle_id]) p[r.cycle_id].total++; });
-    (mr||[]).forEach(r=>{ if(r.b!=null && p[r.cycle_id]) p[r.cycle_id].done++; });
-    setProgress(p);
-  })();},[roundIds,cycles]);
+    await Promise.all(round.cycles.map(async c=>{
+      const [{data:fr},{data:cu}]=await Promise.all([
+        db.from("fk_ratings").select("item_key,g,b,na").eq("cycle_id",c.id),
+        db.from("custom_items").select("item_key").eq("cycle_id",c.id)]);
+      const by={}; (fr||[]).forEach(r=>{by[r.item_key]=r;});
+      const keys=(c.catalog||[]).flatMap(s=>(s.items||[]).map(i=>i.item_key)).concat((cu||[]).map(x=>x.item_key));
+      p[c.id]={done:keys.filter(k=>fkDone(by[k])).length,total:keys.length};
+    }));
+    const pe={};
+    if(peerOn && round.cycles.some(c=>c.peer_enabled)){
+      const {data}=await db.rpc("peer_stand",{ids:round.cycles.map(c=>c.id)});
+      (data||[]).forEach(r=>{pe[r.cycle_id]=r;});
+    }
+    if(!off){ setProgress(p); setPeers(pe); }
+  })();return ()=>{off=true;};},[roundIds,cycles,peerOn]);
 
   async function callFn(action,payload){
     const {data:{session}}=await db.auth.getSession();
-    const r=await fetch(FN_BASE+"/manage-employee",{method:"POST",
+    const r=await fetch(FN_BASE+"/manage-employee"+FN_EU,{method:"POST",
       headers:{Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},
       body:JSON.stringify({action,...payload})});
     const j=await r.json(); if(!r.ok)throw new Error(j.error||"Fehler"); return j;
@@ -911,16 +1036,16 @@ function FKApp({practice,setPractice,onLogout}){
   }
   // Runden für mehrere Mitarbeiter auf einmal anlegen; Gewichtung aus dem
   // hinterlegten Stellenprofil des jeweiligen Mitarbeiters.
-  async function createCycles({title,period,emps,release}){
+  async function createCycles({title,period,emps,release,peer}){
     const snap=await loadCatalog(practice.id);
-    const rows=emps.map(e=>({practice_id:practice.id,employee_id:e.id,title,period,catalog:snap,status:release?"released":"draft"}));
+    const presetOf=e=>presets.find(x=>x.id===e.weight_preset_id);
+    const rows=emps.map(e=>({practice_id:practice.id,employee_id:e.id,title,period,catalog:catalogForRound(snap,presetOf(e),peer),...peerPatch(peer),status:release?"released":"draft"}));
     const {data,error}=await db.from("cycles").insert(rows).select();
     if(error) throw error;
     const fr=[];
     (data||[]).forEach(c=>{
       const emp=emps.find(e=>e.id===c.employee_id);
-      const p=emp && presets.find(x=>x.id===emp.weight_preset_id);
-      if(p && p.weights) Object.entries(p.weights).forEach(([item_key,g])=>{ if(g!=null) fr.push({cycle_id:c.id,item_key,g}); });
+      if(emp) fr.push(...presetRows(c,presetOf(emp)));
     });
     for(let i=0;i<fr.length;i+=500){
       const {error:e2}=await db.from("fk_ratings").upsert(fr.slice(i,i+500),{onConflict:"cycle_id,item_key"});
@@ -935,9 +1060,24 @@ function FKApp({practice,setPractice,onLogout}){
     loadCycles();
   }
 
+  // Team-Feedback für eine laufende Runde ein- oder ausschalten.
+  async function setRoundPeer(list,on,scope){
+    setErr("");
+    for(const c of list){
+      const patch={peer_enabled:on}; if(on && scope && scope!==(c.peer_scope||"kurz")) patch.peer_scope=scope; if(on && !hasTeam(c.catalog)) patch.catalog=withTeam(c.catalog);
+      const {error}=await db.from("cycles").update(patch).eq("id",c.id);
+      if(error){ setErr(deErr(error)); break; }
+    }
+    loadCycles();
+  }
+  async function closePeers(list){
+    const {error}=await db.rpc("peer_beenden",{ids:list.map(c=>c.id)});
+    if(error) setErr(deErr(error)); loadCycles();
+  }
+
   function nav(p){ setPage(p); setSel(null); setCycle(null); setNewRound(false); setErr(""); setInfo(""); setWizard(false);
     if(p==="overview"||p==="employees"){ load(); loadCycles(); } }
-  function openCycle(c,emp){ setCycleEmp(emp||sel); setCycle(c); window.scrollTo(0,0); }
+  function openCycle(c,emp,tab){ setCycleTab(tab||"edit"); setCycleEmp(emp||sel); setCycle(c); window.scrollTo(0,0); }
 
   let content;
   if(!ready) content=<p className="muted">Lädt…</p>;
@@ -946,12 +1086,12 @@ function FKApp({practice,setPractice,onLogout}){
       onSetPreset={setEmpPreset} createCycles={createCycles} onCatalog={()=>setNeedCatalog(false)}
       onClose={async(how,msg)=>{ wzSave(practice.id,{state:how}); setWizard(false); setPage("overview"); setInfo(msg||""); await load(); await loadCycles(); window.scrollTo(0,0); }}/>;
   else if(needCatalog) content=<CatalogSetup practice={practice} onDone={()=>setNeedCatalog(false)}/>;
-  else if(cycle) content=<CycleEditor role="fk" practice={practice} employee={cycleEmp} cycle={cycle}
+  else if(cycle) content=<CycleEditor key={cycle.id} role="fk" practice={practice} employee={cycleEmp} cycle={cycle} startTab={cycleTab}
       onBack={()=>{setCycle(null);loadCycles();}} reloadCycle={setCycle}/>;
   else if(sel) content=<EmployeeView practice={practice} employee={sel} callFn={callFn} presets={presets} reloadPresets={loadPresets}
-      onSetPreset={setEmpPreset}
+      onSetPreset={setEmpPreset} canPeer={peerOn && activeCount>1}
       onBack={()=>{setSel(null);load();loadCycles();}} openCycle={c=>openCycle(c,sel)}/>;
-  else if(page==="catalog") content=<CatalogManager practice={practice} onClose={()=>nav("overview")}/>;
+  else if(page==="catalog") content=<CatalogManager practice={practice} presets={presets} reloadPresets={loadPresets} onClose={()=>nav("overview")}/>;
   else if(page==="settings") content=<PracticeSettings practice={practice} setPractice={setPractice} callFn={callFn} onClose={()=>nav("overview")} onWizard={openWizard}/>;
   else if(page==="presets") content=<div>
       <PresetsManager practice={practice} presets={presets} reload={loadPresets}/>
@@ -975,15 +1115,15 @@ function FKApp({practice,setPractice,onLogout}){
         {invite && <InviteBox invite={invite} practice={practice} onClose={()=>setInvite(null)}/>}
       </div>
       <div className="tbl-box">
-        <table>
+        <table className="stack">
           <thead><tr><th>Name</th><th>Position</th><th>Stellenprofil</th><th>Zugang</th><th>Status</th><th></th></tr></thead>
           <tbody>{employees.map(e=>
             <tr key={e.id}>
-              <td style={{fontWeight:600}}>{e.name}</td><td>{e.position||"–"}</td>
-              <td><PresetSelect presets={presets} value={e.weight_preset_id} label={"Stellenprofil von "+e.name} onChange={v=>setEmpPreset(e.id,v)}/></td>
-              <td><span className="muted">{e.must_change_pw ? "Einladung noch nicht angenommen" : "eingerichtet"}</span></td>
-              <td>{e.active?"aktiv":"ausgeschieden"}</td>
-              <td style={{textAlign:"right"}}><button className="btn sm sec" onClick={()=>setSel(e)}>Öffnen</button></td>
+              <td className="full" style={{fontWeight:600}}>{e.name}</td><td data-l="Position">{e.position||"–"}</td>
+              <td data-l="Stellenprofil"><PresetSelect presets={presets} value={e.weight_preset_id} label={"Stellenprofil von "+e.name} onChange={v=>setEmpPreset(e.id,v)}/></td>
+              <td data-l="Zugang"><span className="muted">{e.must_change_pw ? "Einladung noch nicht angenommen" : "eingerichtet"}</span></td>
+              <td data-l="Status">{e.active?"aktiv":"ausgeschieden"}</td>
+              <td className="act" style={{textAlign:"right"}}><button className="btn sm sec" onClick={()=>setSel(e)}>Öffnen</button></td>
             </tr>)}
             {employees.length===0 && <tr><td colSpan="6" className="muted">Noch keine Mitarbeiter angelegt.</td></tr>}
           </tbody>
@@ -994,17 +1134,18 @@ function FKApp({practice,setPractice,onLogout}){
       <RetentionReminder practice={practice} employees={employees} callFn={callFn} reload={load} setErr={setErr}/>
       {newRound
         ? <NewRoundForm employees={employees.filter(e=>e.active)} presets={presets} cycles={cycles}
-            onSetPreset={setEmpPreset} onCancel={()=>setNewRound(false)}
-            onCreate={async({title,period,emps,release})=>{
+            practice={practice} onSetPreset={setEmpPreset} onCancel={()=>setNewRound(false)}
+            onCreate={async({title,period,emps,release,peer})=>{
               try{
                 setErr("");
-                await createCycles({title,period,emps,release});
+                await createCycles({title,period,emps,release,peer});
                 setNewRound(false); setRoundKey(roundKeyOf({title,period}));
                 setInfo("Beurteilungsrunde für "+emps.length+" Mitarbeiter:in"+(emps.length>1?"nen":"")+" angelegt."+(release?" Sie ist freigegeben.":""));
                 await loadCycles(); return true;
               }catch(e){ setErr(deErr(e)); return false; }
             }}/>
-        : <Overview practice={practice} employees={employees} presets={presets} rounds={rounds} round={round} progress={progress}
+        : <Overview practice={practice} employees={employees} presets={presets} rounds={rounds} round={round} progress={progress} peers={peers}
+            onPeer={setRoundPeer} onClosePeers={closePeers}
             err={err} info={info} onRound={k=>{setRoundKey(k);setInfo("");}} onWizard={openWizard}
             onNewRound={()=>{setNewRound(true);setInfo("");}} onNav={nav}
             onOpenCycle={openCycle} onOpenEmployee={e=>setSel(e)}
@@ -1015,7 +1156,7 @@ function FKApp({practice,setPractice,onLogout}){
               setInfo(""); await releaseCycles(list);
             }}
             onAdd={async emp=>{
-              try{ setErr(""); await createCycles({title:round.title,period:round.period,emps:[emp],release:false}); await loadCycles(); }
+              try{ setErr(""); await createCycles({title:round.title,period:round.period,emps:[emp],release:false,peer:peerOn&&round.cycles.some(c=>c.peer_enabled)?(round.cycles.some(c=>c.peer_enabled&&isFull(c))?"voll":"kurz"):""}); await loadCycles(); }
               catch(e){ setErr(deErr(e)); }
             }}/>}
     </div>;
@@ -1038,9 +1179,10 @@ function SetupWizard({practice,setPractice,callFn,employees,presets,cycles,reloa
   const [hasCatalog,setHasCatalog]=useState(null);
   const [addMore,setAddMore]=useState(false);
   const [profSel,setProfSel]=useState(null);
+  const [profLook,setProfLook]=useState(null),[cat,setCat]=useState(null); // Vorschau der Stellenprofile
   const [invite,setInvite]=useState(null);
   const [roundDone,setRoundDone]=useState(null);
-  const fileRef=useRef(null);
+  const fileRef=useRef(null), hadLogo=useRef(!!practice.logo); // Logo schon da: nur noch in den Einstellungen ändern
   const setStep=n=>{ _setStep(n); setErr(""); setMsg(""); wzSave(practice.id,{state:"open",step:n}); window.scrollTo(0,0); };
   useEffect(()=>{ wzSave(practice.id,{state:"open",step}); },[]);
 
@@ -1052,6 +1194,7 @@ function SetupWizard({practice,setPractice,callFn,employees,presets,cycles,reloa
     }catch(e){ setErr(deErr(e)); }
   },[practice.id]);
   useEffect(()=>{ if(step===1||step===2) checkCatalog(); },[step,checkCatalog]);
+  useEffect(()=>{ if(step!==2) return; let on=true; setProfLook(null); loadCatalog(practice.id).then(c=>{ if(on) setCat(c); }); return ()=>{on=false;}; },[step,practice.id]);
   // Vorauswahl Stellenprofile: alle Vorschläge, die es noch nicht gibt
   useEffect(()=>{ if(step===2 && profSel==null) setProfSel(new Set(PROFILES.filter(p=>!presets.some(x=>x.name===p.name)).map(p=>p.name))); },[step,presets,profSel]);
 
@@ -1099,19 +1242,20 @@ function SetupWizard({practice,setPractice,callFn,employees,presets,cycles,reloa
     <p className="muted" style={{fontSize:14}}>In fünf kurzen Schritten ist Ihre Praxis startklar. Jeder Schritt lässt sich überspringen und später nachholen – unter Einstellungen können Sie den Assistenten jederzeit wieder öffnen.</p>
     <label htmlFor="wz-name">Name der Praxis</label>
     <input id="wz-name" value={name} onChange={e=>setName(e.target.value)} autoComplete="organization"/>
-    <label>Logo (optional)</label>
-    <p className="muted" style={{marginTop:0}}>Erscheint in der App, auf der Einladungsseite und im Word-Dokument.</p>
-    <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
-      {practice.logo ? <img className="logo-prev" src={practice.logo} alt={"Logo von "+practice.name}/> : <span className="muted">Noch kein Logo.</span>}
-      <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" onChange={onLogo} style={{display:"none"}}/>
-      <button className="btn sm sec" disabled={busy} onClick={()=>fileRef.current&&fileRef.current.click()}>{practice.logo?"Anderes Logo wählen":"Logo hochladen"}</button>
-    </div>
+    {hadLogo.current ? <p className="muted">Ihr Logo ist hinterlegt. Ändern oder entfernen können Sie es unter „Einstellungen“.</p> : <>
+      <label>Logo (optional)</label>
+      <p className="muted" style={{marginTop:0}}>Erscheint in der App, auf der Einladungsseite und im Word-Dokument. Sie können es auch später unter „Einstellungen“ hochladen.</p>
+      <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
+        {practice.logo ? <img className="logo-prev" src={practice.logo} alt={"Logo von "+practice.name}/> : <span className="muted">Noch kein Logo.</span>}
+        <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" onChange={onLogo} style={{display:"none"}}/>
+        <button className="btn sm sec" disabled={busy} onClick={()=>fileRef.current&&fileRef.current.click()}>{practice.logo?"Anderes Logo wählen":"Logo hochladen"}</button>
+      </div></>}
   </div>;
   else if(step===1) body=<div>
     <h2 style={{marginTop:0}}>Welche Bereiche gibt es in Ihrer Praxis?</h2>
     {hasCatalog==null ? <p className="muted">Lädt…</p>
       : !hasCatalog ? <>
-          <p className="muted" style={{fontSize:14}}>Kreuzen Sie die Bausteine an, die bei Ihnen vorkommen. Daraus entsteht Ihr Kriterienkatalog. Alles bleibt danach frei bearbeitbar.</p>
+          <p className="muted" style={{fontSize:14}}>Kreuzen Sie die Bausteine an, die bei Ihnen vorkommen. Daraus entsteht Ihr Kriterienkatalog. Mit „Ansehen“ sehen Sie die Kriterien eines Bausteins. Das sind Vorschläge: Ändern, löschen und ergänzen können Sie danach alles unter „Kriterienkatalog“.</p>
           <ModulePicker initial={MODULES.filter(m=>m.on).map(m=>m.id)} busy={busy} submitLabel="Katalog anlegen und weiter" onSubmit={ids=>addMods(ids,true)}/>
         </>
       : <>
@@ -1122,13 +1266,16 @@ function SetupWizard({practice,setPractice,callFn,employees,presets,cycles,reloa
   </div>;
   else if(step===2) body=<div>
     <h2 style={{marginTop:0}}>Stellenprofile übernehmen</h2>
-    <p className="muted" style={{fontSize:14}}>Ein Stellenprofil legt fest, wie wichtig jedes Kriterium für eine Stelle ist. Später ordnen Sie jedem Mitarbeiter ein Profil zu, dann ist die Gewichtung in jeder Runde schon vorausgefüllt. Die Vorschläge sind anpassbar.</p>
+    <p className="muted" style={{fontSize:14}}>Ein Stellenprofil legt fest, wie wichtig jedes Kriterium für eine Stelle ist. Später ordnen Sie jedem Mitarbeiter ein Profil zu, dann ist die Gewichtung in jeder Runde schon vorausgefüllt. Das sind nur Vorschläge: Mit „Ansehen“ sehen Sie, was darin steht. Ändern können Sie danach alles unter „Stellenprofile“.</p>
     {hasCatalog===false && <div className="err">Bitte legen Sie zuerst im Schritt „Bausteine“ den Katalog an – sonst gibt es nichts zu gewichten.</div>}
     {profSel && <div className="pick-list">
-      {PROFILES.map(p=>{ const has=presets.some(x=>x.name===p.name);
+      {PROFILES.map(p=>{ const own=presets.find(x=>x.name===p.name), has=!!own, seen=profLook===p.name;
         return <div className="pick-row" key={p.name}><label className="chk">
           <input type="checkbox" checked={has||profSel.has(p.name)} disabled={has} onChange={()=>setProfSel(s=>{const n=new Set(s); n.has(p.name)?n.delete(p.name):n.add(p.name); return n;})}/>
-          <span>{p.name}{has && <span className="muted" style={{fontWeight:400}}> · schon angelegt</span>}</span></label></div>; })}
+          <span>{p.name}{has && <span className="muted" style={{fontWeight:400}}> · schon angelegt</span>}</span></label>
+          {hasCatalog && cat && <button type="button" className="linkish pv-btn" aria-expanded={seen} aria-label={p.name+(seen?" schließen":" ansehen")} onClick={()=>setProfLook(seen?null:p.name)}>{seen?"Schließen":"Ansehen"}</button>}
+          {seen && cat && <div style={{flex:"1 0 100%",minWidth:0}}><ProfilePreview catalog={cat} weights={own?(own.weights||{}):profileWeights(p,cat)}/></div>}
+        </div>; })}
     </div>}
   </div>;
   else if(step===3) body=<div>
@@ -1156,9 +1303,9 @@ function SetupWizard({practice,setPractice,callFn,employees,presets,cycles,reloa
           <button className="btn sec" onClick={()=>setStep(3)}>Zu „Mitarbeiter“</button></>
       : <>
           <p className="muted" style={{fontSize:14}}>Eine Runde ist z. B. das Jahresgespräch. Sie legen sie einmal für alle an. Solange sie nicht freigegeben ist, sehen die Mitarbeiter nichts – Sie können vorher alles prüfen.</p>
-          <NewRoundForm embedded employees={active} presets={presets} cycles={cycles} onSetPreset={onSetPreset}
-            onCreate={async({title,period,emps,release})=>{
-              try{ setErr(""); await createCycles({title,period,emps,release});
+          <NewRoundForm embedded employees={active} presets={presets} cycles={cycles} practice={practice} onSetPreset={onSetPreset}
+            onCreate={async({title,period,emps,release,peer})=>{
+              try{ setErr(""); await createCycles({title,period,emps,release,peer});
                 setRoundDone("Beurteilungsrunde „"+title+"“ für "+emps.length+" Mitarbeiter:in"+(emps.length>1?"nen":"")+" angelegt."+(release?" Sie ist freigegeben.":" Geben Sie sie in der Übersicht frei, wenn alles passt."));
                 return true;
               }catch(e){ setErr(deErr(e)); return false; }
@@ -1169,7 +1316,7 @@ function SetupWizard({practice,setPractice,callFn,employees,presets,cycles,reloa
   const last=step===WZ_STEPS.length-1;
   let nextBtn;
   if(step===0) nextBtn=<button className="btn" disabled={busy} onClick={step1Next}>Weiter</button>;
-  else if(step===1) nextBtn=<button className="btn" disabled={busy||!hasCatalog} onClick={()=>setStep(2)}>Weiter</button>;
+  else if(step===1) nextBtn=hasCatalog && <button className="btn" disabled={busy} onClick={()=>setStep(2)}>Weiter</button>;
   else if(step===2) nextBtn=<button className="btn" disabled={busy||!profSel} onClick={createProfiles}>{profSel&&[...profSel].some(n=>!presets.some(x=>x.name===n))?"Ausgewählte anlegen und weiter":"Weiter"}</button>;
   else if(step===3) nextBtn=<button className="btn" onClick={()=>setStep(4)}>Weiter</button>;
   else nextBtn=<button className="btn" onClick={()=>onClose("done",roundDone?"Einrichtung abgeschlossen. "+roundDone:"Einrichtung abgeschlossen.")}>Fertig – zur Übersicht</button>;
@@ -1205,9 +1352,31 @@ function PresetSelect({presets,value,onChange,label}){
 }
 
 /* ---------- Übersicht: Stand der aktuellen Beurteilungsrunde ---------- */
-function Overview({practice,employees,presets,rounds,round,progress,err,info,onRound,onNewRound,onNav,onOpenCycle,onOpenEmployee,onRelease,onAdd,onWizard}){
+// Excel-Datei: mit round nur diese Runde (Übersicht), ohne round alle Runden der Praxis (Einstellungen)
+async function downloadExcel(practice,round){
+  const q=async t=>{const {data,error}=await db.from(t).select("*").eq("practice_id",practice.id); if(error)throw error; return data||[];};
+  const load=async c=>{
+    const [f,m,cu,pe]=await Promise.all([db.from("fk_ratings").select("*").eq("cycle_id",c.id),db.from("ma_ratings").select("*").eq("cycle_id",c.id),
+      db.from("custom_items").select("*").eq("cycle_id",c.id).order("id"),practice.peer_enabled&&c.peer_enabled?db.rpc("peer_ergebnis",{c:c.id}):{data:null}]);
+    const bad=[f,m,cu,pe].find(x=>x.error); if(bad) throw bad.error;
+    const map=l=>{const o={};(l||[]).forEach(r=>o[r.item_key]=r);return o;};
+    return {fk:map(f.data),ma:map(m.data),customs:cu.data||[],peer:peerAvg(pe.data)};
+  };
+  let employees=await q("employees"), cycles=await q("cycles");
+  if(round){ const ids=new Set(round.cycles.map(c=>c.id)); cycles=cycles.filter(c=>ids.has(c.id)); const who=new Set(cycles.map(c=>c.employee_id)); employees=employees.filter(e=>who.has(e.id)); }
+  const blob=await exportExcel({practice,employees,cycles,load,one:!!round});
+  saveBlob(APP_NAME+"_"+fileSafe(practice.name)+"_"+(round?fileSafe([round.title||"Runde",round.period].filter(Boolean).join(" ")):"alle_Runden")+"_"+new Date().toISOString().slice(0,10)+".xlsx",blob);
+}
+function ExcelButton({practice,round,sec}){
+  const [busy,setBusy]=useState(false),[err,setErr]=useState("");
+  return <><button className={"btn"+(sec?" sec":"")} disabled={busy} onClick={async()=>{ setErr("");setBusy(true); try{ await downloadExcel(practice,round); }catch(x){ setErr(deErr(x)); } setBusy(false); }}>{busy?"Wird erstellt …":"Excel herunterladen"}</button>
+    {err && <div className="err">{err}</div>}</>;
+}
+
+function Overview({practice,employees,presets,rounds,round,progress,peers,onPeer,onClosePeers,err,info,onRound,onNewRound,onNav,onOpenCycle,onOpenEmployee,onRelease,onAdd,onWizard}){
   const active=employees.filter(e=>e.active);
   const pName=id=>{ const p=presets.find(x=>x.id===id); return p?p.name:"–"; };
+  const [scopeOpen,setScopeOpen]=useState(false),[scope,setScope]=useState("kurz"); // Auswahl kurz/ausführlich
   if(!round) return <div>
     <div className="page-head"><div><h1>Übersicht</h1><p>{practice.name}</p></div></div>
     {err && <div className="err">{err}</div>}
@@ -1239,10 +1408,22 @@ function Overview({practice,employees,presets,rounds,round,progress,err,info,onR
       <span style={{display:"inline-flex",gap:6}}>{btn("Öffnen",()=>onOpenCycle(c,e))}{btn("Freigeben",()=>onRelease([c]),true)}</span>];
     if(stage==="released") return e.must_change_pw
       ? ["Einladung noch nicht angenommen", btn("Einladung senden",()=>onOpenEmployee(e))]
-      : ["Selbsteinschätzung läuft – Sie können parallel bewerten", btn("Ansehen",()=>onOpenCycle(c,e))];
-    if(stage==="locked") return [c.ma_done_at?"Fertig gemeldet am "+new Date(c.ma_done_at).toLocaleDateString("de-DE")+" – Gespräch vorbereiten":"Gesperrt – Gespräch vorbereiten", btn("Vorbereiten",()=>onOpenCycle(c,e),true)];
-    return ["Word-Dokument erstellen", btn("Dokument",()=>onOpenCycle(c,e))];
+      : c.fk_done_at ? ["Ihre Bewertung ist fertig. Es fehlt noch die Selbsteinschätzung.", btn("Ansehen",()=>onOpenCycle(c,e))]
+      : ["Sie können schon parallel bewerten", btn("Bewerten",()=>onOpenCycle(c,e),true)];
+    if(stage==="locked") return !c.fk_done_at ? ["Es fehlt noch Ihre Bewertung", btn("Bewerten",()=>onOpenCycle(c,e),true)]
+      : c.ma_done_at ? ["Gespräch vorbereiten", btn("Auswertung",()=>onOpenCycle(c,e,"eval"),true)]
+      : ["Gesperrt, bevor die Selbsteinschätzung abgegeben war", btn("Öffnen",()=>onOpenCycle(c,e))];
+    return ["Word-Dokument erstellen", btn("Dokument",()=>onOpenCycle(c,e,"eval"))];
   }
+  const maText=c=>!c||c.status==="draft"?"–":c.ma_done_at?"fertig":c.status==="released"?"läuft":"nicht abgegeben";
+  const fkText=c=>{ if(!c) return "–"; if(c.fk_done_at) return "fertig"; const p=progress[c.id]; return p?p.done+"/"+p.total:"…"; };
+  // Team-Feedback dieser Runde
+  const list=rows.filter(r=>r.c).map(r=>r.c), openRounds=list.filter(c=>c.status!=="completed");
+  const pOn=practice.peer_enabled && list.some(c=>c.peer_enabled), running=list.filter(c=>c.peer_enabled && !c.peer_closed_at && c.status!=="draft");
+  const peerText=c=>{ const p=c&&c.peer_enabled&&peers[c.id]; return !p||c.status==="draft"?"–":p.abgegeben+" von "+Math.max(p.moeglich,p.abgegeben)+(c.peer_closed_at?" · beendet":""); };
+  const full=list.some(c=>c.peer_enabled&&isFull(c));
+  const started=list.some(c=>c.peer_enabled&&((peers[c.id]||{}).abgegeben||0)>0);
+  const few=running.filter(c=>((peers[c.id]||{}).abgegeben||0)<peerMin(c)).length, maxMin=Math.max(1,...running.map(peerMin));
 
   return <div>
     <div className="page-head">
@@ -1252,6 +1433,7 @@ function Overview({practice,employees,presets,rounds,round,progress,err,info,onR
         {rounds.length>1 && <select aria-label="Andere Beurteilungsrunde anzeigen" value={round.key} onChange={e=>onRound(e.target.value)} style={{width:"auto",maxWidth:260}}>
           {rounds.map(r=><option key={r.key} value={r.key}>{roundName(r)}</option>)}
         </select>}
+        <ExcelButton practice={practice} round={round} sec/>
         <button className="btn" onClick={onNewRound}>+ Neue Runde</button>
       </div>
     </div>
@@ -1264,38 +1446,80 @@ function Overview({practice,employees,presets,rounds,round,progress,err,info,onR
     {drafts.length>1 && <div style={{display:"flex",justifyContent:"flex-end",marginBottom:10}}>
       <button className="btn sm" onClick={()=>onRelease(drafts)}>Alle {drafts.length} Entwürfe freigeben</button></div>}
     <div className="tbl-box">
-      <table>
-        <thead><tr><th>Name</th><th>Stellenprofil</th><th>Fortschritt MA</th><th>Status</th><th>Nächster Schritt</th><th></th></tr></thead>
+      <table className="stack">
+        <thead><tr><th>Name</th><th>Ihre Bewertung</th><th>Selbsteinschätzung</th>{pOn && <th>Team-Feedback</th>}<th>Stand</th><th></th></tr></thead>
         <tbody>{rows.map(r=>{
-          const pr=r.c&&progress[r.c.id]; const [txt,act]=next(r);
+          const [txt,act]=next(r);
           return <tr key={r.e.id}>
-            <td><button className="linkish" style={{fontWeight:600,color:"var(--ink)"}} onClick={()=>onOpenEmployee(r.e)}>{r.e.name}</button>
-              {r.e.position && <div className="muted">{r.e.position}</div>}</td>
-            <td style={{color:"var(--mut)"}}>{pName(r.e.weight_preset_id)}</td>
-            <td className="num">{pr && r.stage!=="draft" ? pr.done+"/"+pr.total : "–"}</td>
-            <td><span className={"pill "+STAGE[r.stage].cls}>{STAGE[r.stage].label}</span></td>
-            <td className="muted" style={{fontSize:13}}>{txt}</td>
-            <td style={{textAlign:"right",whiteSpace:"nowrap"}}>{act||null}</td>
+            <td className="full"><button className="linkish" style={{fontWeight:600,color:"var(--ink)"}} onClick={()=>onOpenEmployee(r.e)}>{r.e.name}</button>
+              <div className="muted">{[r.e.position,pName(r.e.weight_preset_id)].filter(x=>x&&x!=="–").join(" · ")||"kein Stellenprofil"}</div></td>
+            <td data-l="Ihre Bewertung" className="num">{fkText(r.c)}</td>
+            <td data-l="Selbsteinschätzung">{maText(r.c)}</td>
+            {pOn && <td data-l="Team-Feedback">{peerText(r.c)}</td>}
+            <td className="full"><span className={"pill "+STAGE[r.stage].cls}>{STAGE[r.stage].label}</span>
+              <div className="muted" style={{fontSize:13,marginTop:3}}>{txt}</div></td>
+            <td className="act" style={{textAlign:"right",whiteSpace:"nowrap"}}>{act||null}</td>
           </tr>;})}
           {rows.length===0 && <tr><td colSpan="6" className="muted">Keine aktiven Mitarbeiter.</td></tr>}
         </tbody>
       </table>
     </div>
+    {practice.peer_enabled && openRounds.length>0 && <div className="card" style={{display:"flex",gap:12,alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",padding:"14px 16px"}}>
+      <div style={{flex:"1 1 320px"}}><b style={{fontWeight:600}}>Team-Feedback: {pOn?(running.length?"läuft":"eingeschaltet")+(full?" · ausführlich (alle Kriterien)":" · kurz (8 Fragen)"):"aus"}</b>
+        <div className="muted">{pOn
+          ? "Alle im Team können sich gegenseitig einschätzen. Ergebnisse sehen Sie, wenn das Team-Feedback beendet ist"+(maxMin>1?", mindestens "+maxMin+" Rückmeldungen vorliegen":"")+" und Ihre eigene Bewertung fertig ist."
+          : active.length>1 ? "Kolleginnen und Kollegen können sich ohne Namen gegenseitig einschätzen, kurz mit 8 Fragen oder ausführlich mit allen Kriterien." : "Dafür braucht es mindestens 2 aktive Mitarbeiter."}</div>
+        {active.length>1 && active.length<=SMALL_TEAM && <div className="muted" style={{color:"var(--amber)",marginTop:4}}>{PEER_SMALL}</div>}</div>
+      <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+        {pOn && running.length>0 && <button className="btn sm" onClick={async()=>{ if(await ask({title:"Team-Feedback beenden?",
+          text:(few?few+(few===1?" Person hat":" Personen haben")+" noch zu wenige Rückmeldungen. Dort wird nichts angezeigt. ":"")+"Danach kann niemand mehr eine Rückmeldung geben. Das lässt sich nicht rückgängig machen.",confirmLabel:"Beenden"})) onClosePeers(running); }}>Beenden und auswerten</button>}
+        {pOn ? <button className="btn sm sec" onClick={async()=>{ if(await ask({title:"Team-Feedback ausschalten?",text:"In dieser Runde kann dann niemand mehr Rückmeldungen geben, und schon abgegebene werden nicht angezeigt. Sie können es wieder einschalten.",confirmLabel:"Ausschalten"})) onPeer(list.filter(c=>c.peer_enabled),false); }}>Ausschalten</button>
+          : active.length>1 && !scopeOpen && <button className="btn sm sec" onClick={()=>{setScope(list.some(isFull)?"voll":"kurz");setScopeOpen(true);}}>Einschalten</button>}
+        {pOn && running.length>0 && !started && !scopeOpen && <button className="btn sm sec" onClick={()=>{setScope(full?"voll":"kurz");setScopeOpen(true);}}>Umfang ändern</button>}
+      </div>
+      {scopeOpen && <div style={{flex:"1 1 100%"}}>
+        <ScopePick name="ov-scope" value={scope} onChange={setScope}/>
+        <div style={{display:"flex",gap:8,margin:"12px 0 0 28px"}}>
+          <button className="btn sm" onClick={()=>{setScopeOpen(false);onPeer(pOn?list.filter(c=>c.peer_enabled&&c.status!=="completed"):openRounds,true,scope);}}>{pOn?"Übernehmen":"So einschalten"}</button>
+          <button className="btn sm sec" onClick={()=>setScopeOpen(false)}>Abbrechen</button></div>
+      </div>}
+    </div>}
     <p className="muted">„Nicht begonnen“ = angelegt, aber noch nicht für den Mitarbeiter freigegeben. „Wartet auf Gespräch“ = Mitarbeiter ist fertig oder Sie haben gesperrt.</p>
   </div>;
 }
 
 /* ---------- Sammelrunde: eine Runde für mehrere Mitarbeiter ---------- */
-function NewRoundForm({employees,presets,cycles,onCreate,onCancel,onSetPreset,embedded}){
+// Schalter „Team-Feedback“ beim Anlegen einer Runde
+function PeerCheck({practice,count,value,onChange}){
+  if(!practice.peer_enabled) return <p className="muted" style={{margin:"14px 0 0"}}>Team-Feedback ist in Ihrer Praxis ausgeschaltet. Sie können es unter „Einstellungen“ einschalten.</p>;
+  const ok=count>1;
+  return <div style={{marginTop:14}}>
+    <label className="chk" style={{display:"flex",gap:10,alignItems:"flex-start",fontSize:14,margin:0,cursor:ok?"pointer":"default"}}>
+      <input type="checkbox" checked={ok&&!!value} disabled={!ok} onChange={e=>onChange(e.target.checked?"kurz":"")} style={{width:18,height:18,flex:"0 0 auto"}}/>
+      <span>Team-Feedback ohne Namen: Alle im Team können sich gegenseitig einschätzen
+        <span className="muted" style={{display:"block",fontWeight:400}}>{ok?"Zählt nicht in Ihre Prozentwerte. Sie sehen nur den Durchschnitt, keine einzelnen Antworten.":"Dafür braucht es mindestens 2 aktive Mitarbeiter."}</span></span></label>
+    {ok && value && <ScopePick name="nr-scope" value={value} onChange={onChange}/>}
+    {ok && value && <p className="muted" style={{margin:"8px 0 0"}}>{count<=SMALL_TEAM && <b style={{fontWeight:600,color:"var(--amber)"}}>{PEER_SMALL} </b>}{PEER_LEGAL}</p>}
+    {ok && value && !/Team-Feedback/i.test(practice.privacy_notice||"") && <p className="muted" style={{color:"var(--amber)",margin:"6px 0 0"}}>Ihre Datenschutzhinweise erwähnen das Team-Feedback noch nicht. Bitte ergänzen Sie sie unter „Einstellungen“, bevor Sie die Runde freigeben.</p>}
+  </div>;
+}
+
+function NewRoundForm({employees,presets,cycles,onCreate,onCancel,onSetPreset,embedded,practice}){
   const [title,setTitle]=useState("Jahresgespräch "+new Date().getFullYear());
   const [period,setPeriod]=useState("");
   const [picked,setPicked]=useState(()=>new Set(employees.map(e=>e.id)));
   const [release,setRelease]=useState(false);
+  const [peer,setPeer]=useState(""); // Team-Feedback muss bewusst angekreuzt werden
+  const [cat,setCat]=useState(null);
+  useEffect(()=>{ loadCatalog(practice.id).then(setCat); },[practice.id]);
   const [busy,setBusy]=useState(false),[err,setErr]=useState("");
   const key=roundKeyOf({title,period});
   const already=new Set((cycles||[]).filter(c=>roundKeyOf(c)===key).map(c=>c.employee_id));
   const chosen=employees.filter(e=>picked.has(e.id)&&!already.has(e.id));
   const noProfile=chosen.filter(e=>!presets.some(p=>p.id===e.weight_preset_id));
+  // Kriterien, die in einem benutzten Stellenprofil noch gar nicht eingestuft sind
+  const gaps=presets.filter(p=>chosen.some(e=>e.weight_preset_id===p.id)).map(p=>({name:p.name,
+    n:(cat||[]).reduce((n,s)=>n+s.items.filter(it=>(p.weights||{})[it.item_key]==null).length,0)})).filter(x=>x.n>0);
   const toggle=id=>setPicked(s=>{ const n=new Set(s); n.has(id)?n.delete(id):n.add(id); return n; });
   const allOn=employees.every(e=>picked.has(e.id)||already.has(e.id));
 
@@ -1304,7 +1528,7 @@ function NewRoundForm({employees,presets,cycles,onCreate,onCancel,onSetPreset,em
     if(!title.trim()){ setErr("Bitte einen Titel angeben, z. B. „Jahresgespräch 2026“."); return; }
     if(!chosen.length){ setErr("Bitte mindestens eine:n Mitarbeiter:in ankreuzen."); return; }
     setBusy(true);
-    await onCreate({title:title.trim(),period:period.trim(),emps:chosen,release});
+    await onCreate({title:title.trim(),period:period.trim(),emps:chosen,release,peer:practice.peer_enabled&&employees.length>1?peer:""});
     setBusy(false);
   }
   return <div>
@@ -1331,8 +1555,10 @@ function NewRoundForm({employees,presets,cycles,onCreate,onCancel,onSetPreset,em
           </div>; })}
         {employees.length===0 && <div className="pick-row muted">Keine aktiven Mitarbeiter.</div>}
       </div>
-      <p className="muted" style={{marginBottom:0}}>Das Stellenprofil wird am Mitarbeiter gespeichert und bei künftigen Runden wieder genutzt.
-        {noProfile.length>0 && <> {noProfile.length} ohne Stellenprofil – dort gewichten Sie selbst.</>}</p>
+      <p className="muted" style={{marginBottom:0}}>In der Runde stehen nur die Kriterien, die im Stellenprofil wichtig sind.
+        {noProfile.length>0 && <> {noProfile.length} ohne Stellenprofil: dort erscheint der ganze Katalog, und Sie gewichten selbst.</>}</p>
+      {gaps.map(x=><p key={x.name} className="muted" style={{color:"var(--amber)",margin:"6px 0 0"}}>Im Stellenprofil „{x.name}“ {x.n===1?"ist 1 Kriterium":"sind "+x.n+" Kriterien"} noch nicht eingestuft und {x.n===1?"fehlt":"fehlen"} deshalb in der Runde.</p>)}
+      <PeerCheck practice={practice} count={employees.length} value={peer} onChange={setPeer}/>
       <label className="chk" style={{display:"flex",gap:10,alignItems:"center",fontSize:14,marginTop:14,cursor:"pointer"}}>
         <input type="checkbox" checked={release} onChange={e=>setRelease(e.target.checked)} style={{width:18,height:18}}/>
         Sofort für die Mitarbeiter freigeben (sonst erst nach Ihrer Prüfung)</label>
@@ -1364,7 +1590,7 @@ function RetentionReminder({practice,employees,callFn,reload,setErr}){
 /* ---------- Datenschutzhinweise für Mitarbeiter ---------- */
 // Muster für die Informationspflicht nach Art. 13 DSGVO. Ohne Gewähr – die Praxis
 // muss die Angaben in [eckigen Klammern] ergänzen und den Text prüfen (lassen).
-function privacyTemplate(practiceName){
+function privacyTemplate(practiceName,peer){
   return `Datenschutzhinweise zur Mitarbeiterbeurteilung mit ${APP_NAME}
 
 1. Verantwortlich
@@ -1375,13 +1601,14 @@ Datenschutzbeauftragte:r: [Name und Kontakt – nur falls benannt].
 Wir nutzen ${APP_NAME}, um Kompetenzen und Entwicklungsmöglichkeiten im Team strukturiert einzuschätzen, Mitarbeitergespräche vorzubereiten und deren Ergebnisse zu dokumentieren.
 
 3. Welche Daten
-Ihr Name und Ihre Position, Ihre Selbsteinschätzung, die Einschätzung durch Ihre Führungskraft, ergänzte Aufgaben sowie Zeitpunkte der Bearbeitung. Wenn Sie freiwillig eine E-Mail-Adresse hinterlegen, auch diese.
+Ihr Name und Ihre Position, Ihre E-Mail-Adresse (für die Einrichtung Ihres Zugangs und zum Zurücksetzen des Passworts), Ihre Selbsteinschätzung, die Einschätzung durch Ihre Führungskraft, ergänzte Aufgaben sowie Zeitpunkte der Bearbeitung.${peer?" Beim freiwilligen Team-Feedback: Einschätzungen der Zusammenarbeit ohne Namen und, je nach Runde, der fachlichen Kriterien durch Kolleginnen und Kollegen sowie die Angabe, zu wem Sie bereits eine Rückmeldung abgegeben haben (nicht, welche).":""}
 
 4. Rechtsgrundlage
 Art. 6 Abs. 1 lit. b DSGVO (Durchführung des Beschäftigungsverhältnisses) [ggf. ergänzen, z. B. Betriebsvereinbarung].
 
 5. Wer sieht was
-Ihre Führungskraft sieht Ihre Selbsteinschätzung und ihre eigene Einschätzung. Sie selbst sehen nur Ihre eigene Selbsteinschätzung; die Einschätzung der Führungskraft wird Ihnen im Gespräch erläutert. Andere Kolleginnen und Kollegen haben keinen Zugriff.
+Ihre Führungskraft sieht ihre eigene Einschätzung und, sobald beide Seiten fertig sind, Ihre Selbsteinschätzung. Sie selbst sehen nur Ihre eigene Selbsteinschätzung; die Einschätzung der Führungskraft wird Ihnen im Gespräch erläutert. Andere Kolleginnen und Kollegen haben keinen Zugriff.${peer?`
+Team-Feedback: Ihre Führungskraft sieht nur den Durchschnitt der Rückmeldungen und ihre Anzahl, keine einzelnen Antworten und keine Namen. Liegt nur eine Rückmeldung vor, entspricht der Durchschnitt dieser Antwort. Es wird nicht gespeichert, von wem eine Rückmeldung stammt. In kleinen Teams kann Ihre Führungskraft trotzdem manchmal erkennen, wer wie geantwortet hat. Die Teilnahme ist freiwillig.`:""}
 
 6. Empfänger
 Der Anbieter von ${APP_NAME} [Name, Anschrift] verarbeitet die Daten in unserem Auftrag (Art. 28 DSGVO). Die Daten werden auf Servern in Frankfurt am Main gespeichert; der Hosting-Dienstleister ist ein US-Unternehmen, die Übermittlung ist durch EU-Standardvertragsklauseln abgesichert.
@@ -1428,6 +1655,7 @@ function PracticeSettings({practice,setPractice,callFn,onClose,onWizard}){
   const fileRef=useRef(null);
   function note(m){ setErr(""); setMsg(m); setTimeout(()=>setMsg(""),2500); }
 
+  const [peerOk,setPeerOk]=useState(false); // Bestätigung vor dem Einschalten des Team-Feedbacks
   async function save(patch,okText){
     setErr("");setBusy(true);
     const {data,error}=await db.from("practices").update(patch).eq("id",practice.id).select().single();
@@ -1448,15 +1676,18 @@ function PracticeSettings({practice,setPractice,callFn,onClose,onWizard}){
       const q=async(t,col="practice_id")=>{const {data,error}=await db.from(t).select("*").eq(col,pid); if(error)throw error; return data||[];};
       const employees=await q("employees"), cycles=await q("cycles");
       const ids=cycles.map(c=>c.id);
-      const byCycle=async t=>{ if(!ids.length)return []; const {data,error}=await db.from(t).select("*").in("cycle_id",ids); if(error)throw error; return data||[]; };
+      // Je Runde einzeln: Supabase liefert höchstens 1000 Zeilen pro Abfrage.
+      const byCycle=async t=>{ const out=[]; for(const id of ids){ const {data,error}=await db.from(t).select("*").eq("cycle_id",id); if(error)throw error; out.push(...(data||[])); } return out; };
+      const team=[]; for(const c of cycles.filter(c=>c.peer_enabled)){ const {data,error}=await db.rpc("peer_ergebnis",{c:c.id}); if(error)throw error; team.push({cycle_id:c.id,...peerAvg(data)}); }
       const dump={
-        hinweis:"Datenexport aus "+APP_NAME+". Enthält personenbezogene Daten – bitte sicher aufbewahren.",
+        hinweis:"Datenexport aus "+APP_NAME+". Enthält personenbezogene Daten – bitte sicher aufbewahren. Selbsteinschätzungen und Team-Feedback, die für die Führungskraft noch verborgen sind, fehlen.",
         exportiert_am:new Date().toISOString(),
         praxis:{name:practice.name, praxis_code:practice.join_code, angelegt_am:practice.created_at},
         mitarbeiter:employees.map(e=>({id:e.id,name:e.name,position:e.position,aktiv:e.active,email:e.email,angelegt_am:e.created_at})),
         beurteilungsrunden:cycles,
         bewertungen_fuehrungskraft:await byCycle("fk_ratings"),
         selbsteinschaetzungen:await byCycle("ma_ratings"),
+        team_feedback_ohne_namen:team,
         zusatzkriterien:await byCycle("custom_items"),
         katalog_bereiche:await q("catalog_sections"),
         katalog_kriterien:await q("catalog_items"),
@@ -1490,7 +1721,10 @@ function PracticeSettings({practice,setPractice,callFn,onClose,onWizard}){
         <button className="btn" type="submit" disabled={busy||!name.trim()||name.trim()===practice.name}>Speichern</button>
       </form>
 
-      <h3>Logo</h3>
+    </div>
+
+    <div className="card">
+      <h3 style={{marginTop:0}}>Logo</h3>
       <p className="muted" style={{marginTop:0}}>Erscheint oben in der App, auf der Einladungsseite und im Word-Dokument. Am besten ein querformatiges Logo auf hellem oder transparentem Hintergrund.</p>
       <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
         {practice.logo ? <img className="logo-prev" src={practice.logo} alt={"Logo von "+practice.name}/> : <span className="muted">Noch kein Logo hinterlegt.</span>}
@@ -1499,7 +1733,10 @@ function PracticeSettings({practice,setPractice,callFn,onClose,onWizard}){
         {practice.logo && <button className="btn sm sec" disabled={busy} onClick={()=>save({logo:null},"Logo entfernt.")}>Entfernen</button>}
       </div>
 
-      <h3>Praxis-Code</h3>
+    </div>
+
+    <div className="card">
+      <h3 style={{marginTop:0}}>Praxis-Code</h3>
       <p style={{marginTop:0}}><span className="tag">{practice.join_code}</span></p>
       <p className="muted">Mitarbeiter brauchen ihn bei jeder Anmeldung. Ändern Sie ihn nur, wenn ihn Unbefugte kennen: Danach müssen alle Mitarbeiter den neuen Code eingeben, ihre Passwörter bleiben gültig.</p>
       {!newCode ? <button className="btn sm sec" onClick={()=>setNewCode(true)}>Neuen Code erzeugen …</button>
@@ -1513,7 +1750,7 @@ function PracticeSettings({practice,setPractice,callFn,onClose,onWizard}){
       <h3 style={{marginTop:0}}>Datenschutzhinweise für Mitarbeiter</h3>
       <p className="muted">Als Arbeitgeber müssen Sie Ihre Mitarbeiter informieren, wie ihre Daten verarbeitet werden (Art. 13 DSGVO). Dieser Text erscheint jedem Mitarbeiter beim ersten Login und muss bestätigt werden. Ändern Sie ihn später, bestätigen alle erneut.</p>
       <p className="muted"><b>Wichtig:</b> Der Mustertext ist eine Vorlage ohne Gewähr. Ergänzen Sie alles in [eckigen Klammern] und lassen Sie ihn im Zweifel prüfen.</p>
-      {!notice && <button className="btn sm sec" onClick={()=>setNotice(privacyTemplate(practice.name))}>Mustertext einfügen</button>}
+      {!notice && <button className="btn sm sec" onClick={()=>setNotice(privacyTemplate(practice.name,practice.peer_enabled))}>Mustertext einfügen</button>}
       <label htmlFor="set-notice">Text</label>
       <textarea id="set-notice" rows="14" value={notice} onChange={e=>setNotice(e.target.value)} style={{fontSize:14,lineHeight:1.5}}/>
       {/\[[^\]]+\]/.test(notice) && <div className="err">Es stehen noch Platzhalter in [eckigen Klammern] im Text.</div>}
@@ -1521,6 +1758,30 @@ function PracticeSettings({practice,setPractice,callFn,onClose,onWizard}){
         <button className="btn" disabled={busy||notice===(practice.privacy_notice||"")} onClick={()=>save({privacy_notice:notice.trim()||null,privacy_updated_at:new Date().toISOString()},"Datenschutzhinweise gespeichert. Mitarbeiter bestätigen sie beim nächsten Login.")}>Speichern</button>
         {practice.privacy_updated_at && <span className="muted" style={{alignSelf:"center"}}>Zuletzt geändert: {new Date(practice.privacy_updated_at).toLocaleDateString("de-DE")}</span>}
       </div>
+    </div>
+
+    <div className="card">
+      <h3 style={{marginTop:0}}>Team-Feedback</h3>
+      <p className="muted">Kolleginnen und Kollegen schätzen sich gegenseitig ein. Sie sehen nur den Durchschnitt, keine einzelnen Antworten und keine Namen. Gibt es nur eine Rückmeldung, ist der Durchschnitt genau diese Antwort. Bei jeder Runde entscheiden Sie neu, ob und in welchem Umfang.</p>
+      {practice.peer_enabled ? <>
+        <p className="muted">{PEER_LEGAL}</p>
+        <p style={{margin:"0 0 10px",fontSize:14}}><b>Eingeschaltet</b>{practice.peer_ack_at?" · Prüfung bestätigt am "+new Date(practice.peer_ack_at).toLocaleDateString("de-DE"):""}</p>
+        <button className="btn sm sec" disabled={busy} onClick={async()=>{ if(await ask({title:"Team-Feedback ausschalten?",text:"In allen Runden kann dann niemand mehr Rückmeldungen geben, und schon abgegebene werden nicht angezeigt. Gelöscht wird nichts. Zum Einschalten müssen Sie die Prüfung neu bestätigen.",confirmLabel:"Ausschalten"})) save({peer_enabled:false},"Team-Feedback ist ausgeschaltet."); }}>Ausschalten</button>
+      </> : <>
+        <p style={{margin:"0 0 10px",fontSize:14}}><b>Ausgeschaltet</b></p>
+        <label className="chk" style={{display:"flex",gap:10,alignItems:"flex-start",fontSize:14,margin:"0 0 12px",cursor:"pointer"}}>
+          <input type="checkbox" checked={peerOk} disabled={busy} onChange={e=>setPeerOk(e.target.checked)} style={{width:18,height:18,flex:"0 0 auto"}}/>
+          <span>Ich bestätige: Unsere Praxis hat geprüft, dass wir Team-Feedback einsetzen dürfen.
+            <span className="muted" style={{display:"block",fontWeight:400}}>Dazu gehören der Datenschutz, die Information der Mitarbeiter und, falls vorhanden, der Betriebsrat. Im Zweifel fragen Sie bitte Ihre Rechts- oder Datenschutzberatung.</span>
+            <span className="muted" style={{display:"block",fontWeight:400,marginTop:6}}>{PEER_LEGAL}</span></span></label>
+        <button className="btn sm" disabled={busy||!peerOk} onClick={async()=>{ if(await save({peer_enabled:true,peer_ack_at:new Date().toISOString()},"Team-Feedback ist eingeschaltet. Sie können es jetzt bei einer Runde auswählen.")) setPeerOk(false); }}>Team-Feedback einschalten</button>
+      </>}
+      {practice.peer_enabled && practice.privacy_notice && !/Team-Feedback/i.test(practice.privacy_notice) &&
+        <p className="muted" style={{color:"var(--amber)"}}>Ihre Datenschutzhinweise oben erwähnen das Team-Feedback noch nicht. Bitte ergänzen: wer sich gegenseitig einschätzt, dass das Mitmachen freiwillig ist, dass Sie nur den Durchschnitt sehen, dass in kleinen Teams Rückschlüsse möglich sind und wer die Ergebnisse sieht.</p>}
+      {practice.peer_enabled && /frühestens ab 3 Rückmeldungen/.test(practice.privacy_notice||"") &&
+        <p className="muted" style={{color:"var(--amber)"}}>In Ihren Datenschutzhinweisen steht noch „frühestens ab 3 Rückmeldungen“. Das gilt für neue Runden nicht mehr. Bitte ändern Sie den Satz.</p>}
+      {practice.peer_enabled && /sieht die einzelnen Rückmeldungen/.test(practice.privacy_notice||"") &&
+        <p className="muted" style={{color:"var(--amber)"}}>In Ihren Datenschutzhinweisen steht noch, dass die Führungskraft einzelne Rückmeldungen sieht. Sie sehen jetzt nur noch den Durchschnitt. Bitte ändern Sie den Satz.</p>}
     </div>
 
     <div className="card">
@@ -1541,13 +1802,15 @@ function PracticeSettings({practice,setPractice,callFn,onClose,onWizard}){
 
     <div className="card">
       <h3 style={{marginTop:0}}>Alle Daten exportieren</h3>
-      <p className="muted">Lädt alle Daten Ihrer Praxis als Datei herunter (Mitarbeiter, Runden, Bewertungen, Katalog, Stellenprofile). Die Datei enthält Personaldaten – bitte sicher aufbewahren.</p>
-      <button className="btn sec" disabled={busy} onClick={exportAll}>Export herunterladen</button>
+      <p className="muted">Alle Mitarbeiter, alle Runden mit Bewertungen sowie Katalog und Stellenprofile als Excel-Datei. Antworten, die für Sie noch verborgen sind, fehlen. Nur eine Runde? Dann laden Sie die Excel-Datei in der Übersicht herunter. Die Datei enthält Personaldaten – bitte sicher aufbewahren.</p>
+      <ExcelButton practice={practice}/>
+      <p className="muted" style={{margin:"16px 0 6px"}}>Für den Umzug zu einem anderen Anbieter gibt es dieselben Daten als technische Datei (JSON). Zum Lesen ist sie nicht gedacht.</p>
+      <button className="btn sm sec" disabled={busy} onClick={exportAll}>Technische Datei herunterladen</button>
     </div>
 
     <div className="card" style={{borderColor:"var(--warn)"}}>
       <h3 style={{marginTop:0,color:"var(--warn)"}}>Praxis und Konto löschen</h3>
-      <p className="muted">Löscht die Praxis endgültig mit allen Mitarbeiter-Zugängen, Runden und Bewertungen sowie Ihr eigenes Konto. Das lässt sich nicht rückgängig machen. Laden Sie vorher den Export herunter, wenn Sie die Daten aufbewahren müssen.</p>
+      <p className="muted">Löscht die Praxis endgültig mit allen Mitarbeiter-Zugängen, Runden und Bewertungen sowie Ihr eigenes Konto. Das lässt sich nicht rückgängig machen. Laden Sie vorher die Excel-Datei herunter, wenn Sie die Daten aufbewahren müssen.</p>
       {!del ? <button className="btn sm danger" onClick={()=>setDel(true)}>Praxis löschen …</button>
         : <div>
             <label htmlFor="set-del">Zur Bestätigung den Praxisnamen eintippen: <b>{practice.name}</b></label>
@@ -1710,7 +1973,7 @@ function CycleWeightEditor({practice,cycle,presets,reloadPresets,onClose}){
     const w={},b={};(fr||[]).forEach(r=>{if(r.g!=null)w[r.item_key]=r.g; b[r.item_key]=r.b;});
     wRef.current=w; bRef.current=b; setWeights(w);
   })();},[practiceId,cycle.id]);
-  const sections = catalog ? buildSections(catalog,customs) : [];
+  const sections = catalog ? buildSections(catalog,customs).map(x=>({...x,items:x.items.filter(it=>!isTeam(it.key))})).filter(x=>x.items.length) : [];
 
   function setG(k,v){
     const next={...wRef.current}; if(v==null) delete next[k]; else next[k]=v;
@@ -1719,7 +1982,7 @@ function CycleWeightEditor({practice,cycle,presets,reloadPresets,onClose}){
   function fillFromPreset(preset){
     if(!preset)return;
     const next={...wRef.current};
-    Object.entries(preset.weights||{}).forEach(([k,g])=>{if(g!=null)next[k]=g;});
+    sections.forEach(x=>x.items.forEach(it=>{const g=(preset.weights||{})[it.key]; if(g!=null)next[it.key]=g;}));
     wRef.current=next; setWeights({...next});
   }
   async function save(){
@@ -1797,10 +2060,48 @@ function CycleWeightEditor({practice,cycle,presets,reloadPresets,onClose}){
 }
 
 /* ---------- Katalog-Editor (praxisweit, nur Führungskraft) ---------- */
-function CatalogManager({practice,onClose}){
+/* Reihenfolge durch Anfassen und Ziehen ändern (Maus und Finger).
+   sel = CSS-Auswahl der Zeilen in ref, onSort(von,nach). Tastatur: Pfeiltasten auf dem Griff. */
+function useSort(ref,sel,count,onSort){
+  const [drag,setDrag]=useState(null); // {from,to} – to = Einfügeposition vor Zeile „to“
+  const st=useRef(null);
+  const rows=()=>[...ref.current.querySelectorAll(sel)];
+  const calc=()=>{ const o=st.current; if(!o) return;
+    let to=rows().findIndex(r=>{const b=r.getBoundingClientRect(); return o.y<b.top+b.height/2;}); if(to<0) to=count;
+    if(to!==o.to){ o.to=to; setDrag({from:o.from,to}); } };
+  const stop=save=>{ const o=st.current; if(!o) return; st.current=null; cancelAnimationFrame(o.raf); setDrag(null);
+    if(save){ const to=o.to>o.from?o.to-1:o.to; if(to!==o.from) onSort(o.from,to); } };
+  useEffect(()=>()=>{ if(st.current) cancelAnimationFrame(st.current.raf); },[]);
+  const grip=(i,name,busy)=>({type:"button",className:"grip",disabled:busy,title:"Anfassen und verschieben","aria-label":"„"+name+"“ verschieben (ziehen oder Pfeiltasten)",
+    onClick:e=>e.stopPropagation(),
+    onPointerDown:e=>{ if(e.button||busy) return; e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId);
+      const o=st.current={from:i,to:i,y:e.clientY}; setDrag({from:i,to:i});
+      const tick=()=>{ if(st.current!==o) return; const m=70, d=o.y<m+50?-10:o.y>innerHeight-m?10:0; if(d){ window.scrollBy(0,d); calc(); } o.raf=requestAnimationFrame(tick); }; o.raf=requestAnimationFrame(tick); },
+    onPointerMove:e=>{ if(st.current){ st.current.y=e.clientY; calc(); } },
+    onPointerUp:()=>stop(true), onPointerCancel:()=>stop(false),
+    onKeyDown:e=>{ if(e.key==="Escape") return stop(false); const d=e.key==="ArrowUp"?-1:e.key==="ArrowDown"?1:0; if(!d) return; e.preventDefault(); e.stopPropagation(); const n=i+d; if(!busy&&n>=0&&n<count) onSort(i,n); }});
+  // Klasse je Zeile: gezogene Zeile blass, blaue Linie an der neuen Stelle
+  const cls=i=>!drag?"":(drag.from===i?" dragging":"")+(drag.to===i&&drag.to!==drag.from&&drag.to!==drag.from+1?" drop-before":"")+(i===count-1&&drag.to===count&&drag.from!==i?" drop-after":"");
+  return {grip,cls};
+}
+const GripDots=()=><svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true">{[3,9,15].map(y=>[3,9].map(x=><circle key={x+"-"+y} cx={x} cy={y} r="1.6"/>))}</svg>;
+
+function CatalogItems({list,busy,onSave,onDel,onSort}){
+  const ref=useRef(null), {grip,cls}=useSort(ref,":scope > .srow",list.length,onSort);
+  return <div ref={ref}>{list.map((it,i)=><div className={"srow"+cls(i)} key={it.id}>
+    <CatalogItemRow it={it} busy={busy} onSave={onSave} onDel={onDel} grip={grip(i,it.criterion,busy)}/></div>)}</div>;
+}
+
+function CatalogManager({practice,presets,reloadPresets,onClose}){
+  const [fresh,setFresh]=useState(null); // gerade angelegtes Kriterium {key,name,sid}
+  async function setPresetG(p,g){
+    const weights={...(p.weights||{})}; if(g==null) delete weights[fresh.key]; else weights[fresh.key]=g;
+    const {error}=await db.from("weight_presets").update({weights}).eq("id",p.id);
+    if(error) setErr(deErr(error)); else await reloadPresets();
+  }
   const [secs,setSecs]=useState([]);
   const [items,setItems]=useState([]);
-  const [open,setOpen]=useState(-1);
+  const [open,setOpen]=useState(null); // id des offenen Bereichs
   const [err,setErr]=useState(""),[busy,setBusy]=useState(false);
   const [adding,setAdding]=useState(null); // Set der vorhandenen Bausteine, wenn Auswahl offen
   const load=useCallback(async()=>{
@@ -1831,21 +2132,23 @@ function CatalogManager({practice,onClose}){
     if(!await ask({title:"Bereich löschen?",text:"„"+s.name+"“ wird mit allen Kriterien darin gelöscht. Das gilt für alle Mitarbeiter und künftigen Beurteilungsrunden. Bestehende Runden bleiben unverändert.",confirmLabel:"Bereich löschen",danger:true}))return;
     await run(db.from("catalog_sections").delete().eq("id",s.id));
   }
-  async function swap(table,a,b){
-    setBusy(true);
-    await db.from(table).update({sort_order:b.sort_order}).eq("id",a.id);
-    await db.from(table).update({sort_order:a.sort_order}).eq("id",b.id);
-    setBusy(false); await load();
+  // Neue Reihenfolge sofort zeigen, dann nur die geänderten Zeilen speichern.
+  async function saveOrder(table,list,from,to,setAll){
+    const l=[...list]; l.splice(to,0,l.splice(from,1)[0]);
+    const ch=l.map((x,i)=>({id:x.id,sort_order:i})).filter((x,i)=>l[i].sort_order!==i), m=Object.fromEntries(ch.map(x=>[x.id,x.sort_order]));
+    setAll(a=>a.map(x=>x.id in m?{...x,sort_order:m[x.id]}:x));
+    setBusy(true); setErr("");
+    const res=await Promise.all(ch.map(x=>db.from(table).update({sort_order:x.sort_order}).eq("id",x.id)));
+    const bad=res.find(r=>r.error); if(bad){ setErr("Die Reihenfolge wurde nicht vollständig gespeichert. "+deErr(bad.error)); await load(); }
+    setBusy(false);
   }
-  async function moveSection(s,dir){
-    const sorted=[...secs].sort((a,b)=>a.sort_order-b.sort_order);
-    const idx=sorted.findIndex(x=>x.id===s.id), j=idx+dir;
-    if(j<0||j>=sorted.length)return;
-    await swap("catalog_sections",s,sorted[j]);
-  }
+  const sorted=[...secs].sort((a,b)=>a.sort_order-b.sort_order);
+  const secRef=useRef(null), secSort=useSort(secRef,":scope > .srow > .sec-head",secs.length,(a,b)=>saveOrder("catalog_sections",sorted,a,b,setSecs));
   async function addItem(s,criterion,description){
     const order=itemsOf(s.id).reduce((m,i)=>Math.max(m,i.sort_order),-1)+1;
-    await run(db.from("catalog_items").insert({practice_id:practice.id,section_id:s.id,item_key:uid(),criterion,description:description||null,sort_order:order}));
+    const key=uid();
+    if(await run(db.from("catalog_items").insert({practice_id:practice.id,section_id:s.id,item_key:key,criterion,description:description||null,sort_order:order}))
+      && (presets||[]).length) setFresh({key,name:criterion,sid:s.id});
   }
   async function saveItem(it,criterion,description){
     await run(db.from("catalog_items").update({criterion,description:description||null}).eq("id",it.id));
@@ -1853,11 +2156,6 @@ function CatalogManager({practice,onClose}){
   async function delItem(it){
     if(!await ask({title:"Kriterium löschen?",text:"„"+it.criterion+"“ wird aus dem Katalog gelöscht. Das gilt für alle Mitarbeiter und künftigen Beurteilungsrunden.",confirmLabel:"Löschen",danger:true}))return;
     await run(db.from("catalog_items").delete().eq("id",it.id));
-  }
-  async function moveItem(it,dir){
-    const list=itemsOf(it.section_id), idx=list.findIndex(x=>x.id===it.id), j=idx+dir;
-    if(j<0||j>=list.length)return;
-    await swap("catalog_items",it,list[j]);
   }
 
   return <div>
@@ -1876,34 +2174,41 @@ function CatalogManager({practice,onClose}){
         <button className="btn sm sec" style={{marginTop:8}} onClick={()=>setAdding(null)}>Abbrechen</button>
       </div>}
       <p className="muted">Änderungen gelten praxisweit für <b>alle</b> Mitarbeiter und künftigen Beurteilungsrunden. Bereits erfasste Bewertungen zu gelöschten Kriterien entfallen. Die individuelle Ergänzung pro Mitarbeiter (in der Beurteilungsrunde) bleibt davon unberührt.</p>
+      <p className="muted"><b>Reihenfolge ändern:</b> Am Punkte-Griff links anfassen und an die neue Stelle ziehen. Das geht mit Bereichen und mit einzelnen Kriterien. In dieser Reihenfolge erscheinen sie in künftigen Runden.</p>
+      <p className="muted"><b>Wie wichtig ein Kriterium ist,</b> legen Sie nicht hier fest, sondern unter „Stellenprofile“.</p>
       {err&&<div className="err">{err}</div>}
       {busy&&<div className="muted">Speichere…</div>}
     </div>
-    {secs.map((s,i)=>{
-      const list=itemsOf(s.id);
-      return <div key={s.id}>
-        <div className="sec-head" onClick={()=>setOpen(open===i?-1:i)}>
-          <span>{s.name}</span><span className="muted">{list.length} · {open===i?"▲":"▼"}</span>
+    <div ref={secRef}>{sorted.map((s,i)=>{
+      const list=itemsOf(s.id), isOpen=open===s.id;
+      return <div key={s.id} className={"srow"+secSort.cls(i)}>
+        <div className="sec-head" onClick={()=>setOpen(isOpen?null:s.id)}>
+          <span style={{display:"flex",alignItems:"center",gap:8}}><button {...secSort.grip(i,s.name,busy)}><GripDots/></button>{s.name}</span><span className="muted">{list.length} · {isOpen?"▲":"▼"}</span>
         </div>
-        {open===i && <div className="card" style={{marginTop:4}}>
+        {isOpen && <div className="card" style={{marginTop:4}}>
           <div className="row" style={{marginBottom:8}}>
-            <button className="btn sm sec" disabled={busy} onClick={()=>moveSection(s,-1)}>▲ Bereich hoch</button>
-            <button className="btn sm sec" disabled={busy} onClick={()=>moveSection(s,1)}>▼ Bereich runter</button>
             <button className="btn sm sec" disabled={busy} onClick={()=>renameSection(s)}>Umbenennen</button>
             <button className="btn sm danger" disabled={busy} onClick={()=>delSection(s)}>Bereich löschen</button>
           </div>
-          {list.map(it=><CatalogItemRow key={it.id} it={it} busy={busy} onSave={saveItem} onDel={delItem} onMove={moveItem}/>)}
+          <CatalogItems list={list} busy={busy} onSave={saveItem} onDel={delItem} onSort={(a,b)=>saveOrder("catalog_items",list,a,b,setItems)}/>
           {list.length===0 && <p className="muted">Noch keine Kriterien in diesem Bereich.</p>}
+          {fresh && fresh.sid===s.id && <div style={{background:"var(--brand-ll)",border:"1px solid var(--brand-l)",borderRadius:6,padding:14,margin:"10px 0"}}>
+            <b style={{fontWeight:600}}>Wie wichtig ist „{fresh.name}“?</b>
+            <p className="muted" style={{margin:"2px 0 8px"}}>Es erscheint nur in Runden der Stellenprofile, für die Sie 1 bis 3 wählen. „–“ heißt: betrifft die Stelle nicht.</p>
+            {presets.map(p=><div key={p.id} style={{display:"flex",gap:12,alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",padding:"5px 0"}}>
+              <span style={{fontSize:14}}>{p.name}</span><Picker scale={G_SCALE} g value={(p.weights||{})[fresh.key]??null} onChange={v=>setPresetG(p,v)}/></div>)}
+            <button className="btn sm" style={{marginTop:8}} onClick={()=>setFresh(null)}>Fertig</button>
+          </div>}
           <CatalogAddItem busy={busy} onAdd={(k,d)=>addItem(s,k,d)}/>
         </div>}
       </div>;
-    })}
+    })}</div>
     {secs.length===0 && <div className="card muted">Katalog wird geladen …</div>}
     <div className="card"><button className="btn" onClick={onClose}>Fertig</button></div>
   </div>;
 }
 
-function CatalogItemRow({it,onSave,onDel,onMove,busy}){
+function CatalogItemRow({it,onSave,onDel,grip,busy}){
   const [edit,setEdit]=useState(false);
   const [k,setK]=useState(it.criterion),[d,setD]=useState(it.description||"");
   useEffect(()=>{setK(it.criterion);setD(it.description||"");},[it.id,it.criterion,it.description]);
@@ -1916,12 +2221,11 @@ function CatalogItemRow({it,onSave,onDel,onMove,busy}){
     </div>
   </div>;
   return <div className="item">
-    <div style={{display:"flex",justifyContent:"space-between",gap:8,alignItems:"flex-start"}}>
-      <div style={{minWidth:0}}><div style={{fontWeight:"bold"}}>{it.criterion}</div>
-        {it.description&&<div className="muted">{it.description}</div>}</div>
+    <div style={{display:"flex",justifyContent:"space-between",gap:8,flexWrap:"wrap",alignItems:"flex-start"}}>
+      <div style={{minWidth:0,display:"flex",gap:8,alignItems:"flex-start",flex:"1 1 200px"}}><button {...grip}><GripDots/></button>
+        <div style={{minWidth:0}}><div style={{fontWeight:"bold"}}>{it.criterion}</div>
+        {it.description&&<div className="muted">{it.description}</div>}</div></div>
       <div style={{whiteSpace:"nowrap",flex:"0 0 auto"}}>
-        <button className="btn sm sec" disabled={busy} title="nach oben" onClick={()=>onMove(it,-1)}>▲</button>{" "}
-        <button className="btn sm sec" disabled={busy} title="nach unten" onClick={()=>onMove(it,1)}>▼</button>{" "}
         <button className="btn sm sec" onClick={()=>setEdit(true)}>Bearbeiten</button>{" "}
         <button className="btn sm danger" disabled={busy} onClick={()=>onDel(it)}>Löschen</button>
       </div>
@@ -1963,7 +2267,7 @@ function AddEmployee({onAdd,presets}){
   </div>;
 }
 
-function EmployeeView({practice,employee,callFn,onBack,openCycle,presets,reloadPresets,onSetPreset}){
+function EmployeeView({practice,employee,callFn,onBack,openCycle,presets,reloadPresets,onSetPreset,canPeer}){
   const [presetId,setPresetId]=useState(employee.weight_preset_id||null);
   const [cycles,setCycles]=useState([]);
   const [flag,setFlag]=useState({}); // cycle_id -> true, wenn MA-Ergänzung noch nicht gegenbewertet
@@ -1978,27 +2282,26 @@ function EmployeeView({practice,employee,callFn,onBack,openCycle,presets,reloadP
     const ids=(data||[]).map(c=>c.id);
     if(ids.length){
       const {data:cust}=await db.from("custom_items").select("cycle_id,item_key,author").in("cycle_id",ids).eq("author","ma");
-      const {data:fkr}=await db.from("fk_ratings").select("cycle_id,item_key,g,b").in("cycle_id",ids);
-      const rated={}; (fkr||[]).forEach(r=>{if(r.g!=null||r.b!=null)rated[r.cycle_id+"|"+r.item_key]=true;});
+      const keys=(cust||[]).map(c=>c.item_key);
+      const {data:fkr}=keys.length?await db.from("fk_ratings").select("cycle_id,item_key,g,b,na").in("cycle_id",ids).in("item_key",keys):{data:[]};
+      const rated={}; (fkr||[]).forEach(r=>{if(fkDone(r))rated[r.cycle_id+"|"+r.item_key]=true;});
       const f={}; (cust||[]).forEach(c=>{if(!rated[c.cycle_id+"|"+c.item_key])f[c.cycle_id]=true;});
       setFlag(f);
     } else setFlag({});
   },[employee.id]);
   useEffect(()=>{load();},[load]);
 
-  async function createCycle({title,period,preset}){
+  async function createCycle({title,period,preset,peer}){
     // Katalog (Bereiche + Kriterien) als Snapshot im Zyklus einfrieren:
     // Neue Dokumente übernehmen den aktuellen Katalog, spätere Katalog-Änderungen
     // der Führungskraft wirken sich NICHT mehr rückwirkend auf dieses Dokument aus.
-    const catalogSnapshot=await loadCatalog(practice.id);
+    const catalogSnapshot=catalogForRound(await loadCatalog(practice.id),preset,peer);
     const {data,error}=await db.from("cycles")
-      .insert({practice_id:practice.id,employee_id:employee.id,title,period,catalog:catalogSnapshot}).select().single();
+      .insert({practice_id:practice.id,employee_id:employee.id,title,period,catalog:catalogSnapshot,...peerPatch(peer)}).select().single();
     if(error){setErr(deErr(error));return;}
     // Gewichtung aus Vorlage vorbefüllen (bleibt im Zyklus editierbar)
     if(preset && preset.weights){
-      const rows=Object.entries(preset.weights)
-        .filter(([,g])=>g!=null)
-        .map(([item_key,g])=>({cycle_id:data.id,item_key,g}));
+      const rows=presetRows(data,preset);
       if(rows.length) await db.from("fk_ratings").upsert(rows,{onConflict:"cycle_id,item_key"});
     }
     setShowNew(false); openCycle(data);
@@ -2032,17 +2335,22 @@ function EmployeeView({practice,employee,callFn,onBack,openCycle,presets,reloadP
       <p className="muted">
         {employee.must_change_pw
           ? <>{employee.name} hat die Einladung noch nicht angenommen.</>
-          : <>Zugang eingerichtet · {employee.email? "E-Mail hinterlegt: "+employee.email : "keine E-Mail hinterlegt"}</>}
+          : <>Zugang eingerichtet · {employee.email? "E-Mail hinterlegt: "+employee.email : employee.name+" wird bei der nächsten Anmeldung nach einer E-Mail gefragt. Ohne E-Mail lässt sich ein vergessenes Passwort nicht zurücksetzen."}</>}
       </p>
       {info&&<div className="ok">{info}</div>}
       {invite && <InviteBox invite={invite} practice={practice} onClose={()=>setInvite(null)}/>}
       <div className="row" style={{marginTop:8}}>
         <div style={{display:"flex",alignItems:"flex-end",gap:8,flexWrap:"wrap"}}>
           <button className="btn sm sec" onClick={async()=>{try{await callFn("set_active",{employee_id:employee.id,active:!employee.active});onBack();}catch(e){setErr(deErr(e));}}}>{employee.active?"Ausgeschieden: deaktivieren":"Wieder aktivieren"}</button>
-          <button className="btn sm sec" disabled={!employee.active} onClick={async()=>{
-            if(!employee.must_change_pw && !await ask({title:"Neuen Link erstellen?",text:employee.name+" kann über den neuen Link ein neues Passwort festlegen. Das bisherige Passwort gilt weiter, bis der Link benutzt wird.",confirmLabel:"Link erstellen"}))return;
+          {!employee.must_change_pw && employee.email && <button className="btn sm sec" disabled={!employee.active} onClick={async()=>{
+            if(!await ask({title:"Link zum Zurücksetzen senden?",text:employee.name+" bekommt eine E-Mail an "+employee.email+" und legt darüber selbst ein neues Passwort fest. Sie sehen den Link nicht. Das bisherige Passwort gilt weiter, bis ein neues festgelegt ist.",confirmLabel:"E-Mail senden"}))return;
+            setErr("");setInfo("");
+            const {error}=await sendReset(employee.email);
+            if(error) setErr(deErr(error)); else setInfo("Die E-Mail an "+employee.email+" ist unterwegs. Kommt nichts an, bitte auch im Spam-Ordner nachsehen.");
+          }}>Passwort vergessen: E-Mail senden</button>}
+          {employee.must_change_pw && <button className="btn sm sec" disabled={!employee.active} onClick={async()=>{
             try{const j=await callFn("invite",{employee_id:employee.id}); setErr(""); setInvite({...j.invite,name:employee.name});}catch(e){setErr(deErr(e));}
-          }}>{employee.must_change_pw?"Einladungslink erstellen":"Passwort vergessen: neuer Link"}</button>
+          }}>Einladungslink erstellen</button>}
           <button className="btn sm danger" onClick={async()=>{if(await ask({title:"Mitarbeiter löschen?",text:employee.name+" wird mit allen Beurteilungsrunden und Bewertungen endgültig gelöscht. Laden Sie vorher in den Einstellungen einen Export herunter, wenn Sie die Daten aufbewahren müssen.",confirmLabel:"Endgültig löschen",danger:true})){try{await callFn("delete",{employee_id:employee.id});onBack();}catch(e){setErr(deErr(e));}}}}>Löschen</button>
         </div>
       </div>
@@ -2051,13 +2359,13 @@ function EmployeeView({practice,employee,callFn,onBack,openCycle,presets,reloadP
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
         <h3 style={{margin:0}}>Beurteilungsrunden</h3>
         <button className="btn sm" onClick={()=>setShowNew(v=>!v)}>{showNew?"Abbrechen":"+ Neue Beurteilungsrunde"}</button></div>
-      {showNew && <NewCycleForm presets={presets} defaultPid={presetId} onCreate={createCycle}/>}
-      <table style={{marginTop:10}}>
+      {showNew && <NewCycleForm presets={presets} canPeer={canPeer} defaultPid={presetId} onCreate={createCycle}/>}
+      <table className="stack" style={{marginTop:10}}>
         <thead><tr><th>Titel</th><th>Zeitraum</th><th>Status</th><th></th></tr></thead>
         <tbody>{cycles.map(c=>
-          <tr key={c.id}><td>{c.title||"–"}</td><td>{c.period||"–"}</td>
-            <td><StatusPill s={c.status}/>{flag[c.id] && <span className="pill locked" style={{marginLeft:6}} title="Mitarbeiter hat Kriterien ergänzt – bitte gegenbewerten">MA-Ergänzung</span>}</td>
-            <td><div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center",justifyContent:"flex-end"}}>
+          <tr key={c.id}><td className="full" style={{fontWeight:600}}>{c.title||"–"}</td><td data-l="Zeitraum">{c.period||"–"}</td>
+            <td data-l="Status"><StatusPill s={c.status}/>{flag[c.id] && <span className="pill locked" style={{marginLeft:6}} title="Mitarbeiter hat Kriterien ergänzt – bitte gegenbewerten">MA-Ergänzung</span>}</td>
+            <td className="act"><div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center",justifyContent:"flex-end"}}>
               <button className="btn sm sec" onClick={()=>openCycle(c)}>Öffnen</button>
               <button className="btn sm sec" onClick={()=>setWeighCycle(c)}>Gewichtung</button>
               <button className="btn sm danger" onClick={()=>deleteCycle(c)}>Löschen</button>
@@ -2068,7 +2376,8 @@ function EmployeeView({practice,employee,callFn,onBack,openCycle,presets,reloadP
   </div>;
 }
 
-function NewCycleForm({presets,onCreate,defaultPid}){
+function NewCycleForm({presets,onCreate,defaultPid,canPeer}){
+  const [peer,setPeer]=useState("");
   const [title,setTitle]=useState(""),[period,setPeriod]=useState(""),[pid,setPid]=useState(defaultPid||""),[busy,setBusy]=useState(false);
   return <div className="item" style={{background:"var(--brand-l)",borderRadius:8,padding:12,marginTop:10}}>
     <div className="grid2">
@@ -2080,11 +2389,15 @@ function NewCycleForm({presets,onCreate,defaultPid}){
       <option value="">Ohne Stellenprofil – selbst gewichten</option>
       {presets.map(p=><option key={p.id} value={p.id}>Stellenprofil: {p.name}</option>)}
     </select>
+    {canPeer && <label style={{display:"flex",gap:10,alignItems:"center",fontSize:14,cursor:"pointer"}}>
+      <input type="checkbox" checked={!!peer} onChange={e=>setPeer(e.target.checked?"kurz":"")} style={{width:18,height:18}}/>Team-Feedback ohne Namen zu dieser Person einholen</label>}
+    {canPeer && peer && <ScopePick name="nc-scope" value={peer} onChange={setPeer}/>}
+    {canPeer && peer && <p className="muted" style={{margin:"8px 0 0"}}>Sie sehen nur den Durchschnitt. Bei wenigen Rückmeldungen lässt sich trotzdem manchmal erkennen, wer wie geantwortet hat. {PEER_LEGAL}</p>}
     <div style={{marginTop:10}}>
       <button className="btn" disabled={busy} onClick={async()=>{
         setBusy(true);
         const preset=presets.find(p=>p.id===pid)||null;
-        await onCreate({title:title.trim(),period:period.trim(),preset});
+        await onCreate({title:title.trim(),period:period.trim(),preset,peer:canPeer?peer:""});
         setBusy(false);
       }}>Beurteilungsrunde anlegen</button>
     </div>
@@ -2097,22 +2410,26 @@ function StatusPill({s}){
 }
 
 /* ---------- Cycle Editor (FK & MA) ---------- */
-function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
+function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle,startTab}){
   const isFK = role==="fk";
   const practiceId = practice ? practice.id : (employee && employee.practice_id);
   const [fk,setFk]=useState({}); const [ma,setMa]=useState({});
   const fkRef=useRef({}); const maRef=useRef({}); const chains=useRef({});
-  const [open,setOpen]=useState(-1); const [tab,setTab]=useState("edit");
+  const [open,setOpen]=useState(-1); const [tab,setTab]=useState(startTab||"edit");
   const [err,setErr]=useState(""),[saved,setSaved]=useState("");
   const [status,setStatus]=useState(cycle.status);
   const [doneAt,setDoneAt]=useState(cycle.ma_done_at||null); // „Ich bin fertig" gedrückt am
+  const [fkDoneAt,setFkDoneAt]=useState(cycle.fk_done_at||null); // Führungskraft hat ihre Bewertung abgeschlossen
+  const [peer,setPeer]=useState(null); // Team-Feedback: {stand,anzahl,schnitt,abgegeben,moeglich}
+  // Antworten des Mitarbeiters liefert die Datenbank erst, wenn beide fertig sind.
+  const maOpen = !isFK || !!(fkDoneAt && doneAt);
   const [finishing,setFinishing]=useState(false);
   const [customs,setCustoms]=useState([]); // eigene Kriterien (custom_items)
   const [catalog,setCatalog]=useState(null); // Praxis-Katalog aus DB
   const [resume,setResume]=useState(null); // {section_index,item_key} zuletzt bearbeitet
   const [loaded,setLoaded]=useState(false);
-  // Führungskraft: Selbsteinschätzung beim Bewerten zeigen? Standard: verborgen (auf diesem Gerät gemerkt).
-  const [showMa,setShowMa]=useState(()=>lsGet("pk_show_ma")==="1");
+  // Selbsteinschätzung in der Bewertungsliste zeigen (nur möglich, wenn die Antworten offen sind).
+  const [maCol,setMaCol]=useState(()=>lsGet("pk_show_ma")!=="0"); const showMa=isFK&&maOpen&&maCol;
   // Mitarbeiter: "step" = eins nach dem anderen (Standard am Handy), "list" = Liste (Standard am PC).
   const [maMode,setMaMode]=useState(()=>lsGet("pk_ma_mode")||(window.matchMedia&&window.matchMedia("(max-width:760px)").matches?"step":"list"));
   const [stepIdx,setStepIdx]=useState(null);
@@ -2124,6 +2441,22 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
   useEffect(()=>{(async()=>{
     setCatalog((cycle.catalog && cycle.catalog.length) ? cycle.catalog : await loadCatalog(practiceId));
   })();},[practiceId,cycle.id]);
+
+  // Selbsteinschätzung und Zusatz-Kriterien laden – so weit, wie die Datenbank sie freigibt.
+  async function loadAnswers(){
+    const {data:md}=await db.from("ma_ratings").select("*").eq("cycle_id",cycle.id);
+    const mm={};(md||[]).forEach(r=>mm[r.item_key]={b:r.b,na:r.na}); maRef.current=mm; setMa(mm);
+    const {data:cu}=await db.from("custom_items").select("*").eq("cycle_id",cycle.id).order("id");
+    setCustoms(cu||[]);
+  }
+  const usesPeer = isFK && practice && practice.peer_enabled && cycle.peer_enabled;
+  async function loadPeer(){
+    if(!usesPeer){ setPeer(null); return; }
+    const [{data:res,error:e1},{data:st}]=await Promise.all([db.rpc("peer_ergebnis",{c:cycle.id}),db.rpc("peer_stand",{ids:[cycle.id]})]);
+    if(e1){ setErr(deErr(e1)); return; }
+    setPeer({...peerAvg(res),...((st||[])[0]||{abgegeben:0,moeglich:0})});
+  }
+  useEffect(()=>{ loadPeer(); },[cycle.id,usesPeer]);
 
   // Schreibvorgänge pro Kriterium in Reihenfolge ausführen (keine Race-Conditions)
   function enqueue(table,k,row){
@@ -2139,12 +2472,9 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
   useEffect(()=>{(async()=>{
     if(isFK){
       const {data}=await db.from("fk_ratings").select("*").eq("cycle_id",cycle.id);
-      const m={};(data||[]).forEach(r=>m[r.item_key]={g:r.g,b:r.b}); fkRef.current=m; setFk(m);
+      const m={};(data||[]).forEach(r=>m[r.item_key]={g:r.g,b:r.b,na:r.na}); fkRef.current=m; setFk(m);
     }
-    const {data:md}=await db.from("ma_ratings").select("*").eq("cycle_id",cycle.id);
-    const mm={};(md||[]).forEach(r=>mm[r.item_key]={b:r.b}); maRef.current=mm; setMa(mm);
-    const {data:cu}=await db.from("custom_items").select("*").eq("cycle_id",cycle.id).order("id");
-    setCustoms(cu||[]);
+    await loadAnswers();
     // zuletzt bearbeitete Position laden (geräteübergreifend)
     const {data:pos}=await db.from("cycle_progress").select("*")
       .eq("cycle_id",cycle.id).eq("role",role).maybeSingle();
@@ -2156,7 +2486,7 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
   useEffect(()=>{
     if(isFK || !loaded || !catalog || stepIdx!=null) return;
     const flat=[]; buildSections(catalog,customs).forEach(sec=>sec.items.forEach(it=>flat.push(it.key)));
-    let i=flat.findIndex(k=>(maRef.current[k]||{}).b==null);
+    let i=flat.findIndex(k=>!maDone(maRef.current[k]));
     if(i<0) i=resume? Math.max(0,flat.indexOf(resume.item_key)) : 0;
     setStepIdx(i);
   },[isFK,loaded,catalog,customs,stepIdx,resume]);
@@ -2185,8 +2515,7 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
     if(!await ask({title:"Kriterium löschen?",text:q,confirmLabel:"Löschen",danger:true}))return;
     const {error}=await db.from("custom_items").delete().eq("id",it.id);
     if(error){setErr(deErr(error));return;}
-    await db.from("ma_ratings").delete().eq("cycle_id",cycle.id).eq("item_key",it.key);
-    if(isFK) await db.from("fk_ratings").delete().eq("cycle_id",cycle.id).eq("item_key",it.key);
+    // zugehörige Bewertungen entfernt die Datenbank selbst (Trigger custom_items_aufraeumen)
     setCustoms(cs=>cs.filter(c=>c.id!==it.id));
   }
 
@@ -2212,28 +2541,52 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
     await persistCatalog(next);
     // Bewertungen dieses Kriteriums NUR in diesem Zyklus entfernen
     await db.from("fk_ratings").delete().eq("cycle_id",cycle.id).eq("item_key",item_key);
-    await db.from("ma_ratings").delete().eq("cycle_id",cycle.id).eq("item_key",item_key);
     const nf={...fkRef.current}; delete nf[item_key]; fkRef.current=nf; setFk(nf);
     const nm={...maRef.current}; delete nm[item_key]; maRef.current=nm; setMa(nm);
   }
 
   function saveFk(si,k,patch){
-    const cur=fkRef.current[k]||{g:null,b:null}; const next={...cur,...patch};
+    const cur=fkRef.current[k]||{g:null,b:null,na:false}; const next={...cur,...patch};
     fkRef.current={...fkRef.current,[k]:next}; setFk(fkRef.current);
-    enqueue("fk_ratings",k,{cycle_id:cycle.id,item_key:k,g:next.g,b:next.b});
+    enqueue("fk_ratings",k,{cycle_id:cycle.id,item_key:k,g:next.g,b:next.b,na:!!next.na});
     savePos(si,k);
+    // Nachträglich bewertet (z. B. vom Mitarbeiter ergänzte Aufgabe): jetzt darf auch dessen Antwort erscheinen.
+    if(maOpen && fkDone(next) && !maRef.current[k]) chains.current["fk_ratings_"+k].then(loadAnswers);
+    if((isTeam(k)||isFull(cycle)) && fkDoneAt && fkDone(next)) chains.current["fk_ratings_"+k].then(loadPeer);
   }
-  function saveMa(si,k,b){
-    maRef.current={...maRef.current,[k]:{b}}; setMa(maRef.current);
-    enqueue("ma_ratings",k,{cycle_id:cycle.id,item_key:k,b});
+  // v: Zahl 1–5, null (leer) oder "na" (kann ich nicht beurteilen)
+  function saveMa(si,k,v){
+    const row=v==="na"?{b:null,na:true}:{b:v,na:false};
+    maRef.current={...maRef.current,[k]:row}; setMa(maRef.current);
+    enqueue("ma_ratings",k,{cycle_id:cycle.id,item_key:k,...row});
     savePos(si,k);
   }
   function flash(){setSaved("Gespeichert");clearTimeout(window.__t);window.__t=setTimeout(()=>setSaved(""),1200);}
 
   async function setStatusTo(s){
+    const nm=employee?employee.name:"Der Mitarbeiter";
+    if(s==="locked" && status==="released" && !await ask({title:"Vorzeitig sperren?",text:nm+" hat noch nicht auf „Ich bin fertig“ gedrückt und kann danach nichts mehr eintragen. Die bisherigen Antworten bleiben für Sie verborgen.",confirmLabel:"Sperren"})) return;
+    if(s==="released" && doneAt && !await ask({title:"Wieder öffnen?",text:nm+" kann die Selbsteinschätzung wieder ändern. Bis zum erneuten „Ich bin fertig“ sind die Antworten für Sie verborgen.",confirmLabel:"Wieder öffnen"})) return;
+    if(s==="completed" && !doneAt && !await ask({title:"Ohne Selbsteinschätzung abschließen?",text:nm+" hat die Selbsteinschätzung nicht abgegeben. Die Runde enthält dann nur Ihre Bewertung.",confirmLabel:"Trotzdem abschließen"})) return;
     const patch={status:s,updated_at:new Date().toISOString()}; if(s==="released") patch.ma_done_at=null;
     const {data,error}=await db.from("cycles").update(patch).eq("id",cycle.id).select().single();
-    if(error){setErr(deErr(error));return;} setStatus(s); if(s==="released") setDoneAt(null); if(reloadCycle)reloadCycle(data);
+    if(error){setErr(deErr(error));return;} setErr(""); setStatus(s); setDoneAt(data.ma_done_at||null); if(reloadCycle)reloadCycle(data);
+    if(isFK) await loadAnswers();
+  }
+  // Führungskraft schließt die eigene Bewertung ab. Ob wirklich nichts offen ist, prüft die Datenbank.
+  async function finishFk(){
+    if(!await ask({title:"Ihre Bewertung abschließen?",text:"Danach sehen Sie die Selbsteinschätzung, sobald "+(employee?employee.name:"der Mitarbeiter")+" ebenfalls fertig ist. Ihre Werte können Sie im Gespräch weiterhin anpassen.",confirmLabel:"Bewertung abschließen"})) return;
+    setFinishing(true); setErr("");
+    await Promise.all(Object.values(chains.current)); // offene Speichervorgänge abwarten
+    const {data,error}=await db.rpc("fk_abschliessen",{c:cycle.id});
+    if(error) setErr(deErr(error));
+    else { setFkDoneAt(data); if(reloadCycle) reloadCycle({...cycle,status,ma_done_at:doneAt,fk_done_at:data}); await loadAnswers(); await loadPeer(); window.scrollTo(0,0); }
+    setFinishing(false);
+  }
+  async function closePeer(){
+    if(!await ask({title:"Team-Feedback beenden?",text:((peer&&peer.abgegeben||0)<peerMin(cycle)?(peerMin(cycle)===1?"Es liegt noch keine Rückmeldung vor. ":"Es liegen weniger als "+peerMin(cycle)+" Rückmeldungen vor. Dann wird nichts angezeigt. "):"")+"Danach kann niemand mehr eine Rückmeldung zu "+(employee?employee.name:"dieser Person")+" geben. Das lässt sich nicht rückgängig machen.",confirmLabel:"Beenden"})) return;
+    const {error}=await db.rpc("peer_beenden",{ids:[cycle.id]});
+    if(error) setErr(deErr(error)); else loadPeer();
   }
 
   function jumpTo(section_index,item_key){
@@ -2248,12 +2601,11 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
   // Erste noch offene (unbeantwortete) Stelle in Reihenfolge suchen.
   // Scannt alle Kriterien der Reihe nach, überspringt beantwortete und
   // liefert die erste Lücke – funktioniert also auch, wenn man Stellen ausgelassen hat.
+  const isDone = it => isFK ? fkDone(fk[it.key]) : maDone(ma[it.key]);
   function firstOpen(secs){
     for(let si=0; si<secs.length; si++){
       for(const it of secs[si].items){
-        const done = isFK
-          ? (()=>{const f=fk[it.key]||{}; return f.g!=null||f.b!=null;})()
-          : ((ma[it.key]||{}).b!=null);
+        const done = isDone(it);
         if(!done) return {section_index:si, item_key:it.key};
       }
     }
@@ -2268,8 +2620,7 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
   let totalItems=0, doneItems=0;
   sections.forEach(sec=>sec.items.forEach(it=>{
     totalItems++;
-    if(isFK){ const f=fk[it.key]||{}; if(f.g!=null||f.b!=null) doneItems++; }
-    else { if((ma[it.key]||{}).b!=null) doneItems++; }
+    if(isDone(it)) doneItems++;
   }));
   const progPct = totalItems? Math.round(doneItems/totalItems*100) : 0;
 
@@ -2281,7 +2632,7 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
   async function finish(){
     const left=totalItems-doneItems;
     if(!await ask({title:"Selbsteinschätzung abschließen?",
-      text:(left>0?"Noch "+left+" Kriterie"+(left===1?"":"n")+" ohne Einschätzung. ":"Alle Kriterien sind eingeschätzt. ")+"Danach können Sie nichts mehr ändern. Ihre Führungskraft sieht, dass Sie fertig sind.",
+      text:(left>0?"Noch "+left+" Kriterie"+(left===1?"":"n")+" ohne Einschätzung. ":"Alle Kriterien sind eingeschätzt. ")+"Danach können Sie nichts mehr ändern. Ihre Führungskraft sieht Ihre Antworten erst, wenn sie selbst fertig bewertet hat.",
       confirmLabel:"Ich bin fertig"})) return;
     setFinishing(true); setErr("");
     try{
@@ -2296,32 +2647,46 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
   const finishBtn = !isFK && status==="released" &&
     <button className="btn" disabled={finishing} onClick={finish}>{finishing?"Wird gespeichert…":"Ich bin fertig"}</button>;
 
+  // Führungskraft: genau ein Hauptknopf für den nächsten Schritt, der Rest im ⋯-Menü.
+  const left=totalItems-doneItems;
+  const word=async()=>{ setErr(""); try{ await exportWord({practice,employee,cycle,sections,fk,ma,peer:usesPeer?peer:null,maOpen,status}); }catch(e){ setErr(deErr(e)); } };
+  let main=null;
+  if(isFK && loaded){
+    if(status==="draft") main=["Für Mitarbeiter freigeben",()=>setStatusTo("released")];
+    else if(status==="completed") main=["Word herunterladen",word];
+    else if(!fkDoneAt) main= left>0 && nextOpen ? ["Weiter bewerten · noch "+left+" offen",()=>{setTab("edit");jumpTo(nextOpen.section_index,nextOpen.item_key);}] : ["Meine Bewertung abschließen",finishFk];
+    else if(status==="locked") main=["Runde abschließen",()=>setStatusTo("completed")];
+  }
+  const more = !isFK ? [] : [
+    status==="draft" && !fkDoneAt && left===0 && ["Meine Bewertung abschließen",finishFk],
+    status==="released" && ["Bearbeitung durch Mitarbeiter sperren",()=>setStatusTo("locked")],
+    status==="locked" && ["Für Mitarbeiter wieder öffnen",()=>setStatusTo("released")],
+    status==="released" && fkDoneAt && ["Runde abschließen",()=>setStatusTo("completed")],
+    status==="completed" && ["Wieder bearbeiten",()=>setStatusTo("locked")],
+    status!=="completed" && ["Word herunterladen (Zwischenstand)",word]].filter(Boolean);
+
   return <div className="cycle-ed">
     <button className="btn sm sec" onClick={onBack}>← Zurück</button>
     <div className="card">
       <div style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}}>
         <div><h2 style={{marginTop:0}}>{cycle.title||"Beurteilungsrunde"}</h2>
           <p className="muted">{employee?employee.name:""} {cycle.period?"· "+cycle.period:""} · <StatusPill s={status}/></p></div>
-        <div className="row" style={{flex:"0 1 auto",minWidth:0,alignItems:"flex-start"}}>
-          {isFK && status==="draft" && <button className="btn sm" onClick={()=>setStatusTo("released")}>Für Mitarbeiter freigeben</button>}
-          {isFK && status==="released" && <button className="btn sm" onClick={()=>setStatusTo("locked")}>Bearbeitung sperren</button>}
-          {isFK && status==="locked" && <button className="btn sm sec" onClick={()=>setStatusTo("released")}>Wieder freigeben</button>}
-          {isFK && (status==="locked"||status==="released") && <button className="btn sm" onClick={()=>setStatusTo("completed")}>Abschließen</button>}
-          {isFK && status==="completed" && <button className="btn sm sec" onClick={()=>setStatusTo("locked")}>Wieder bearbeiten</button>}
-          {isFK && <button className="btn sm" onClick={()=>exportWord(practice,employee,cycle,comp,fk,ma,sections)}>Word herunterladen</button>}
-          {finishBtn}
+        <div style={{display:"flex",gap:6,alignItems:"flex-start"}}>
+          {main && <button className="btn" disabled={finishing} onClick={main[1]}>{main[0]}</button>}
+          {isFK && loaded && more.length>0 && <RowMenu label="Weitere Aktionen zur Runde" items={more}/>}
+          {maMode==="list" && left===0 && finishBtn}
         </div>
       </div>
       {err&&<div className="err">{err}</div>}
       {saved&&<div className="ok" style={{display:"inline-block"}}>{saved}</div>}
-      {isFK && status==="locked" && doneAt && <div className="ok">{employee?employee.name:"Der Mitarbeiter"} hat die Selbsteinschätzung am {new Date(doneAt).toLocaleDateString("de-DE")} abgeschlossen („Ich bin fertig“).</div>}
+      {isFK && loaded && status!=="draft" && <GateList name={employee?employee.name:"Mitarbeiter"} status={status} fkDoneAt={fkDoneAt} left={left} doneAt={doneAt} peer={usesPeer?peer:null} full={isFull(cycle)} onClosePeer={closePeer}/>}
       {!isFK && status==="locked" && doneAt && <div className="ok">Danke! Sie haben Ihre Selbsteinschätzung am {new Date(doneAt).toLocaleDateString("de-DE")} abgeschlossen. Ihre Führungskraft bereitet jetzt das Gespräch vor. Ändern ist nicht mehr möglich.</div>}
       {!isFK && status!=="released" && !(status==="locked" && doneAt) && <div className="err">Diese Bewertung ist aktuell {status==="locked"?"gesperrt":"abgeschlossen"} – nur Ansicht, keine Änderungen möglich.</div>}
 
-      {tab==="edit" && isFK && <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",marginTop:10}}>
-        <button className="btn sm sec" aria-pressed={showMa} onClick={()=>{const v=!showMa; setShowMa(v); lsSet("pk_show_ma",v?"1":"0");}}>
-          {showMa?"Selbsteinschätzung ausblenden":"Selbsteinschätzung einblenden"}</button>
-        <span className="muted">{showMa?"Die Werte des Mitarbeiters stehen in der Spalte „MA“. Abweichungen ab 2 Punkten sind markiert.":"Die Werte des Mitarbeiters sind verborgen, damit Sie unbeeinflusst bewerten."}</span>
+      {tab==="edit" && isFK && maOpen && <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",marginTop:10}}>
+        <button className="btn sm sec" aria-pressed={maCol} onClick={()=>{const v=!maCol; setMaCol(v); lsSet("pk_show_ma",v?"1":"0");}}>
+          {maCol?"Selbsteinschätzung ausblenden":"Selbsteinschätzung einblenden"}</button>
+        {maCol && <span className="muted">Spalte „MA“: Abweichungen ab 2 Punkten sind markiert.</span>}
       </div>}
       {tab==="edit" && !isFK && <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",marginTop:10}}>
         <span className="muted">Ansicht:</span>
@@ -2334,7 +2699,7 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
         <div className="bar"><i style={{width:progPct+"%"}}></i></div>
         <span className="txt">{doneItems}/{totalItems} bearbeitet ({progPct} %)</span>
       </div>}
-      {tab==="edit" && nextOpen && (isFK || maMode==="list") &&
+      {tab==="edit" && nextOpen && ((isFK && (status==="draft"||fkDoneAt)) || (!isFK && maMode==="list")) &&
         <div style={{marginTop:8}}>
           <button className="btn sm sec" onClick={()=>jumpTo(nextOpen.section_index,nextOpen.item_key)}>↷ Zur nächsten offenen Stelle · {nextOpenSecName}</button>
         </div>}
@@ -2351,12 +2716,12 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
         onRate={(si,k,v)=>saveMa(si,k,v)} addCustom={addCustom} delCustom={delCustom} finishBtn={finishBtn}/>}
 
     {tab==="edit" && (isFK || maMode==="list") && sections.map((sec,si)=>{
-      const sc=comp.sections[si];
       return <div key={si}>
         <div className="sec-head" onClick={()=>{const n=open===si?-1:si; setOpen(n); if(n>=0) savePos(si, (sec.items[0]||{}).key||"");}}>
-          <span>{sec.name}</span><span className="muted">{sc.done}/{sc.total} · {open===si?"▲":"▼"}</span>
+          <span>{sec.name}</span><span className="muted">{sec.items.filter(isDone).length}/{sec.items.length} · {open===si?"▲":"▼"}</span>
         </div>
         {open===si && isFK && <div className="card" style={{marginTop:4,padding:"10px 16px"}}>
+          {sec.items.some(it=>isTeam(it.key)) && <p className="muted" style={{margin:"4px 4px 10px"}}>Diese Fragen beantworten alle: Sie, {employee?employee.name:"der Mitarbeiter"}{usesPeer?" und die Kolleginnen und Kollegen":""}. Sie zählen nicht in die Prozentwerte.</p>}
           <div className={"rrow rhead"+(showMa?" withma":"")}>
             <span style={{gridArea:"nm"}}>Kriterium</span><span style={{gridArea:"g"}}>Gewichtung</span><span style={{gridArea:"b"}}>Bewertung</span>
             {showMa && <span style={{gridArea:"m",textAlign:"center"}}>MA</span>}<span style={{gridArea:"x"}}></span>
@@ -2364,9 +2729,9 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
           {groupRuns(sec.items).map(({it,sub,head})=>{
             const k=it.key; const f=fk[k]||{};
             const maAdded = it.custom && it.author==="ma";
-            return <React.Fragment key={k}>{head && <div className="rgrp">{head}</div>}<FKRow it={it} sub={sub} f={f} mb={(ma[k]||{}).b} showMa={showMa} maAdded={maAdded}
-              needsFk={maAdded && !(f.g!=null||f.b!=null)}
-              onG={v=>saveFk(si,k,{g:v})} onB={v=>saveFk(si,k,{b:v})}
+            return <React.Fragment key={k}>{head && <div className="rgrp">{head}</div>}<FKRow it={it} sub={sub} f={f} mb={(ma[k]||{}).b} mna={(ma[k]||{}).na} showMa={showMa} maAdded={maAdded}
+              needsFk={maAdded && !fkDone(f)}
+              onG={v=>saveFk(si,k,{g:v})} onB={v=>saveFk(si,k,{b:v,na:false})} onNa={v=>saveFk(si,k,{na:v,b:null})}
               onEdit={p=>editCatalogItem(k,p)}
               onRemove={()=>it.custom?delCustom(it):deleteCatalogItem(k,it.k)}/></React.Fragment>;
           })}
@@ -2374,38 +2739,46 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle}){
         </div>}
         {open===si && !isFK && <div className="card" style={{marginTop:4}}>
           {groupRuns(sec.items).map(({it,sub,head})=>{
-            const k=it.key; const f=fk[k]||{}; const mb=(ma[k]||{}).b;
+            const k=it.key; const mb=(ma[k]||{}).b, na=!!(ma[k]||{}).na;
             const maAdded = it.custom && it.author==="ma";
-            const needsFk = isFK && maAdded && !(f.g!=null||f.b!=null);
-            return <React.Fragment key={k}>{head && <div className="igrp">{head}</div>}<div className={"item"+(sub?" subitem":"")} id={"it-"+k}
-                style={needsFk?{borderLeft:"3px solid var(--brand)",paddingLeft:8}:null}>
+            return <React.Fragment key={k}>{head && <div className="igrp">{head}</div>}<div className={"item"+(sub?" subitem":"")} id={"it-"+k}>
               <div style={{fontWeight:sub?600:"bold"}}>{sub&&it.d?it.d:it.k}
-                {it.custom && <span className="muted" style={{fontWeight:"normal"}}> · {maAdded?(isFK?"vom Mitarbeiter ergänzt":"von Ihnen ergänzt"):"eigenes Kriterium"}</span>}
-                {needsFk && <span className="pill locked" style={{marginLeft:8}}>bitte gegenbewerten</span>}</div>
+                {it.custom && <span className="muted" style={{fontWeight:"normal"}}> · {maAdded?"von Ihnen ergänzt":"eigenes Kriterium"}</span>}</div>
               {it.d && !sub && <div className="muted" style={{marginBottom:6}}>{it.d}</div>}
-              {isFK && <div className="grid2">
-                <div><label>Gewichtung (G)</label><Picker scale={G_SCALE} g value={f.g??null} onChange={v=>saveFk(si,k,{g:v})}/></div>
-                <div><label>Bewertung Führungskraft (B)</label><Picker scale={B_SCALE} value={f.b??null} onChange={v=>saveFk(si,k,{b:v})}/></div>
-              </div>}
-              {isFK && <div className="muted" style={{marginTop:6}}>Selbsteinschätzung MA: <b>{mb??"–"}</b>
-                {it.custom && <button className="btn sm danger" style={{marginLeft:10}} onClick={()=>delCustom(it)}>Kriterium löschen</button>}</div>}
-              {isFK && !it.custom && <EditBaseItem it={it} onSave={p=>editCatalogItem(it.key,p)} onDelete={()=>deleteCatalogItem(it.key,it.k)}/>}
-              {!isFK && <div><label>Ihre Selbsteinschätzung</label>
-                <Picker scale={B_SCALE} value={mb??null} disabled={!maEditable} onChange={v=>saveMa(si,k,v)}/>
-                <div className="muted" style={{marginTop:4}}>{mb!=null ? mb+" = "+((B_SCALE.find(o=>o.v===mb)||{}).label||"") : "1 = unzureichend · 2 = verbesserungsbedürftig · 3 = solide · 4 = gut · 5 = sehr gut"}</div></div>}
-              {!isFK && maAdded && maEditable && <div style={{marginTop:6}}>
+              <div><label>Ihre Selbsteinschätzung</label>
+                <Picker scale={B_SCALE} value={mb??null} disabled={!maEditable} onChange={v=>saveMa(si,k,v)} na={na} naLabel={NA_TEXT} onNa={v=>saveMa(si,k,v?"na":null)}/>
+                <div className="muted" style={{marginTop:4}}>{na ? NA_TEXT : mb!=null ? mb+" = "+((B_SCALE.find(o=>o.v===mb)||{}).label||"") : "1 = unzureichend · 2 = verbesserungsbedürftig · 3 = solide · 4 = gut · 5 = sehr gut"}</div></div>
+              {maAdded && maEditable && <div style={{marginTop:6}}>
                 <button className="btn sm danger" onClick={()=>delCustom(it)}>Meine Ergänzung löschen</button></div>}
             </div></React.Fragment>;
           })}
-          {(isFK || maEditable) && <AddCustom role={role} onAdd={(krit,besch)=>addCustom(sec.name,krit,besch)}/>}
+          {maEditable && <AddCustom role={role} onAdd={(krit,besch)=>addCustom(sec.name,krit,besch)}/>}
         </div>}
       </div>;
     })}
 
     {tab==="edit" && finishBtn && maMode==="list" && <div className="card" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}>
       <span className="muted" style={{fontSize:14}}>{doneItems}/{totalItems} eingeschätzt. Wenn Sie fertig sind, geben Sie Ihre Selbsteinschätzung ab.</span>{finishBtn}</div>}
-    {tab==="eval" && isFK && <Eval comp={comp} sections={sections} fk={fk} ma={ma} practice={practice} employee={employee} cycle={cycle}/>}
+    {tab==="edit" && isFK && loaded && status!=="draft" && status!=="completed" && !fkDoneAt && <div className="card" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}>
+      <span className="muted" style={{fontSize:14}}>{left>0?doneItems+" von "+totalItems+" bewertet.":"Alles bewertet. Schließen Sie Ihre Bewertung ab, um die Antworten zu sehen."}</span>
+      {left===0 && <button className="btn" disabled={finishing} onClick={finishFk}>Meine Bewertung abschließen</button>}</div>}
+    {tab==="eval" && isFK && <Eval onWord={word} comp={comp} sections={sections} fk={fk} ma={ma} maOpen={maOpen} peer={usesPeer?peer:null} practice={practice} employee={employee} cycle={cycle}/>}
   </div>;
+}
+
+// Wer ist fertig? Erklärt der Führungskraft, wann sich die Antworten öffnen.
+function GateList({name,status,fkDoneAt,left,doneAt,peer,full,onClosePeer}){
+  const d=x=>new Date(x).toLocaleDateString("de-DE");
+  const row=(ok,t,sub,btn)=><li><span className={"ic"+(ok?" y":"")} aria-hidden="true">{ok?"✓":"○"}</span><span className="sp"><b style={{fontWeight:600}}>{t}</b><span className="muted" style={{display:"block"}}>{sub}</span></span>{btn}</li>;
+  const PT={laeuft:"Noch nicht beendet, Ergebnisse sind verborgen.",zu_wenige:"Beendet mit zu wenigen verwertbaren Rückmeldungen. Deshalb wird nichts angezeigt.",
+    chef_offen:"Beendet. Sichtbar, sobald Ihre eigene Bewertung fertig ist.",offen:"Beendet. Ergebnisse stehen in der Auswertung."};
+  return <ul className="gate" aria-label="Stand der Runde">
+    {row(!!fkDoneAt,"Ihre Bewertung",fkDoneAt?"Abgeschlossen am "+d(fkDoneAt):left>0?"Noch "+left+" offen":"Alles bewertet, aber noch nicht abgeschlossen")}
+    {row(!!doneAt,"Selbsteinschätzung von "+name,(doneAt?"Fertig seit "+d(doneAt):status==="released"?"Läuft noch":"Nicht abgegeben")
+      +(doneAt&&fkDoneAt?". Die Antworten sind geöffnet.":doneAt?". Die Antworten öffnen sich, wenn Ihre Bewertung abgeschlossen ist.":". Die Antworten sind verborgen."))}
+    {peer && row(peer.stand!=="laeuft","Team-Feedback"+(full?" (alle Kriterien)":" (8 Fragen)"),peer.abgegeben+" von "+Math.max(peer.moeglich,peer.abgegeben)+" abgegeben. "+(PT[peer.stand]||""),
+      peer.stand==="laeuft" && <button className="btn sm sec" onClick={onClosePeer}>Beenden</button>)}
+  </ul>;
 }
 
 // Standard-Kriterium NUR in diesem Dokument umbenennen/beschreiben (Führungskraft).
@@ -2461,7 +2834,7 @@ function RowMenu({items,label}){
 }
 
 /* Kompakte Bewertungszeile der Führungskraft: Name · Gewichtung · Bewertung (· MA) · ⋯ */
-function FKRow({it,sub,f,mb,showMa,maAdded,needsFk,onG,onB,onEdit,onRemove}){
+function FKRow({it,sub,f,mb,mna,showMa,maAdded,needsFk,onG,onB,onNa,onEdit,onRemove}){
   const [desc,setDesc]=useState(false),[edit,setEdit]=useState(false);
   const diff = showMa && f.b!=null && mb!=null && Math.abs(f.b-mb)>=2;
   return <div className={"rrow"+(showMa?" withma":"")+(needsFk?" need":"")+(sub?" subrow":"")} id={"it-"+it.key}>
@@ -2476,10 +2849,10 @@ function FKRow({it,sub,f,mb,showMa,maAdded,needsFk,onG,onB,onEdit,onRemove}){
       {needsFk && <span className="pill locked" style={{marginLeft:6}}>bitte gegenbewerten</span>}
       {desc && <div className="muted nm-d">{it.d}</div>}
     </div>
-    <div className="cg"><span className="mlab">Gewichtung</span><Picker scale={G_SCALE} g value={f.g??null} onChange={onG}/></div>
-    <div className="cb"><span className="mlab">Bewertung</span><Picker scale={B_SCALE} value={f.b??null} onChange={onB}/></div>
+    <div className="cg"><span className="mlab">Gewichtung</span>{isTeam(it.key)?<span className="muted">zählt nicht mit</span>:<Picker scale={G_SCALE} g value={f.g??null} onChange={onG}/>}</div>
+    <div className="cb"><span className="mlab">Bewertung</span><Picker scale={B_SCALE} value={f.b??null} onChange={onB} na={f.na} onNa={onNa}/></div>
     {showMa && <div className={"cm"}><span className="mlab">Selbsteinsch.</span>
-      <span className={"ma-val"+(diff?" diff":"")} style={{flex:1}} title={mb!=null?"Selbsteinschätzung: "+mb+" = "+((B_SCALE.find(o=>o.v===mb)||{}).label||""):"Noch keine Selbsteinschätzung"}>{mb??"–"}</span></div>}
+      <span className={"ma-val"+(diff?" diff":"")} style={{flex:1}} title={mb!=null?"Selbsteinschätzung: "+mb+" = "+((B_SCALE.find(o=>o.v===mb)||{}).label||""):mna?NA_TEXT:"Keine Angabe"}>{mb??(mna?"k. A.":"–")}</span></div>}
     <RowMenu label={"Aktionen zu „"+it.k+"“"} items={[
       it.d && !sub && [desc?"Beschreibung ausblenden":"Beschreibung anzeigen",()=>setDesc(v=>!v)],
       !it.custom && ["Nur in dieser Runde bearbeiten",()=>setEdit(true)],
@@ -2503,7 +2876,7 @@ function MAStepper({title,sections,ma,editable,idx,setIdx,doneItems,totalItems,o
   if(!n) return <div className="st">{head}<div className="st-main"><p className="muted">In dieser Runde gibt es keine Kriterien.</p></div></div>;
 
   if(i>=n){
-    const firstOpen=flat.findIndex(x=>(ma[x.it.key]||{}).b==null);
+    const firstOpen=flat.findIndex(x=>!maDone(ma[x.it.key]));
     return <div className="st">{head}
       <div className="st-main">
         <h2>{!editable?"Ende der Liste":firstOpen<0?"Alles eingeschätzt":"Fast geschafft"}</h2>
@@ -2521,11 +2894,11 @@ function MAStepper({title,sections,ma,editable,idx,setIdx,doneItems,totalItems,o
     </div>;
   }
 
-  const {si,sec,it}=flat[i]; const v=(ma[it.key]||{}).b; const maAdded=it.custom&&it.author==="ma";
+  const {si,sec,it}=flat[i]; const v=(ma[it.key]||{}).b, na=!!(ma[it.key]||{}).na; const maAdded=it.custom&&it.author==="ma";
   function pick(val){
     if(!editable) return;
-    const wasOpen = v==null;
-    onRate(si,it.key,val);
+    const wasOpen = v==null && !na;
+    onRate(si,it.key,val); if(val==null) return;
     // Bei einer neuen Antwort automatisch weiter (kurz sichtbar lassen); beim Ändern bleibt man stehen.
     if(wasOpen){ clearTimeout(timer.current); timer.current=setTimeout(()=>go(i+1),450); }
   }
@@ -2540,7 +2913,8 @@ function MAStepper({title,sections,ma,editable,idx,setIdx,doneItems,totalItems,o
         {B_SCALE.map(o=><button key={o.v} type="button" aria-pressed={v===o.v} aria-label={o.v+" – "+o.label} disabled={!editable} onClick={()=>pick(o.v)}>{o.short}</button>)}
       </div>
       <div className="st-ends"><span>{lab(1)}</span><span>{lab(5)}</span></div>
-      <div className="st-chosen" aria-live="polite">{v!=null ? <><b>{v} · {lab(v)}</b></> : <span className="muted">Noch keine Einschätzung. Tippen Sie eine Zahl von 1 bis 5.</span>}</div>
+      <button type="button" className="st-na" aria-pressed={na} disabled={!editable} onClick={()=>pick(na?null:"na")}>{NA_TEXT}</button>
+      <div className="st-chosen" aria-live="polite">{na ? <b>{NA_TEXT}</b> : v!=null ? <><b>{v} · {lab(v)}</b></> : <span className="muted">Noch keine Einschätzung. Tippen Sie eine Zahl von 1 bis 5.</span>}</div>
       {editable && maAdded && <div><button className="btn sm danger" onClick={()=>delCustom(it)}>Meine Ergänzung löschen</button></div>}
       {editable && <AddCustom role="ma" onAdd={(krit,besch)=>addCustom(sec.name,krit,besch)}/>}
     </div>
@@ -2575,15 +2949,11 @@ function AddCustom({onAdd,role}){
 function buildSummary(sections, comp, fk, ma){
   const pc=(n,max)=>max>0?n/max:null;
   const secs=comp.sections.map((c,i)=>{
-    const sec=sections[i]; let maAny=false, fkAny=false;
-    sec.items.forEach(it=>{ const g=(fk[it.key]||{}).g||0; if(!g) return;
-      if((ma[it.key]||{}).b!=null) maAny=true; if((fk[it.key]||{}).b!=null) fkAny=true; });
-    const maP=maAny?pc(c.nMa,c.max):null, fkP=fkAny?pc(c.nFk,c.max):null;
-    const both=[maP,fkP].filter(x=>x!=null);
-    return {...c, maP, fkP, avgP: both.length? both.reduce((a,b)=>a+b,0)/both.length : null};
+    return {...c, maP:pc(c.nMa,c.maxMa), fkP:pc(c.nFk,c.maxFk)};
   });
   const items=[];
   sections.forEach(sec=>groupRuns(sec.items).forEach(({it,sub})=>{
+    if(isTeam(it.key)) return;
     const f=fk[it.key]||{}, g=f.g||0, bF=f.b??null, bM=(ma[it.key]||{}).b??null;
     items.push({key:it.key, name: sub&&it.d ? it.k+" – "+it.d : it.k, section:sec.name, g, bF, bM});
   }));
@@ -2592,10 +2962,8 @@ function buildSummary(sections, comp, fk, ma){
   const develop=rated.filter(x=>x.bF<=3).sort((a,b)=>a.bF-b.bF||b.g-a.g).slice(0,5);
   const gaps=items.filter(x=>x.g>0 && x.bF!=null && x.bM!=null && Math.abs(x.bF-x.bM)>=2)
     .sort((a,b)=>Math.abs(b.bF-b.bM)-Math.abs(a.bF-a.bM)||b.g-a.g).slice(0,5);
-  const anyMa=secs.some(x=>x.maP!=null), anyFk=secs.some(x=>x.fkP!=null);
-  const tMa=anyMa?pc(comp.tot.nMa,comp.tot.max):null, tFk=anyFk?pc(comp.tot.nFk,comp.tot.max):null;
-  const tb=[tMa,tFk].filter(x=>x!=null);
-  return {secs, strengths, develop, gaps, tMa, tFk, tAvg: tb.length?tb.reduce((a,b)=>a+b,0)/tb.length:null,
+  return {secs, strengths, develop, gaps, tMa:pc(comp.tot.nMa,comp.tot.maxMa), tFk:pc(comp.tot.nFk,comp.tot.maxFk),
+    nFk:items.filter(x=>x.g>0&&x.bF!=null).length, nMa:items.filter(x=>x.g>0&&x.bM!=null).length, nAll:items.filter(x=>x.g>0).length,
     agree:comp.tot.agree, unweighted: items.filter(x=>!x.g).length};
 }
 const pc0=x=>x==null?"–":Math.round(x*100)+" %";
@@ -2614,43 +2982,111 @@ function SumList({title,hint,rows,empty,kind}){
   </div>;
 }
 
-function Eval({comp,sections,fk,ma,practice,employee,cycle}){
+const avg=a=>{ const v=a.filter(x=>x!=null); return v.length?v.reduce((x,y)=>x+y,0)/v.length:null; };
+// Team-Feedback kommt als Durchschnitt je Frage aus der Datenbank (update_09). Eine ältere Datenbank schickt
+// noch einzelne Antworten: Die werden hier sofort zusammengefasst und nirgends einzeln gezeigt.
+function peerAvg(res){
+  if(!res || res.stand!=="offen" || res.schnitt) return res;
+  const a=res.antworten||[], schnitt={};
+  a.forEach(x=>Object.keys(x).forEach(k=>{ if(!(k in schnitt)){ const v=avg(a.map(y=>y[k]??null)); schnitt[k]=v==null?null:Math.round(v*10)/10; } }));
+  return {stand:"offen",anzahl:a.length,schnitt};
+}
+const peerCount=peer=>peer&&peer.stand==="offen"?(peer.anzahl||0):0;
+const nPeers=n=>n+" Rückmeldung"+(n===1?"":"en");
+// Zeilen des Vergleichs: je Frage Führungskraft, Selbsteinschätzung und Ø Team
+// full: alle Kriterien der Runde statt nur der 8 Team-Fragen. Selbst ergänzte Aufgaben bekommen die Kolleg:innen nicht.
+const peerItem=(it,full)=>isTeam(it.key)||(full&&!it.custom);
+function teamRows(sections,fk,ma,peer,full){
+  const n=peerCount(peer), sch=n?(peer.schnitt||{}):{}; if(!n) full=false;
+  return sections.flatMap(s=>groupRuns(s.items).filter(({it})=>peerItem(it,full)).map(({it,sub})=>({key:it.key,sec:s.name,si:s.si,name:sub&&it.d?it.k+" – "+it.d:it.k,
+    g:isTeam(it.key)?0:((fk[it.key]||{}).g||0),
+    fk:(fk[it.key]||{}).b??null, ma:(ma[it.key]||{}).b??null, team:sch[it.key]??null})));
+}
+// Ergebnis des Teams je Bereich in Prozent, gewichtet wie bei der Führungskraft
+const teamPct=rows=>{ const r=rows.filter(x=>x.g>0&&x.team!=null), m=r.reduce((n,x)=>n+x.g*5,0); return m?r.reduce((n,x)=>n+x.g*x.team,0)/m:null; };
+
+function TeamCompare({rows,n,peer}){
+  const full=rows.some(r=>!isTeam(r.key)), cols=3+(n?1:0);
+  const cell=(v,i)=><td key={i} className="num">{fmt1(v)}</td>;
+  const foot=[avg(rows.map(r=>r.fk)),avg(rows.map(r=>r.ma)),...(n?[avg(rows.map(r=>r.team))]:[])];
+  return <div className="ev-card">
+    <h3>{full?"Alle Bewertungen im Vergleich":"Zusammenarbeit im Team: alle im Vergleich"}</h3>
+    <p className="muted" style={{margin:"0 0 8px"}}>Gleiche Fragen, verschiedene Blickwinkel (1 bis 5). „–“ heißt keine Angabe oder nicht beurteilbar. Das Team-Feedback zählt nicht in die Zielerreichung.{n>0?" Ø Team ist der Durchschnitt aus "+nPeers(n)+"."+(n===1?" Er entspricht also genau dieser einen Rückmeldung.":""):""}</p>
+    {peer && peer.stand!=="offen" && <p className="muted">{peer.stand==="laeuft"?"Das Team-Feedback läuft noch.":peer.stand==="zu_wenige"?"Es gibt zu wenige verwertbare Rückmeldungen. Deshalb wird nichts angezeigt.":"Das Team-Feedback erscheint, sobald Ihre eigene Bewertung fertig ist."}</p>}
+    <div style={{overflowX:"auto"}}><table className="cmp">
+      <thead><tr><th>Frage</th><th>Führungskraft</th><th>Selbst</th>{n>0 && <th>Ø Team</th>}</tr></thead>
+      <tbody>{rows.map((r,i)=><React.Fragment key={r.key}>{full && (i===0||rows[i-1].sec!==r.sec) && <tr><td colSpan={cols} style={{fontWeight:600,background:"#F9FAFB"}}>{r.sec}</td></tr>}<tr><td>{r.name}</td>{cell(r.fk,"f")}{cell(r.ma,"m")}{n>0 && <td className="num" style={{background:"var(--brand-ll)"}}><b>{fmt1(r.team)}</b></td>}</tr></React.Fragment>)}
+        <tr style={{fontWeight:600,background:"#F9FAFB"}}><td>Durchschnitt</td>{foot.map(cell)}</tr></tbody>
+    </table></div>
+  </div>;
+}
+
+// Eine einzelne Bewertung ganz ansehen
+function EvalSingle({title,hint,sections,get,weight}){
+  const lab=x=>(B_SCALE.find(o=>o.v===x)||{}).label||"";
+  return <div>
+    <div className="ev-card"><h3>{title}</h3><p className="muted" style={{margin:0}}>{hint}</p></div>
+    {sections.map(sec=>sec.items.length>0 && <div className="ev-card" key={sec.name+sec.si}><h3>{sec.name}</h3>
+      <table><tbody>{groupRuns(sec.items).map(({it,sub})=>{ const r=get(it.key)||{};
+        return <tr key={it.key}><td>{sub&&it.d?it.k+" – "+it.d:it.k}{weight && !isTeam(it.key) && <span className="muted"> · Gewichtung {r.g||"–"}</span>}</td>
+          <td className="num" style={{width:40,textAlign:"right"}}>{r.b??"–"}</td><td className="muted" style={{width:"32%"}}>{r.b!=null?lab(r.b):r.na?NA_TEXT:"keine Angabe"}</td></tr>; })}</tbody></table></div>)}
+  </div>;
+}
+
+function Eval({onWord,comp,sections,fk,ma,maOpen,peer,practice,employee,cycle}){
+  const [view,setView]=useState("cmp"); // cmp | fk | ma
   const S=buildSummary(sections,comp,fk,ma);
   const bars=S.secs.filter(x=>x.max>0);
+  const full=isFull(cycle), team=teamRows(sections,fk,ma,peer,full), nPeer=peerCount(peer);
+  const showTeam=full&&nPeer>0; // Team-Balken gibt es nur beim ausführlichen Feedback
+  const views=[["cmp","Vergleich"],["fk","Führungskraft"],...(maOpen?[["ma","Selbsteinschätzung"]]:[])];
+  const who=employee?employee.name:"";
   return <div className="print-area">
     <div className="ev-head">
       <div>
-        <h2 style={{margin:0}}>Auswertung · {employee?employee.name:""}</h2>
+        <h2 style={{margin:0}}>Auswertung · {who}</h2>
         <p className="muted" style={{margin:"2px 0 0"}}>{practice?practice.name:""} · {cycle.title||"Beurteilungsrunde"}{cycle.period?" · "+cycle.period:""} · Stand {new Date().toLocaleDateString("de-DE")}</p>
       </div>
-      <div style={{display:"flex",gap:12,alignItems:"center"}}>
+      <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
         {practice && practice.logo && <img src={practice.logo} alt={"Logo von "+practice.name} style={{maxHeight:44,maxWidth:180,objectFit:"contain"}}/>}
-        <button className="btn sec no-print" onClick={()=>window.print()}>Als PDF speichern / drucken</button>
+        <div className="no-print" style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+          <button className="btn" onClick={onWord}>Word herunterladen</button>
+          <button className="btn sec" onClick={()=>window.print()}>Als PDF speichern / drucken</button>
+        </div>
       </div>
     </div>
-
-    <div className="tiles">
-      {[["Zielerreichung gesamt",S.tAvg,"Ø aus Selbsteinschätzung und Führungskraft",true],
-        ["Selbsteinschätzung",S.tMa,fmt1(comp.tot.nMa)+" von "+comp.tot.max+" Punkten"],
-        ["Bewertung Führungskraft",S.tFk,fmt1(comp.tot.nFk)+" von "+comp.tot.max+" Punkten"],
+    <div className="views no-print" role="group" aria-label="Welche Bewertung ansehen?">
+      {views.map(([k,t])=><button key={k} className={"btn sm "+(view===k?"":"sec")} aria-pressed={view===k} onClick={()=>setView(k)}>{t}</button>)}
+    </div>
+    {view==="fk" ? <EvalSingle title="Bewertung der Führungskraft" hint={S.nFk+" von "+S.nAll+" gewichteten Kriterien bewertet."} sections={sections} get={k=>fk[k]} weight/>
+    : view==="ma" && maOpen ? <EvalSingle title={"Selbsteinschätzung von "+who} hint={S.nMa+" von "+S.nAll+" gewichteten Kriterien eingeschätzt."} sections={sections} get={k=>ma[k]}/>
+    : <>
+    {!maOpen && <div className="ok" style={{background:"var(--brand-ll)",color:"var(--ink)"}}>Zwischenstand nur mit Ihrer Bewertung. Die Selbsteinschätzung erscheint, wenn Sie und {who||"der Mitarbeiter"} fertig sind.</div>}
+    <div className="tiles" style={{gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))"}}>
+      {[["Zielerreichung",S.tFk,"Bewertung der Führungskraft · "+S.nFk+" von "+S.nAll+" Kriterien",true],
+        ["Selbsteinschätzung",S.tMa,maOpen?S.nMa+" von "+S.nAll+" Kriterien":"noch verborgen"],
         ["Übereinstimmung",S.agree,"Selbstbild und Fremdbild"]].map(([l,v,sub,main])=>
         <div key={l} className={"tile"+(main?" main":"")}><div className="l">{l}</div><div className="n">{pc0(v)}</div><div className="muted" style={{fontSize:12}}>{sub}</div></div>)}
+      {nPeer>0 && <div className="tile"><div className="l">Team-Feedback</div><div className="n">{showTeam?pc0(teamPct(team)):"Ø "+fmt1(avg(team.map(r=>r.team)))}</div><div className="muted" style={{fontSize:12}}>{showTeam?"alle Kriterien, gewichtet · ":"von 5 · "}Durchschnitt aus {nPeers(nPeer)}</div></div>}
     </div>
     {S.unweighted>0 && <p className="muted no-print">{S.unweighted} Kriterien ohne Gewichtung zählen nicht mit.</p>}
 
     <div className="ev-card">
       <h3>Bereiche im Vergleich</h3>
-      <div className="ev-legend"><span><i className="sw fk"></i>Führungskraft</span><span><i className="sw ma"></i>Selbsteinschätzung</span></div>
+      <div className="ev-legend"><span><i className="sw fk"></i>Führungskraft</span><span><i className="sw ma"></i>Selbsteinschätzung</span>{showTeam && <span><i className="sw tm"></i>Team (Durchschnitt)</span>}</div>
       {bars.length===0 ? <p className="muted">Sobald Gewichtungen und Bewertungen vorliegen, erscheinen hier die Bereiche.</p>
         : <div className="ev-bars">{bars.map(b=><div className="ev-bar" key={b.si}>
             <div className="ev-bn">{b.name}</div>
             <div className="ev-bt">
               <div className="ev-track"><i className="fk" style={{width:Math.round((b.fkP||0)*100)+"%"}}></i></div>
               <div className="ev-track"><i className="ma" style={{width:Math.round((b.maP||0)*100)+"%"}}></i></div>
+              {showTeam && <div className="ev-track"><i className="tm" style={{width:Math.round((teamPct(team.filter(r=>r.si===b.si))||0)*100)+"%"}}></i></div>}
             </div>
-            <div className="ev-bv"><span>{pc0(b.fkP)}</span><span>{pc0(b.maP)}</span></div>
+            <div className="ev-bv"><span>{pc0(b.fkP)}</span><span>{pc0(b.maP)}</span>{showTeam && <span>{pc0(teamPct(team.filter(r=>r.si===b.si)))}</span>}</div>
           </div>)}</div>}
     </div>
+
+    {team.length>0 && <TeamCompare rows={team} n={nPeer} peer={peer}/>}
 
     <div className="ev-grid">
       <SumList title="Stärken" hint="Am besten bewertet (Führungskraft, ab 4), wichtige zuerst." rows={S.strengths} empty="Noch keine Kriterien mit 4 oder 5 bewertet."/>
@@ -2660,29 +3096,32 @@ function Eval({comp,sections,fk,ma,practice,employee,cycle}){
 
     <div className="ev-card">
       <h3>Tabelle je Bereich (Nutzwert = Gewichtung × Bewertung)</h3>
+      <p className="muted" style={{margin:"0 0 8px"}}>Punkte „erreicht / möglich“. Möglich sind nur die Punkte der tatsächlich bewerteten Kriterien.</p>
       <div style={{overflowX:"auto"}}><table>
-        <thead><tr><th>Bereich</th><th>Max.</th><th>Erreicht MA</th><th>Erreicht FK</th><th>MA %</th><th>FK %</th><th>Übereinst.</th></tr></thead>
-        <tbody>{S.secs.map(x=>
-          <tr key={x.si}><td>{x.name}</td><td className="num">{x.max}</td><td className="num">{x.nMa}</td><td className="num">{x.nFk}</td>
-            <td className="num">{pc0(x.maP)}</td><td className="num">{pc0(x.fkP)}</td><td className="num">{pct(x.agree)}</td></tr>)}
+        <thead><tr><th>Bereich</th><th>Führungskraft</th><th>FK %</th><th>Selbst</th><th>Selbst %</th><th>Übereinst.</th></tr></thead>
+        <tbody>{bars.map(x=>
+          <tr key={x.si}><td>{x.name}</td><td className="num">{x.nFk} / {x.maxFk}</td><td className="num">{pc0(x.fkP)}</td><td className="num">{x.nMa} / {x.maxMa}</td>
+            <td className="num">{pc0(x.maP)}</td><td className="num">{pct(x.agree)}</td></tr>)}
           <tr style={{fontWeight:"bold",background:"var(--brand-ll)"}}>
-            <td>GESAMT</td><td className="num">{comp.tot.max}</td><td className="num">{comp.tot.nMa}</td><td className="num">{comp.tot.nFk}</td>
-            <td className="num">{pc0(S.tMa)}</td><td className="num">{pc0(S.tFk)}</td><td className="num">{pct(comp.tot.agree)}</td></tr>
+            <td>GESAMT</td><td className="num">{comp.tot.nFk} / {comp.tot.maxFk}</td><td className="num">{pc0(S.tFk)}</td><td className="num">{comp.tot.nMa} / {comp.tot.maxMa}</td>
+            <td className="num">{pc0(S.tMa)}</td><td className="num">{pct(comp.tot.agree)}</td></tr>
         </tbody></table></div>
     </div>
+    </>}
   </div>;
 }
 
 /* ---------- Erster Login: eigenes Passwort festlegen (MA) ---------- */
 function FirstLoginSetup({employee,onDone}){
-  const [pw,setPw]=useState(""),[pw2,setPw2]=useState(""),[email,setEmail]=useState("");
+  const [pw,setPw]=useState(""),[pw2,setPw2]=useState(""),[email,setEmail]=useState(""),[email2,setEmail2]=useState("");
   const [err,setErr]=useState(""),[busy,setBusy]=useState(false);
   async function go(){
     setErr("");
     {const p=pwProblem(pw); if(p){setErr(p);return;}}
     if(pw!==pw2){setErr("Die Passwörter stimmen nicht überein.");return;}
+    {const p=emailProblem(email,email2); if(p){setErr(p);return;}}
     setBusy(true);
-    try{ await callSelf("setup",{password:pw, email:email.trim()||null}); onDone(); }
+    try{ await callSelf("setup",{password:pw, email:email.trim()}); onDone(); }
     catch(e){ setErr(deErr(e)); setBusy(false); }
   }
   return <div className="center">
@@ -2695,10 +3134,38 @@ function FirstLoginSetup({employee,onDone}){
       <PwHint pw={pw}/>
       <label>Passwort wiederholen</label>
       <input type="password" value={pw2} onChange={e=>setPw2(e.target.value)}/>
-      <label>Ihre E-Mail (optional – für „Passwort vergessen")</label>
-      <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@beispiel.de"/>
-      <p className="muted">Ohne E-Mail können Sie sich anmelden; ein vergessenes Passwort setzt dann die Führungskraft zurück.</p>
+      <label htmlFor="fl-mail">Ihre E-Mail</label>
+          <input id="fl-mail" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@beispiel.de"/>
+          <label htmlFor="fl-mail2">E-Mail wiederholen</label>
+          <input id="fl-mail2" type="email" autoComplete="off" value={email2} onChange={e=>setEmail2(e.target.value)}/>
+          <EmailWhy/>
       <div style={{marginTop:8}}><button className="btn" disabled={busy} onClick={go}>Passwort speichern &amp; loslegen</button></div>
+    </div>
+  </div>;
+}
+
+/* ---------- Zugang ohne E-Mail: einmal nachtragen (MA) ---------- */
+function EmailSetup({employee,onDone}){
+  const [email,setEmail]=useState(""),[email2,setEmail2]=useState("");
+  const [err,setErr]=useState(""),[busy,setBusy]=useState(false);
+  async function go(){
+    const p=emailProblem(email,email2); if(p){setErr(p);return;}
+    setErr("");setBusy(true);
+    try{ await callSelf("set_email",{email:email.trim()}); onDone(); }
+    catch(e){ setErr(deErr(e)); setBusy(false); }
+  }
+  return <div className="center">
+    <div className="card">
+      <h2 style={{marginTop:0}}>Hallo {employee.name}, bitte noch Ihre E‑Mail</h2>
+      {err&&<div className="err">{err}</div>}
+      <form onSubmit={e=>{e.preventDefault(); if(!busy)go();}}>
+          <label htmlFor="es-mail">Ihre E-Mail</label>
+          <input id="es-mail" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@beispiel.de"/>
+          <label htmlFor="es-mail2">E-Mail wiederholen</label>
+          <input id="es-mail2" type="email" autoComplete="off" value={email2} onChange={e=>setEmail2(e.target.value)}/>
+          <EmailWhy/>
+          <div style={{marginTop:8}}><button className="btn" type="submit" disabled={busy}>Speichern und weiter</button></div>
+      </form>
     </div>
   </div>;
 }
@@ -2739,7 +3206,7 @@ function InviteBox({invite,practice,onClose}){
   const until=new Date(invite.expires_at).toLocaleDateString("de-DE");
   const subject="Ihre Einladung zum "+APP_NAME+" – "+practice.name;
   const text="Hallo "+invite.name+",\n\nfür unsere Mitarbeitergespräche nutzen wir "+APP_NAME+". "
-    +"Bitte öffnen Sie diesen persönlichen Link und legen Sie Ihr eigenes Passwort fest:\n\n"+url
+    +"Bitte öffnen Sie diesen persönlichen Link. Dort tragen Sie Ihre E-Mail-Adresse ein und legen Ihr eigenes Passwort fest:\n\n"+url
     +"\n\nDer Link gilt bis "+until+" und nur einmal. Bitte geben Sie ihn nicht weiter.\n"
     +"Danach melden Sie sich mit dem Praxis-Code "+practice.join_code+", Ihrem Namen und Ihrem Passwort an.\n\n"
     +"Viele Grüße\n"+practice.name;
@@ -2752,7 +3219,7 @@ function InviteBox({invite,practice,onClose}){
   async function share(){ try{ await navigator.share({title:subject,text}); }catch(e){} }
   return <div style={{background:"var(--brand-l)",borderRadius:10,padding:14,marginTop:12}}>
     <div style={{fontWeight:"bold"}}>Einladung für {invite.name}</div>
-    <p className="muted" style={{margin:"4px 0 10px"}}>Schicken Sie {invite.name} diesen persönlichen Link. Er gilt bis {until} und nur einmal. Wer ihn hat, kann das Passwort festlegen – bitte nur an {invite.name} selbst senden. Der Link wird nur jetzt angezeigt; Sie können aber jederzeit einen neuen erstellen.</p>
+    <p className="muted" style={{margin:"4px 0 10px"}}>Schicken Sie {invite.name} diesen persönlichen Link. Er gilt bis {until} und nur einmal. Wer ihn hat, kann das Passwort festlegen – bitte nur an {invite.name} selbst senden. Der Link wird nur jetzt angezeigt. Bis {invite.name} den Zugang eingerichtet hat, können Sie jederzeit einen neuen erstellen.</p>
     <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
       <a className="btn" href={mailto} style={{textDecoration:"none"}}>Per E-Mail senden</a>
       <button className="btn sec" onClick={()=>copy("Einladungstext",text)}>Text kopieren (für Messenger)</button>
@@ -2778,7 +3245,7 @@ function InviteBox({invite,practice,onClose}){
 /* ---------- Einladung annehmen (MA) ---------- */
 function InviteAccept({token,onDone,onCancel}){
   const [info,setInfo]=useState(null),[bad,setBad]=useState("");
-  const [pw,setPw]=useState(""),[pw2,setPw2]=useState("");
+  const [pw,setPw]=useState(""),[pw2,setPw2]=useState(""),[email,setEmail]=useState(""),[email2,setEmail2]=useState("");
   const [err,setErr]=useState(""),[busy,setBusy]=useState(false);
   useEffect(()=>{(async()=>{
     try{ setInfo(await callLogin({action:"invite_info",token})); }catch(e){ setBad(deErr(e)); }
@@ -2787,9 +3254,10 @@ function InviteAccept({token,onDone,onCancel}){
     setErr("");
     const p=pwProblem(pw); if(p){setErr(p);return;}
     if(pw!==pw2){setErr("Die Passwörter stimmen nicht überein.");return;}
+    const m=emailProblem(email,email2); if(m){setErr(m);return;}
     setBusy(true);
     try{
-      const j=await callLogin({action:"accept_invite",token,password:pw});
+      const j=await callLogin({action:"accept_invite",token,password:pw,email:email.trim()});
       saveCode(j.practice_code);
       const {error}=await db.auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});
       if(error) throw error;
@@ -2805,8 +3273,8 @@ function InviteAccept({token,onDone,onCancel}){
       </> : !info ? <p className="muted">Einladung wird geprüft…</p> : <>
         {info.logo && <img className="logo-prev" src={info.logo} alt={info.practice}/>}
         <h2 style={{marginTop:info.logo?10:0}}>Willkommen, {info.employee}</h2>
-        <p>Sie wurden von <b>{info.practice}</b> eingeladen. Bitte legen Sie Ihr eigenes Passwort fest.</p>
-        <p className="muted">Damit melden Sie sich künftig an – zusammen mit Ihrem Namen und dem Praxis-Code <span className="tag">{info.practice_code}</span>.</p>
+        <p>Sie wurden von <b>{info.practice}</b> eingeladen. Bitte legen Sie Ihr eigenes Passwort fest und tragen Sie Ihre E-Mail ein.</p>
+        <p className="muted">Mit dem Passwort melden Sie sich künftig an – zusammen mit Ihrem Namen und dem Praxis-Code <span className="tag">{info.practice_code}</span>.</p>
         {err&&<div className="err">{err}</div>}
         <form onSubmit={e=>{e.preventDefault(); if(!busy)go();}}>
           <label htmlFor="inv-pw">Neues Passwort (mindestens {PW_MIN} Zeichen)</label>
@@ -2814,7 +3282,12 @@ function InviteAccept({token,onDone,onCancel}){
           <PwHint pw={pw}/>
           <label htmlFor="inv-pw2">Passwort wiederholen</label>
           <input id="inv-pw2" type="password" autoComplete="new-password" value={pw2} onChange={e=>setPw2(e.target.value)}/>
-          <div style={{marginTop:14}}><button className="btn" type="submit" disabled={busy}>Passwort speichern und loslegen</button></div>
+          <label htmlFor="inv-mail">Ihre E-Mail</label>
+          <input id="inv-mail" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@beispiel.de"/>
+          <label htmlFor="inv-mail2">E-Mail wiederholen</label>
+          <input id="inv-mail2" type="email" autoComplete="off" value={email2} onChange={e=>setEmail2(e.target.value)}/>
+          <EmailWhy/>
+          <div style={{marginTop:14}}><button className="btn" type="submit" disabled={busy}>Speichern und loslegen</button></div>
         </form>
       </>}
     </div>
@@ -2842,7 +3315,7 @@ function MALogin({onBack,onReady}){
     setErr("");setMsg("");
     if(!remail.trim()){setErr("Bitte Ihre hinterlegte E-Mail eingeben.");return;}
     setBusy(true);
-    const {error}=await db.auth.resetPasswordForEmail(remail.trim(),{redirectTo:window.location.origin+window.location.pathname});
+    const {error}=await sendReset(remail.trim());
     setBusy(false);
     if(error)setErr(deErr(error));
     else setMsg("Wenn zu dieser E-Mail ein Konto besteht, wurde ein Link zum Zurücksetzen verschickt.");
@@ -2863,7 +3336,7 @@ function MALogin({onBack,onReady}){
           <button className="btn sec" type="button" onClick={()=>{setForgot(true);setErr("");setMsg("");}}>Passwort vergessen?</button>
         </div>
       </form> : <form onSubmit={e=>{e.preventDefault(); if(!busy)doForgot();}}>
-        <p className="muted">Haben Sie eine E-Mail hinterlegt? Dann schicken wir Ihnen einen Link zum Zurücksetzen. Sonst gibt Ihnen Ihre Führungskraft einen neuen Einladungslink.</p>
+        <p className="muted">Geben Sie die E-Mail ein, die Sie bei der Einrichtung angegeben haben. Wir schicken Ihnen einen Link, mit dem Sie ein neues Passwort festlegen.</p>
         <label htmlFor="ma-mail">Ihre E-Mail</label><input id="ma-mail" type="email" value={remail} onChange={e=>setRemail(e.target.value)}/>
         <div style={{marginTop:14,display:"flex",gap:8,flexWrap:"wrap"}}>
           <button className="btn" type="submit" disabled={busy}>Link senden</button>
@@ -2885,9 +3358,10 @@ function MAInfo({employee,practice,onAck,onClose}){
     <p>{pname} nutzt {APP_NAME} für die Mitarbeitergespräche. Sie schätzen anhand einer Liste von Aufgaben und Fähigkeiten ein, wie sicher Sie sich fühlen. Ihre Führungskraft macht dasselbe aus ihrer Sicht. Im Gespräch sprechen Sie über Stärken, Unterschiede und nächste Schritte.</p>
     <h3>Wer sieht was?</h3>
     <ul style={{paddingLeft:20,margin:"0 0 8px"}}>
-      <li>Ihre <b>Selbsteinschätzung</b> sehen Sie und Ihre Führungskraft.</li>
+      <li>Ihre <b>Selbsteinschätzung</b> sehen Sie und Ihre Führungskraft. Ihre Führungskraft sieht sie erst, wenn Sie „Ich bin fertig“ gedrückt haben und sie selbst fertig bewertet hat.</li>
       <li>Die <b>Einschätzung Ihrer Führungskraft</b> sehen Sie in der App nicht. Sie wird Ihnen im Gespräch erläutert.</li>
       <li><b>Kolleginnen und Kollegen</b> sehen nichts davon.</li>
+      {practice && practice.peer_enabled && <li><b>Team-Feedback:</b> In manchen Runden können sich alle im Team freiwillig gegenseitig einschätzen. Ihre Führungskraft sieht nur den Durchschnitt, keine einzelnen Antworten und keine Namen. Gibt es nur eine Rückmeldung, ist der Durchschnitt genau diese Antwort. Die App speichert nicht, welche Antworten von wem sind. In kleinen Teams kann Ihre Führungskraft trotzdem manchmal erkennen, wer wie geantwortet hat. Was über Sie zurückgemeldet wurde, erfahren Sie im Gespräch.</li>}
     </ul>
     <h3>Datenschutzhinweise Ihrer Praxis</h3>
     {practice && practice.privacy_notice
@@ -2902,9 +3376,60 @@ function MAInfo({employee,practice,onAck,onClose}){
   </div>;
 }
 
+/* Team-Feedback zu einer Person: einmal ausfüllen, dann ohne Namen abgeben */
+function PeerForm({p,a,setA,onBack,onDone}){
+  // a liegt in MAApp, damit „Zurück“ nichts verliert. Bewusst nicht gespeichert (Schutz der Person, gemeinsame Geräte).
+  const [sec,setSec]=useState(0);
+  useEffect(()=>{ const h=e=>{e.preventDefault();e.returnValue="";}; if(Object.keys(a).length){ window.addEventListener("beforeunload",h); return ()=>window.removeEventListener("beforeunload",h); } },[a]);
+  const [err,setErr]=useState(""),[busy,setBusy]=useState(false);
+  const ab=((p.items||[])[0]||{}).ab||3; // ab wie vielen Rückmeldungen die Führungskraft etwas sieht
+  const items=p.items||[], open=l=>l.filter(it=>a[it.item_key]===undefined).length, left=open(items);
+  const secs=[]; items.forEach(it=>{ const n=it.bereich||""; const l=secs[secs.length-1]; if(l&&l.name===n) l.items.push(it); else secs.push({name:n,items:[it]}); });
+  const many=secs.length>1, cur=secs[Math.min(sec,secs.length-1)]||{items:[]}, last=sec>=secs.length-1;
+  const goSec=n=>{ setSec(n); window.scrollTo(0,0); };
+  async function send(){
+    if(!await ask({title:"Rückmeldung abgeben?",text:"Danach lässt sie sich nicht mehr ändern oder zurückholen, weil die App nicht speichert, welche Antworten von Ihnen sind.",confirmLabel:"Ohne Namen abgeben"})) return;
+    setBusy(true); setErr("");
+    const {error}=await db.rpc("peer_abgeben",{c:p.cycle_id,antworten:a});
+    if(error){ setErr(deErr(error)); setBusy(false); return; }
+    onDone();
+  }
+  return <div style={{maxWidth:760,margin:"0 auto"}}>
+    <button className="btn sm sec" onClick={onBack}>← Zurück</button>
+    <div className="card">
+      <h2 style={{marginTop:0}}>Rückmeldung zu {p.name}</h2>
+      <p className="muted" style={{fontSize:14}}>Bitte denken Sie an die letzten Monate. 1 = unzureichend, 5 = sehr gut. Ihre Führungskraft sieht nur den Durchschnitt aller Rückmeldungen, keine einzelnen Antworten und keine Namen{ab>1?", und erst, wenn mindestens "+ab+" Rückmeldungen da sind":""}. <b>In kleinen Teams kann sie trotzdem manchmal erkennen, wer wie geantwortet hat.{ab>1?"":" Ist Ihre Rückmeldung die einzige, sieht sie genau Ihre Antworten."}</b> Das Mitmachen ist freiwillig.</p>
+      {many && <>
+        <div className="prog"><div className="bar"><i style={{width:Math.round((items.length-left)/items.length*100)+"%"}}></i></div><span className="txt">{items.length-left}/{items.length}</span></div>
+        <p className="muted" style={{margin:"6px 0 0"}}>Bitte in einem Durchgang ausfüllen. Angefangene Antworten werden zu Ihrem Schutz nicht gespeichert.</p>
+        <h3 style={{marginBottom:4}}>Bereich {sec+1} von {secs.length}: {cur.name}</h3>
+        {open(cur.items)>0 && <button className="btn sm sec" onClick={()=>setA(x=>{const n={...x}; cur.items.forEach(it=>{if(n[it.item_key]===undefined)n[it.item_key]=null;}); return n;})}>Offene Fragen hier: kann ich nicht beurteilen</button>}
+      </>}
+      {cur.items.map(it=><div className="item" key={it.item_key}>
+        <div style={{fontWeight:600}}>{it.criterion}</div>
+        {it.description && <div className="muted" style={{marginBottom:6}}>{it.description}</div>}
+        <Picker scale={B_SCALE} value={a[it.item_key]??null} onChange={v=>setA(x=>{const n={...x}; if(v==null) delete n[it.item_key]; else n[it.item_key]=v; return n;})}
+          na={a[it.item_key]===null} naLabel={NA_TEXT} onNa={v=>setA(x=>{const n={...x}; if(v) n[it.item_key]=null; else delete n[it.item_key]; return n;})}/>
+      </div>)}
+      {err && <div className="err">{err}</div>}
+      <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap",marginTop:14}}>
+        {many && sec>0 && <button className="btn sec" onClick={()=>goSec(sec-1)}>Zurück</button>}
+        {many && !last && <button className="btn" onClick={()=>goSec(sec+1)}>Weiter</button>}
+        {last && left>0 && many && <button className="btn sec" onClick={()=>goSec(secs.findIndex(x=>open(x.items)>0))}>Zu den offenen Fragen</button>}
+        {last && <button className="btn" disabled={busy||left>0} onClick={send}>Ohne Namen abgeben</button>}
+        {left>0 && <span className="muted">Noch {left} {left===1?"Frage":"Fragen"} offen</span>}
+      </div>
+    </div>
+  </div>;
+}
+
 function MAApp({employee,practice,reloadEmployee}){
   const [cycles,setCycles]=useState([]); const [cycle,setCycle]=useState(null);
   const [showInfo,setShowInfo]=useState(false);
+  const [peers,setPeers]=useState([]),[rate,setRate]=useState(null),[msg,setMsg]=useState(""); // Team-Feedback
+  const [drafts,setDrafts]=useState({}); // angefangene Rückmeldungen, nur bis zum Schließen der Seite
+  const loadPeers=useCallback(async()=>{ const {data}=await db.rpc("peer_offen"); setPeers(data||[]); },[]);
+  useEffect(()=>{ loadPeers(); },[loadPeers,cycle]);
   useEffect(()=>{(async()=>{
     const {data}=await db.from("cycles").select("*").eq("employee_id",employee.id).order("created_at",{ascending:false});
     setCycles(data||[]);
@@ -2914,21 +3439,36 @@ function MAApp({employee,practice,reloadEmployee}){
   if(needsAck) return <MAInfo employee={employee} practice={practice} onAck={reloadEmployee}/>;
   if(showInfo) return <MAInfo employee={employee} practice={practice} onClose={()=>setShowInfo(false)}/>;
   if(cycle) return <CycleEditor role="ma" employee={employee} cycle={cycle} onBack={()=>setCycle(null)} reloadCycle={setCycle}/>;
+  if(rate) return <PeerForm p={rate} a={drafts[rate.cycle_id]||{}} setA={f=>setDrafts(d=>({...d,[rate.cycle_id]:f(d[rate.cycle_id]||{})}))} onBack={()=>setRate(null)} onDone={()=>{ setMsg("Danke! Ihre Rückmeldung zu "+rate.name+" ist ohne Ihren Namen gespeichert."); setDrafts(d=>{const n={...d}; delete n[rate.cycle_id]; return n;}); setRate(null); loadPeers(); window.scrollTo(0,0); }}/>;
+  const openPeers=peers.filter(p=>!p.done).length;
+  const cText=c=>c.status==="released"?"Bitte ausfüllen":c.status==="completed"?"Abgeschlossen":c.ma_done_at?"Abgegeben, Gespräch folgt":"Gesperrt";
   return <div>
+    {msg && <div className="ok">{msg}</div>}
     <div className="card">
       <div style={{display:"flex",justifyContent:"space-between",gap:10,flexWrap:"wrap",alignItems:"flex-start"}}>
         <h2 style={{marginTop:0}}>Hallo {employee.name}</h2>
         <button className="btn sm sec" onClick={()=>setShowInfo(true)}>Info &amp; Datenschutz</button>
       </div>
-      <p className="muted">Hier sehen Sie die für Sie freigegebenen Bewertungen.</p>
-      <table style={{marginTop:10}}>
-        <thead><tr><th>Titel</th><th>Zeitraum</th><th>Status</th><th></th></tr></thead>
-        <tbody>{cycles.map(c=>
-          <tr key={c.id}><td>{c.title||"–"}</td><td>{c.period||"–"}</td><td><StatusPill s={c.status}/></td>
-            <td><button className="btn sm sec" onClick={()=>setCycle(c)}>{c.status==="released"?"Bearbeiten":"Ansehen"}</button></td></tr>)}
-          {cycles.length===0&&<tr><td colSpan="4" className="muted">Aktuell ist nichts für Sie freigegeben.</td></tr>}
-        </tbody></table>
+      <h3 style={{marginBottom:0}}>Ihre Selbsteinschätzung</h3>
+      <div className="cards">
+        {cycles.map(c=><div className="crow" key={c.id}>
+          <div><b style={{fontWeight:600}}>{c.title||"Beurteilungsrunde"}</b>
+            <div className="muted">{[c.period,cText(c)].filter(Boolean).join(" · ")}</div></div>
+          <button className={"btn"+(c.status==="released"?"":" sec")} onClick={()=>setCycle(c)}>{c.status==="released"?"Ausfüllen":"Ansehen"}</button>
+        </div>)}
+        {cycles.length===0 && <p className="muted" style={{margin:0}}>Aktuell ist nichts für Sie freigegeben.</p>}
+      </div>
     </div>
+    {peers.length>0 && <div className="card">
+      <h3 style={{margin:0}}>Team-Feedback</h3>
+      <p className="muted" style={{fontSize:14}}>{openPeers?"Wie erleben Sie die Zusammenarbeit? Wo Sie etwas nicht wissen, tippen Sie auf „Kann ich nicht beurteilen“.":"Sie haben zu allen eine Rückmeldung gegeben. Vielen Dank!"} Das Mitmachen ist freiwillig. Ihre Antworten werden ohne Ihren Namen gespeichert. Ihre Führungskraft sieht nur den Durchschnitt aller Rückmeldungen. In kleinen Teams kann sie trotzdem manchmal erkennen, wer wie geantwortet hat.</p>
+      <div className="cards">
+        {peers.map(p=><div className="crow" key={p.cycle_id}>
+          <div><b style={{fontWeight:600}}>{p.name}</b><div className="muted">{[p.position,(p.items||[]).length+" Fragen"].filter(Boolean).join(" · ")}</div></div>
+          {p.done ? <span className="pill completed">✓ abgegeben</span> : <button className="btn sec" onClick={()=>{setMsg("");setRate(p);window.scrollTo(0,0);}}>Rückmeldung geben</button>}
+        </div>)}
+      </div>
+    </div>}
     <MAAccount employee={employee} reloadEmployee={reloadEmployee}/>
   </div>;
 }
@@ -2937,7 +3477,7 @@ function MAApp({employee,practice,reloadEmployee}){
 function MAAccount({employee,reloadEmployee}){
   const [open,setOpen]=useState(false);
   const [pw,setPw]=useState(""),[pw2,setPw2]=useState("");
-  const [email,setEmail]=useState(employee.email||"");
+  const [email,setEmail]=useState(employee.email||""),[email2,setEmail2]=useState("");
   const [err,setErr]=useState(""),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
   async function savePw(){
     setErr("");setMsg("");
@@ -2949,8 +3489,10 @@ function MAAccount({employee,reloadEmployee}){
     setBusy(false);
   }
   async function saveEmail(){
-    setErr("");setMsg("");setBusy(true);
-    try{ await callSelf("set_email",{email:email.trim()}); setMsg("E-Mail gespeichert."); if(reloadEmployee)reloadEmployee(); }
+    setErr("");setMsg("");
+    {const p=emailProblem(email,email2); if(p){setErr(p);return;}}
+    setBusy(true);
+    try{ await callSelf("set_email",{email:email.trim()}); setMsg("E-Mail gespeichert."); setEmail2(""); if(reloadEmployee)reloadEmployee(); }
     catch(e){ setErr(deErr(e)); }
     setBusy(false);
   }
@@ -2959,7 +3501,7 @@ function MAAccount({employee,reloadEmployee}){
       <h3 style={{margin:0}}>Passwort &amp; E-Mail</h3>
       <button className="btn sm sec" onClick={()=>setOpen(v=>!v)}>{open?"Schließen":"Ändern"}</button>
     </div>
-    {!open && <p className="muted" style={{marginBottom:0}}>Hinterlegte E-Mail: {employee.email? employee.email : "keine (Passwort-Reset nur über die Führungskraft)"}</p>}
+    {!open && <p className="muted" style={{marginBottom:0}}>Hinterlegte E-Mail: {employee.email? employee.email : "keine"}</p>}
     {open && <div>
       {err&&<div className="err">{err}</div>}
       {msg&&<div className="ok">{msg}</div>}
@@ -2969,76 +3511,102 @@ function MAAccount({employee,reloadEmployee}){
       <div style={{marginTop:8}}><button className="btn sm" disabled={busy} onClick={savePw}>Passwort ändern</button></div>
       <label style={{marginTop:14}}>Ihre E-Mail (für „Passwort vergessen")</label>
       <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@beispiel.de"/>
+      <label>E-Mail wiederholen</label><input type="email" autoComplete="off" value={email2} onChange={e=>setEmail2(e.target.value)}/>
+      <EmailWhy/>
       <div style={{marginTop:8}}><button className="btn sm" disabled={busy} onClick={saveEmail}>E-Mail speichern</button></div>
     </div>}
   </div>;
 }
 
-/* ---------- Word-Export ---------- */
-// Word ignoriert Größenangaben bei eingebetteten Bildern und zeigt sie in ihrer
-// echten Pixelgröße. Deshalb wird das Praxislogo per Canvas auf ca. 30 px Höhe
-// heruntergerechnet (Seitenverhältnis bleibt, höchstens 226 px breit).
-async function logoForWord(src){
-  if(!src) return "";
+/* ---------- Downloads: Word je Runde, Excel für die ganze Praxis ---------- */
+// Der Datei-Aufbau steckt in export-dateien.js, hier werden nur die Werte zusammengestellt.
+function saveBlob(name,blob){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),600000);
+}
+const fileSafe=s=>(s||"").replace(/[^\wäöüÄÖÜß-]+/g,"_").replace(/^_+|_+$/g,"")||"Datei";
+const needExport=()=>{ if(!window.ExportDateien) throw new Error("Die Datei export-dateien.js fehlt auf dem Server. Bitte wenden Sie sich an den Anbieter."); return window.ExportDateien; };
+// Logo als PNG mit Pixelgröße (Word braucht beides). Ohne lesbares Logo bleibt der Platz leer.
+async function logoPng(src){
+  if(!src) return null;
   try{
     const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});
-    let h=30, w=Math.round(img.width*h/img.height);
-    if(w>226){ w=226; h=Math.round(img.height*w/img.width); }
-    const c=document.createElement("canvas"); c.width=w; c.height=h;
-    const ctx=c.getContext("2d"); ctx.imageSmoothingQuality="high"; ctx.drawImage(img,0,0,w,h);
-    return c.toDataURL("image/png");
-  }catch(e){ return ""; }
+    const w=img.naturalWidth||img.width, h=img.naturalHeight||img.height; if(!w||!h) return null;
+    const c=document.createElement("canvas"); c.width=w; c.height=h; c.getContext("2d").drawImage(img,0,0);
+    const blob=await new Promise(r=>c.toBlob(r,"image/png")); if(!blob) return null;
+    return {png:new Uint8Array(await blob.arrayBuffer()),w,h};
+  }catch(e){ return null; }
 }
-
-async function exportWord(practice,employee,cycle,comp,fk,ma,sections){
-  const esc=s=>(s==null?"":String(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-  let body="";
-  (sections||[]).forEach((sec)=>{
-    body+=`<h2 style="color:${BRAND}">${esc(sec.name)}</h2>`;
-    body+=`<table border="1" cellspacing="0" cellpadding="3" style="border-collapse:collapse;width:100%;font-size:9pt">
-      <tr style="background:${BRAND_L};color:${BRAND}">
-        <th>Kriterium</th><th>Beschreibung</th><th>G</th><th>B&nbsp;MA</th><th>B&nbsp;FK</th><th>Nutzwert&nbsp;FK</th><th>Übereinst.</th></tr>`;
-    sec.items.forEach((it)=>{
-      const k=it.key; const f=fk[k]||{}; const mb=(ma[k]||{}).b;
-      const ag=(f.b&&mb)?Math.round((1-Math.abs(mb-f.b)/5)*100)+" %":"–";
-      body+=`<tr><td>${esc(it.k)}</td><td>${esc(it.d)}</td><td align="center">${f.g??"–"}</td>
-        <td align="center">${mb??"–"}</td><td align="center">${f.b??"–"}</td>
-        <td align="center">${(f.g&&f.b)?f.g*f.b:"–"}</td><td align="center">${ag}</td></tr>`;
-    });
-    body+="</table><br/>";
-  });
-  let eval_=`<h2 style='color:${BRAND}'>Gesamtauswertung je Bereich</h2><table border='1' cellspacing='0' cellpadding='3' style='border-collapse:collapse;width:100%;font-size:9pt'><tr style='background:${BRAND_L};color:${BRAND}'><th>Bereich</th><th>Max.&nbsp;Punktzahl</th><th>Erreicht&nbsp;MA</th><th>Erreicht&nbsp;FK</th><th>Ø&nbsp;(MA+FK)/2</th><th>Übereinst.&nbsp;%</th></tr>`;
-  comp.sections.forEach(s=>{eval_+=`<tr><td>${esc(s.name)}</td><td align='center'>${s.max}</td><td align='center'>${s.nMa}</td><td align='center'>${s.nFk}</td><td align='center'>${fmt1((s.nMa+s.nFk)/2)}</td><td align='center'>${pct(s.agree)}</td></tr>`;});
-  eval_+=`<tr style='font-weight:bold;background:${BRAND_L}'><td>GESAMT</td><td align='center'>${comp.tot.max}</td><td align='center'>${comp.tot.nMa}</td><td align='center'>${comp.tot.nFk}</td><td align='center'>${fmt1((comp.tot.nMa+comp.tot.nFk)/2)}</td><td align='center'>${pct(comp.tot.agree)}</td></tr></table><br/>`;
-
-  // Kurzfassung (gleiche Werte wie im Tab „Auswertung“)
-  const S=buildSummary(sections,comp,fk,ma);
-  const th=`style='background:${BRAND_L};color:${BRAND}'`;
-  let kurz=`<h2 style='color:${BRAND}'>Kurzfassung</h2>
-  <table border='1' cellspacing='0' cellpadding='4' style='border-collapse:collapse;width:100%;font-size:10pt'>
-    <tr ${th}><th>Zielerreichung gesamt</th><th>Selbsteinschätzung</th><th>Bewertung Führungskraft</th><th>Übereinstimmung</th></tr>
-    <tr style='font-weight:bold'><td align='center'>${pc0(S.tAvg)}</td><td align='center'>${pc0(S.tMa)}</td><td align='center'>${pc0(S.tFk)}</td><td align='center'>${pc0(S.agree)}</td></tr></table>`;
-  const list=(title,rows,gap)=>{
-    if(!rows.length) return "";
-    let h=`<h2 style='color:${BRAND}'>${title}</h2><table border='1' cellspacing='0' cellpadding='3' style='border-collapse:collapse;width:100%;font-size:9pt'><tr ${th}><th>Kriterium</th><th>Bereich</th><th>G</th><th>B&nbsp;FK</th><th>B&nbsp;MA</th>${gap?"<th>Abweichung</th>":""}</tr>`;
-    rows.forEach(r=>{ h+=`<tr><td>${esc(r.name)}</td><td>${esc(r.section)}</td><td align='center'>${r.g}</td><td align='center'>${r.bF??"–"}</td><td align='center'>${r.bM??"–"}</td>${gap?`<td align='center'>${r.bM>r.bF?"MA höher":"FK höher"} (${Math.abs(r.bF-r.bM)})</td>`:""}</tr>`; });
-    return h+"</table>";
-  };
-  kurz+=list("Stärken",S.strengths)+list("Entwicklungsfelder",S.develop)+list("Größte Abweichungen Selbst- und Fremdbild",S.gaps,true)+"<br/>";
-
-  const durl=await logoForWord(practice.logo);
-  const logoCell=durl?`<td style="border:none;text-align:right;vertical-align:middle;padding:0"><img src="${durl}"/></td>`:"";
-  const html=`<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>
-  <head><meta charset="utf-8"><style>body{font-family:Arial;font-size:10pt;color:#222}h1{color:${BRAND};font-size:17pt;margin:0 0 6pt}h2{color:${BRAND};font-size:12pt;margin:14pt 0 4pt}p{font-size:10pt}table{font-size:9pt}</style></head>
-  <body><table style="width:100%;border:none;border-collapse:collapse"><tr><td style="border:none;vertical-align:top;padding:0"><h1>Stärken- &amp; Kompetenzprofil</h1></td>${logoCell}</tr></table>
-  <p><b>Praxis:</b> ${esc(practice.name)}<br/><b>Mitarbeiter:in:</b> ${esc(employee?employee.name:"")}<br/>
-  <b>Beurteilung:</b> ${esc(cycle.title||"")}<br/><b>Zeitraum:</b> ${esc(cycle.period||"")}</p>
-  ${kurz}${eval_}${body}</body></html>`;
-
-  const blob=new Blob(["﻿"+html],{type:"application/msword"});
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
-  a.download=`Kompetenzprofil_${(employee&&employee.name||"MA").replace(/\s+/g,"_")}.doc`;
-  a.click();
+// Alle Werte einer Runde, gleich gerechnet wie im Tab „Auswertung“
+function roundData(sections,fk,ma,peer,cycle){
+  const S=buildSummary(sections,computeAll(sections,fk,ma),fk,ma), n=peerCount(peer), sch=n?(peer.schnitt||{}):{}, full=n>0&&isFull(cycle);
+  const mark=x=>x&&x.na?"k. A.":x&&x.b!=null?x.b:null;
+  const items=sections.flatMap(s=>groupRuns(s.items).map(({it,sub})=>({key:it.key,sec:s.name,si:s.si,name:sub&&it.d?it.k+" – "+it.d:it.k,
+    g:(fk[it.key]||{}).g??null, fk:mark(fk[it.key]), ma:mark(ma[it.key]), team:sch[it.key]??null})));
+  const rows=teamRows(sections,fk,ma,peer,full), crit=items.filter(x=>!isTeam(x.key));
+  return {S,n,full,crit,fragen:items.filter(x=>isTeam(x.key)),
+    secs:S.secs.filter(x=>x.max>0).map(x=>({name:x.name,fk:x.fkP,ma:x.maP,gleich:x.agree,team:teamPct(rows.filter(r=>r.si===x.si))})),
+    teamP:teamPct(rows)};
+}
+async function exportWord({practice,employee,cycle,sections,fk,ma,peer,maOpen,status}){
+  const X=needExport(), D=roundData(sections,fk,ma,peer,cycle), S=D.S;
+  const bySec=[]; D.crit.forEach(x=>{ const l=bySec[bySec.length-1]; if(l&&l.si===x.si) l.items.push(x); else bySec.push({si:x.si,bereich:x.sec,items:[x]}); });
+  const day=new Date().toLocaleDateString("de-DE");
+  const blob=X.word({
+    praxis:practice.name, name:employee?employee.name:"", stelle:employee?employee.position:"", runde:cycle.title||"Beurteilungsrunde", zeitraum:cycle.period||"",
+    logo:await logoPng(practice.logo),
+    zwischenstand:status==="completed"?"":"Zwischenstand vom "+day+"."+(maOpen?"":" Nur Bewertung der Leitung, die Selbsteinschätzung ist noch verborgen."),
+    maOffen:maOpen&&S.tMa!=null, werte:{fk:S.tFk,ma:S.tMa,gleich:S.agree},
+    staerken:S.strengths.map(x=>({name:x.name,b:x.bF})), entwicklung:S.develop.map(x=>({name:x.name,b:x.bF})),
+    gespraech:S.gaps.map(x=>({name:x.name,fk:x.bF,ma:x.bM})),
+    bereiche:D.secs, gesamt:{fk:S.tFk,ma:S.tMa,gleich:S.agree,team:D.teamP},
+    teamKriterien:D.full, teamAnzahl:D.n, teamfragen:D.fragen, kriterien:bySec});
+  saveBlob("Mitarbeitergespraech_"+fileSafe(employee&&employee.name)+"_"+fileSafe(cycle.title||"Runde")+".docx",blob);
+}
+const STATUS_T={draft:"Entwurf",released:"Freigegeben",locked:"Gesperrt",completed:"Abgeschlossen"};
+// one: nur eine Runde, dann entfällt die Spalte „Runde“. load(cycle) liefert {fk,ma,customs,peer} dieser Runde.
+async function exportExcel({practice,employees,cycles,load,one}){
+  const X=needExport(), live=await loadCatalog(practice.id);
+  const {data:presets,error}=await db.from("weight_presets").select("*").eq("practice_id",practice.id).order("created_at"); if(error) throw error;
+  const ts=c=>c.created_at||"", emps=[...employees].sort((a,b)=>(a.active===b.active?0:a.active?-1:1)||a.name.localeCompare(b.name,"de"));
+  const nm=e=>e.name+(e.active?"":" (ausgeschieden)"), rn=c=>[c.title||"Beurteilungsrunde",c.period].filter(Boolean).join(" · ");
+  const r4=x=>x==null?null:Math.round(x*10000)/10000;
+  const over=[],all=[],team=[],cmp=[]; // cmp: neueste bewertete Runde je Person
+  for(const e of emps){
+    const own=cycles.filter(c=>c.employee_id===e.id).sort((a,b)=>ts(b).localeCompare(ts(a)));
+    if(!own.length) over.push([nm(e),e.position||null,"Noch keine Runde",null,null,null,null,null]);
+    let latest=false;
+    for(const c of own){
+      const {fk,ma,customs,peer}=await load(c);
+      const D=roundData(buildSections(c.catalog&&c.catalog.length?c.catalog:live,customs),fk,ma,peer,c);
+      const tv=[...D.fragen,...(D.full?D.crit:[])].map(x=>x.team);
+      over.push([nm(e),e.position||null,rn(c),STATUS_T[c.status]||c.status,r4(D.S.tFk),r4(D.S.tMa),r4(D.S.agree),D.n?Math.round(avg(tv)*10)/10:null]);
+      D.crit.forEach(x=>all.push([nm(e),e.position||null,rn(c),x.sec,x.name,x.g||null,x.fk,x.ma,typeof x.fk==="number"&&typeof x.ma==="number"?x.ma-x.fk:null]));
+      [...D.fragen,...(D.full?D.crit:[])].forEach(x=>{ if(x.fk!=null||x.ma!=null||x.team!=null) team.push([nm(e),rn(c),x.name,x.fk,x.ma,x.team]); });
+      if(!latest && D.S.tFk!=null){ latest=true; cmp.push({kopf:one?nm(e):nm(e)+"\n"+rn(c),secs:D.secs}); }
+    }
+  }
+  const secNames=[]; live.forEach(s=>secNames.push(s.name)); cmp.forEach(c=>c.secs.forEach(s=>{ if(!secNames.includes(s.name)) secNames.push(s.name); }));
+  const cmpRows=secNames.map(n=>[n,...cmp.map(c=>{ const s=c.secs.find(x=>x.name===n); return s?r4(s.fk):null; })]).filter(r=>r.slice(1).some(v=>v!=null));
+  const kat=live.flatMap(s=>s.items.map(it=>[s.name,it.criterion,it.description||"",...(presets||[]).map(p=>(p.weights||{})[it.item_key]||null)]));
+  const nP=(presets||[]).length;
+  const ohneRunde=s=>{ const i=s.kopf.indexOf("Runde"); if(!one||i<0) return s; const weg=l=>l.filter((_,j)=>j!==i), v=n=>n>i+1?n-1:n;
+    return {...s,kopf:weg(s.kopf),zeilen:s.zeilen.map(weg),breiten:weg(s.breiten),art:weg(s.art),regeln:(s.regeln||[]).map(r=>({...r,von:v(r.von),bis:v(r.bis)}))}; };
+  return X.excel([
+    {name:"Übersicht",kopf:["Mitarbeiter","Stelle","Runde","Stand","Bewertung Leitung","Selbst-einschätzung","Gleiche Sicht","Team-Feedback (Ø von 5)"],zeilen:over,breiten:[26,24,38,16,16,16,16,18],
+      art:["text","text","text","text","prozent","prozent","prozent","schnitt"],filter:true,regeln:[{von:5,bis:6,typ:"balken"}],fuss:["„–“ heißt: noch nicht vorhanden oder für Sie noch verborgen."]},
+    {name:"Bereiche im Vergleich",hinweis:"Bewertung der Leitung je Bereich"+(one?"":", jeweils aus der neuesten bewerteten Runde")+". „–“ heißt: betrifft diese Stelle nicht oder ist noch nicht bewertet.",
+      kopf:["Bereich",...cmp.map(c=>c.kopf)],zeilen:cmpRows,kopfHoehe:one?32:62,breiten:[40,...cmp.map(()=>24)],art:["text",...cmp.map(()=>"prozent")],
+      regeln:cmp.length?[{von:2,bis:cmp.length+1,op:"between",werte:["0","0.6499"],farbe:"gelb"},{von:2,bis:cmp.length+1,op:"between",werte:["0.8","1"],farbe:"gruen"}]:[],fuss:[cmp.length?"Grün: ab 80 %. Gelb: unter 65 %.":"Noch keine bewertete Runde."]},
+    {name:"Alle Bewertungen",hinweis:"Mit den Pfeilen in der Kopfzeile filtern Sie nach Person, "+(one?"":"Runde, ")+"Bereich oder Bewertung. k. A. = kann nicht beurteilt werden.",
+      kopf:["Mitarbeiter","Stelle","Runde","Bereich","Kriterium","Wichtigkeit (1–3)","Leitung (1–5)","Selbst (1–5)","Unterschied"],zeilen:all,breiten:[22,24,38,40,44,13,12,12,13],
+      art:["text","text","text","text","text","zahl","zahl","zahl","diff"],filter:true,regeln:[{von:9,bis:9,op:"between",werte:["2","4"],farbe:"gelb"},{von:9,bis:9,op:"between",werte:["-4","-2"],farbe:"gelb"}]},
+    {name:"Team-Feedback",hinweis:"Zusammenarbeit im Team. Ø Team = Durchschnitt aller Rückmeldungen, ohne Namen.",
+      kopf:["Mitarbeiter","Runde","Frage","Leitung","Selbst","Ø Team"],zeilen:team,breiten:[24,38,44,11,11,11],art:["text","text","text","zahl","zahl","schnitt"],filter:true,fuss:team.length?[]:["Noch keine Angaben."]},
+    {name:"Kriterien und Gewichtung",hinweis:"So wichtig ist jedes Kriterium für jede Stelle: 3 sehr wichtig, 2 wichtig, 1 gering, – betrifft die Stelle nicht.",
+      kopf:["Bereich","Kriterium","Beschreibung",...(presets||[]).map(p=>p.name)],zeilen:kat,breiten:[38,44,60,...Array(nP).fill(19)],art:["text","text","text",...Array(nP).fill("zahl")],fix:2,filter:true,
+      regeln:nP?[3,2,1].map(v=>({von:4,bis:3+nP,op:"equal",werte:[String(v)],farbe:"blau"+v})):[]},
+  ].map(ohneRunde));
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(<App/>);

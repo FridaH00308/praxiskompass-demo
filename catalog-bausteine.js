@@ -159,19 +159,34 @@ window.CATALOG_MODULES = [
 // Immer am Ende: Platz für praxisindividuelle Aufgaben.
 window.CATALOG_EXTRA_SECTION = "Weitere Aufgaben";
 
-// Fertige Stellenprofile: Gewichtung 0–3 je Baustein (0 = betrifft die Stelle nicht),
+// Team-Feedback: dieselben 8 Fragen beantworten Führungskraft, Mitarbeiter:in und
+// Kolleg:innen, damit man sie vergleichen kann. Sie zählen nicht in die Prozentwerte.
+// Schlüssel "team.01" bis "team.08" – die Datenbank erkennt die Fragen daran.
+window.TEAM_SECTION = { id: "team", name: "Zusammenarbeit im Team", items: [
+  ["Hilfsbereitschaft", "Unterstützt andere, wenn viel los ist."],
+  ["Verlässlichkeit", "Hält Absprachen ein und erledigt übernommene Aufgaben."],
+  ["Informationen weitergeben", "Gibt wichtige Informationen rechtzeitig und verständlich weiter."],
+  ["Umgangston", "Bleibt freundlich und respektvoll, auch wenn es stressig ist."],
+  ["Umgang mit Rückmeldungen", "Nimmt Hinweise an und geht konstruktiv damit um."],
+  ["Probleme ansprechen", "Spricht Schwierigkeiten direkt, sachlich und fair an."],
+  ["Rücksicht im Arbeitsalltag", "Hinterlässt Räume und Material so, dass andere gut weiterarbeiten können."],
+  ["Mitdenken", "Sieht, was zu tun ist, und bringt Ideen ein."],
+]};
+
+// Fertige Stellenprofile: Gewichtung 0–3 je Baustein (0 oder nicht genannt = betrifft die
+// Stelle nicht und erscheint nicht in der Runde),
 // einzelne Kriterien können abweichen. Die Praxis passt jedes Profil danach selbst an.
 window.ROLE_PROFILES = [
   { name: "ZFA Empfang", base: { allg: 2, empf: 3, komm: 3, verw: 2, digi: 3, orga: 2 },
     items: { "allg.05": 3, "allg.07": 3, "verw.08": 3, "verw.09": 3 } },
-  { name: "ZFA Assistenz", base: { allg: 2, empf: 1, komm: 2, verw: 1, digi: 2, assi: 3, hyg: 3, roe: 3, orga: 2, kons: 3, ze: 3, chir: 3, par: 2, pro: 1, kind: 2, labor: 1, kfo: 2 },
-    items: { "allg.11": 3, "kons.03": 1, "ze.07": 1, "par.05": 1, "kfo.04": 1 } },
-  { name: "ZMP / DH Prophylaxe", base: { allg: 2, empf: 1, komm: 3, verw: 1, digi: 2, assi: 2, hyg: 3, roe: 2, orga: 1, par: 3, pro: 3, kind: 3 },
+  { name: "ZFA Assistenz", base: { allg: 2, digi: 2, assi: 3, hyg: 3, roe: 3, orga: 2, kons: 3, ze: 3, chir: 3, par: 2, kind: 2, kfo: 2 },
+    items: { "allg.11": 3, "komm.05": 2, "kons.03": 0, "ze.07": 0, "par.05": 0, "kfo.04": 0 } },
+  { name: "ZMP / DH Prophylaxe", base: { allg: 2, komm: 3, digi: 2, assi: 2, hyg: 3, roe: 2, par: 3, pro: 3, kind: 3 },
     items: { "allg.07": 3, "komm.05": 3 } },
   { name: "Verwaltung & Abrechnung", base: { allg: 2, empf: 2, komm: 2, verw: 3, digi: 3, orga: 3, fuehr: 1 },
     items: { "roe.05": 2, "kons.03": 3, "ze.07": 3, "par.05": 3, "pro.05": 3, "kind.04": 3, "kfo.04": 3 } },
-  { name: "Auszubildende:r", base: { allg: 3, empf: 2, komm: 2, verw: 1, digi: 2, assi: 3, hyg: 3, roe: 1, orga: 1, kons: 2, ze: 1, chir: 1, par: 1, pro: 1, kind: 1, labor: 1, kfo: 1 },
-    items: { "allg.14": 3 } },
+  { name: "Auszubildende:r", base: { allg: 3, empf: 2, digi: 2, assi: 3, hyg: 3, kons: 2 },
+    items: { "allg.14": 3, "komm.05": 2, "kons.03": 0 } },
   { name: "Praxismanagement / Leitung", base: { allg: 3, empf: 1, komm: 2, verw: 2, digi: 2, hyg: 1, orga: 3, fuehr: 3 },
     items: {} },
 ];
