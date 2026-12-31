@@ -678,8 +678,26 @@ function App(){
     return ()=>{ try{sub.subscription.unsubscribe();}catch(e){} };
   },[]);
 
+  // Alle Fenster eines Browsers teilen sich eine Anmeldung. Meldet sich in einem anderen Fenster
+  // jemand anderes an, liefe dieses hier mit fremden Rechten weiter (leere Werte, Speichern abgelehnt).
+  const uidRef=useRef(null);
+  const [switched,setSwitched]=useState(""); // "anders" | "abgemeldet"
+  useEffect(()=>{
+    async function check(){
+      if(!uidRef.current || document.hidden) return;
+      const {data,error}=await db.auth.getSession();
+      const now=data&&data.session&&data.session.user.id;
+      if(!uidRef.current || error || now===uidRef.current) return;
+      setSwitched(now?"anders":"abgemeldet");
+    }
+    const ev=["storage","focus"];
+    ev.forEach(e=>window.addEventListener(e,check)); document.addEventListener("visibilitychange",check);
+    return ()=>{ ev.forEach(e=>window.removeEventListener(e,check)); document.removeEventListener("visibilitychange",check); };
+  },[]);
+
   const detect = useCallback(async ()=>{
     const {data:{session}} = await db.auth.getSession();
+    uidRef.current = session ? session.user.id : null;
     if(!session){ setView("home"); setBoot(false); return; }
     const uid = session.user.id;
     const {data:pr} = await db.from("practices").select("*").eq("owner",uid).maybeSingle();
@@ -698,7 +716,7 @@ function App(){
   },[]);
   useEffect(()=>{ detect(); },[detect]);
 
-  async function logout(){ await db.auth.signOut(); setPractice(null); setEmployee(null); setMaPractice(null); setSetupUser(null); setView("home"); }
+  async function logout(){ uidRef.current=null; await db.auth.signOut(); setPractice(null); setEmployee(null); setMaPractice(null); setSetupUser(null); setView("home"); }
   const headPractice = view==="fk" ? practice : (view==="ma" ? maPractice : null);
 
   if(!CFG.SUPABASE_URL || CFG.SUPABASE_URL.includes("DEINPROJEKT")){
@@ -706,6 +724,7 @@ function App(){
   }
   if(recovery) return <RecoveryReset onDone={()=>{setRecovery(false);detect();}}/>;
   if(invite) return <InviteAccept token={invite} onDone={()=>{setInvite("");setPractice(null);detect();}} onCancel={()=>setInvite("")}/>;
+  if(switched) return <SessionSwitched kind={switched}/>;
   if(boot) return <div className="center"><p className="muted">Lädt…</p></div>;
 
   if(view==="home") return <Home onFK={()=>setView("fkAuth")} onMA={()=>setView("maLogin")}/>;
@@ -734,6 +753,18 @@ function App(){
         : <MAApp employee={employee} practice={maPractice} reloadEmployee={()=>detect()}/>)}
     </div>
   </div>;
+}
+
+/* ---------- Anmeldung hat in einem anderen Fenster gewechselt ---------- */
+function SessionSwitched({kind}){
+  return <div className="center"><div className="card" role="alert">
+    <h2 style={{marginTop:0}}>{kind==="anders"?"In diesem Browser hat sich jemand anderes angemeldet":"Sie sind nicht mehr angemeldet"}</h2>
+    <p>{kind==="anders"
+      ?"In einem Browser kann immer nur eine Person angemeldet sein. Dieses Fenster wurde deshalb angehalten. Bereits gespeicherte Eingaben sind nicht verloren."
+      :"Die Abmeldung ist in einem anderen Fenster passiert. Bereits gespeicherte Eingaben sind nicht verloren."}</p>
+    {kind==="anders" && <p className="muted">Möchten Sie Führungskraft und Mitarbeiter gleichzeitig öffnen? Nehmen Sie für eine der beiden ein privates Fenster oder einen anderen Browser.</p>}
+    <button className="btn" onClick={()=>window.location.reload()}>Seite neu laden</button>
+  </div></div>;
 }
 
 /* ---------- Startseite ---------- */
@@ -2535,6 +2566,27 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle,startTab})
         : it)}));
     persistCatalog(next);
   }
+  // Kriterium aus dem Praxis-Katalog nur in diese Runde holen (im Stellenprofil steht es auf „–“).
+  // Vorher den aktuellen Stand lesen: Der Mitarbeiter kann inzwischen fertig geworden sein.
+  async function addFromCatalog(sec,it,g){
+    setErr("");
+    const {data:cur,error:e0}=await db.from("cycles").select("catalog,status,ma_done_at").eq("id",cycle.id).single();
+    if(e0){ setErr(deErr(e0)); return false; }
+    if(cur.ma_done_at || !["draft","released"].includes(cur.status)){
+      setStatus(cur.status); setDoneAt(cur.ma_done_at||null);
+      setErr("„"+it.criterion+"“ wurde nicht ergänzt: Die Selbsteinschätzung ist inzwischen abgeschlossen."); return false; }
+    const next=addToSnapshot(cur.catalog&&cur.catalog.length?cur.catalog:catalog,master,sec,it);
+    const {error}=await db.from("cycles").update({catalog:next,updated_at:new Date().toISOString()}).eq("id",cycle.id);
+    if(error){ setErr(deErr(error)); return false; }
+    setCatalog(next);
+    fkRef.current={...fkRef.current,[it.item_key]:{g,b:null,na:false}}; setFk(fkRef.current);
+    enqueue("fk_ratings",it.item_key,{cycle_id:cycle.id,item_key:it.item_key,g,b:null,na:false});
+    setOpen(next.findIndex(x=>x.items.some(y=>y.item_key===it.item_key)));
+    return true;
+  }
+  const [master,setMaster]=useState(null); // Praxis-Katalog; geladen, sobald die Auswahl geöffnet wird
+  async function openPicker(){ setMaster(await loadCatalog(practiceId)); }
+
   async function deleteCatalogItem(item_key,label){
     if(!await ask({title:"Kriterium entfernen?",text:"„"+label+"“ wird nur in dieser Beurteilungsrunde entfernt. Eine schon erfasste Bewertung dazu geht verloren. Andere Runden bleiben unverändert.",confirmLabel:"Entfernen",danger:true}))return;
     const next=(catalog||[]).map(sec=>({...sec,items:sec.items.filter(it=>it.item_key!==item_key)}));
@@ -2714,6 +2766,10 @@ function CycleEditor({role,practice,employee,cycle,onBack,reloadCycle,startTab})
       <MAStepper title={cycle.title||"Selbsteinschätzung"} sections={sections} ma={ma} editable={maEditable}
         idx={stepIdx} setIdx={setStepIdx} doneItems={doneItems} totalItems={totalItems}
         onRate={(si,k,v)=>saveMa(si,k,v)} addCustom={addCustom} delCustom={delCustom} finishBtn={finishBtn}/>}
+
+    {tab==="edit" && isFK && loaded && catalog && status!=="completed" && (status==="locked"||doneAt
+      ? <p className="muted" style={{margin:"12px 0"}}>Weitere Kriterien aus dem Katalog lassen sich nur ergänzen, solange {employee?employee.name:"der Mitarbeiter"} die Selbsteinschätzung noch ausfüllen kann.</p>
+      : <CatalogPicker name={employee?employee.name:"diese Person"} master={master} inRound={catalog} onOpen={openPicker} onClose={()=>setMaster(null)} onAdd={addFromCatalog}/>)}
 
     {tab==="edit" && (isFK || maMode==="list") && sections.map((sec,si)=>{
       return <div key={si}>
@@ -2922,6 +2978,58 @@ function MAStepper({title,sections,ma,editable,idx,setIdx,doneItems,totalItems,o
       <button className="btn sec" style={{flex:1}} disabled={i===0} onClick={()=>go(i-1)}>Zurück</button>
       <button className="btn" style={{flex:2}} onClick={()=>go(i+1)}>{i===n-1?"Zum Abschluss":"Weiter"}</button>
     </div>
+  </div>;
+}
+
+// Kriterium in den Schnappschuss einer Runde einfügen, an der Stelle wie im Praxis-Katalog.
+function addToSnapshot(snap,master,sec,it){
+  const list=(snap||[]).map(x=>({...x,items:[...x.items]}));
+  if(list.some(x=>x.items.some(y=>y.item_key===it.item_key))) return list;
+  // rechts davon stehende Nachbarn aus dem Praxis-Katalog bestimmen die Einfügestelle
+  const before=(arr,order,key,idOf)=>{ const later=new Set(order.slice(order.indexOf(key)+1)); const i=arr.findIndex(x=>later.has(idOf(x))); return i<0?arr.length:i; };
+  const same=x=>(x.id&&x.id===sec.id)||x.name===sec.name;
+  let s=list.find(same);
+  if(!s){
+    s={id:sec.id,name:sec.name,items:[]};
+    let i=before(list,(master||[]).map(x=>x.name),sec.name,x=>x.name);
+    if(i===list.length && i>0 && hasTeam([list[i-1]])) i--; // Team-Fragen bleiben am Ende
+    list.splice(i,0,s);
+  }
+  s.items.splice(before(s.items,sec.items.map(x=>x.item_key),it.item_key,x=>x.item_key),0,it);
+  return list;
+}
+/* Kriterien, die im Stellenprofil auf „–“ stehen, für eine einzelne Person dazuholen */
+function CatalogPicker({name,master,inRound,onOpen,onClose,onAdd}){
+  const [q,setQ]=useState(""),[busy,setBusy]=useState(false),[msg,setMsg]=useState("");
+  if(!master) return <div style={{margin:"12px 0"}}><button className="btn sm sec" disabled={busy} onClick={async()=>{setBusy(true);setMsg("");setQ("");await onOpen();setBusy(false);}}>+ Kriterium aus dem Katalog ergänzen</button></div>;
+  const has=new Set(); (inRound||[]).forEach(s=>s.items.forEach(it=>has.add(it.item_key)));
+  const free=master.map(s=>({sec:s,items:s.items.filter(it=>!has.has(it.item_key))})).filter(x=>x.items.length);
+  const t=q.trim().toLowerCase();
+  const hit=free.map(x=>({...x,items:x.items.filter(it=>!t||(x.sec.name+" "+it.criterion+" "+(it.description||"")).toLowerCase().includes(t))})).filter(x=>x.items.length);
+  async function add(sec,it,g){ if(busy) return; setBusy(true); setMsg(""); if(await onAdd(sec,it,g)) setMsg("„"+it.criterion+"“ ist ergänzt."); setBusy(false); }
+  return <div className="card" style={{marginTop:12}}>
+    <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"flex-start"}}>
+      <h3 style={{margin:0}}>Kriterium aus dem Katalog ergänzen</h3>
+      <button className="btn sm sec" onClick={onClose}>Fertig</button>
+    </div>
+    <p className="muted" style={{margin:"6px 0 10px"}}>Diese Kriterien fehlen in der Runde, meist weil sie im Stellenprofil auf „–“ stehen. Wählen Sie, wie wichtig das Kriterium ist, dann wird es ergänzt. Das gilt nur für {name} und nur in dieser Runde. Das Stellenprofil bleibt unverändert.</p>
+    {msg && <div className="ok" role="status">{msg}</div>}
+    {free.length===0 ? <p>Alle Kriterien Ihres Katalogs sind schon in dieser Runde.</p> : <>
+      <input aria-label="Kriterien suchen" placeholder="Suchen, z. B. Abrechnung" value={q} onChange={e=>setQ(e.target.value)}/>
+      {hit.length===0 && <p className="muted">Nichts gefunden.</p>}
+      <div style={{maxHeight:420,overflowY:"auto",marginTop:8}}>
+        {hit.map(x=><div key={x.sec.id}>
+          <div style={{fontWeight:700,fontSize:14,margin:"12px 0 2px"}}>{x.sec.name}</div>
+          {x.items.map(it=><div key={it.item_key} style={{display:"flex",gap:12,alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",padding:"8px 0",borderBottom:"1px solid var(--line)"}}>
+            <div style={{flex:"1 1 240px"}}>{it.criterion}{it.description && <div className="muted" style={{fontSize:13}}>{it.description}</div>}</div>
+            <div style={{display:"flex",gap:6}} role="group" aria-label={"„"+it.criterion+"“ ergänzen, Wichtigkeit"}>
+              {G_SCALE.filter(g=>g.v>0).map(g=><button key={g.v} type="button" className="btn sm sec" disabled={busy} title={g.label} aria-label={g.v+" – "+g.label} onClick={()=>add(x.sec,it,g.v)}>{g.v}</button>)}
+            </div>
+          </div>)}
+        </div>)}
+      </div>
+      <p className="muted" style={{margin:"8px 0 0",fontSize:13}}>3 = sehr wichtig · 2 = wichtig · 1 = gering wichtig</p>
+    </>}
   </div>;
 }
 
@@ -3245,9 +3353,11 @@ function InviteBox({invite,practice,onClose}){
 /* ---------- Einladung annehmen (MA) ---------- */
 function InviteAccept({token,onDone,onCancel}){
   const [info,setInfo]=useState(null),[bad,setBad]=useState("");
+  const [other,setOther]=useState(false); // In diesem Browser ist schon jemand angemeldet
   const [pw,setPw]=useState(""),[pw2,setPw2]=useState(""),[email,setEmail]=useState(""),[email2,setEmail2]=useState("");
   const [err,setErr]=useState(""),[busy,setBusy]=useState(false);
   useEffect(()=>{(async()=>{
+    try{ const {data}=await db.auth.getSession(); setOther(!!(data&&data.session)); }catch(e){}
     try{ setInfo(await callLogin({action:"invite_info",token})); }catch(e){ setBad(deErr(e)); }
   })();},[token]);
   async function go(){
@@ -3273,6 +3383,7 @@ function InviteAccept({token,onDone,onCancel}){
       </> : !info ? <p className="muted">Einladung wird geprüft…</p> : <>
         {info.logo && <img className="logo-prev" src={info.logo} alt={info.practice}/>}
         <h2 style={{marginTop:info.logo?10:0}}>Willkommen, {info.employee}</h2>
+        {other && <div className="err" role="status" style={{background:"var(--amber-l)",color:"var(--amber)"}}><b>In diesem Browser ist schon jemand angemeldet.</b> Wenn Sie hier weitermachen, wird diese Person abgemeldet. Zum Ausprobieren öffnen Sie den Link besser in einem privaten Fenster.</div>}
         <p>Sie wurden von <b>{info.practice}</b> eingeladen. Bitte legen Sie Ihr eigenes Passwort fest und tragen Sie Ihre E-Mail ein.</p>
         <p className="muted">Mit dem Passwort melden Sie sich künftig an – zusammen mit Ihrem Namen und dem Praxis-Code <span className="tag">{info.practice_code}</span>.</p>
         {err&&<div className="err">{err}</div>}
